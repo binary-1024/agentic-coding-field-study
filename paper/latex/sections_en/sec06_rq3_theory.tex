@@ -1,0 +1,120 @@
+\section{RQ3: Verification Observability Spectrum, Prefix-Conditioned Clustering \& Design Propositions}
+\label{sec:en-6}
+
+Why do prose rules and post-hoc scripts fail to stop repeat mistakes (\textbf{RQ3})? We audit the zero-hook governance diary of \code{Meta-G01} (\code{I4}, \code{[CASE-0001, 0101, 0405]}), formulate a conceptual structural-hazard model of prefix-conditioned clustering alongside base-rate over-blocking bounds, and organize verification along an \textit{Observability--Precision Spectrum} that yields three operational propositions and a two-regime scope hypothesis.
+
+\subsection{Core Pillar 3 (\code{I4}): Zero-Hook Rule Accumulation and Trace-Erased Provenance Recurrence}
+
+Adding prose rules alone did not curb repeat violations. Across 30 workspace projects ($N = 28$ canonical primary projects plus meta/auxiliary workspaces over 98 active days), \code{Meta-G01}'s global diary logged 749 events across 127 rules in the frozen live snapshot (\code{[CASE-0101]} captures the 746-event / 126-rule baseline snapshot taken 4 hours earlier) under \textbf{0 IDE or CLI lifecycle hooks} (Figure~\ref{fig:en-5} and Table~\ref{tab:en-10}). Because \code{ledger.tsv} is an \textbf{event-only incident diary} subject to human operator detection and logging bias (52.28\% [390/746] \code{recur} events in the baseline audit), we evaluate conditioned escape ratios and rule-level cluster permutations. Across chronological quartiles (\textbf{Period P1 $\rightarrow$ P4}), tripling active draft rules ($29.66 \rightarrow 92.81$) left Known-Rule Escape stagnant ($84.21\% \rightarrow 86.26\%$), while dynamic-median pure-draft crowding splits ($\le 61.5$ rules at $K = 50$ events; $\le 59$ rules at $K = 100$ events) show a directional but underpowered trend at $K = 100$ (1.1304 vs.\ 0.6170, 20,000-draw Monte Carlo permutation $p = 0.1976, q_{\text{BH}} = 0.4149$, exploratory) \cite{zhou2023ifeval,mu2023rules}.
+
+At the independent rule-cluster level ($n = 7$ vs.\ $n = 7$, where \textit{both} groups are mechanized CLI scripts operating with 0 lifecycle hooks), \textbf{stateless artifact scripts} (on-disk AST, diff, or schema checks) average \textbf{0.4062 post-mechanization recurrences per 100 rule-events} ($\approx 0.41$) versus \textbf{2.5013} ($\approx 2.50$, a \textbf{6.16$\times$} cross-sectional gap) for \textbf{trace-erased provenance scripts}, led by \code{R004} (\textit{``empty search output does not prove non-existence without verifying search scope''}, 27 post-mechanization leaks). That cross-sectional difference survives family-wise BH-FDR at \textbf{exact permutation $p = 0.001748, q_{\text{BH}} = 0.0122$, Cliff's $\delta = +0.9184$}. Provenance rules, however, already carried a higher pre-mechanization baseline (4.8138 vs.\ 2.7906, exact permutation $p = 0.1381$); consequently, the rule-level Difference-in-Differences interaction is null ($p = 0.9575, q_{\text{BH}} = 1.0$). Mechanization reduced recurrence by comparable absolute amounts in both groups ($-2.3125$ vs.\ $-2.3843$); provenance rules remained at a higher residual floor rather than diverging further after mechanization.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.79\textheight,keepaspectratio]{../figures/fig5_rule_crowding_and_chasm.pdf}
+\caption{Zero-hook governance diary analysis in \code{Meta-G01} (749 events, 127 rules, 0 hooks; \code{RQ3} / \code{I4}): (a) dynamic-median pure-draft birth cohorts plotting binary recurrence incidence ($\le 61.5$ rules at $K = 50$: 26.5\% vs.\ 26.5\%; $\le 59$ rules at $K = 100$: 31.9\% vs.\ 43.5\%, count mean 0.62 vs.\ 1.13, $p = 0.1976$); (b) rule-cluster post-mechanization recurrence per 100 rule-events across $n = 7$ stateless artifact scripts (0.41) vs.\ $n = 7$ trace-erased provenance scripts (2.50; 6.16$\times$, exact permutation $p = 0.001748, q_{\text{BH}} = 0.0122, \delta = +0.9184$; Table~\ref{tab:en-10}).}
+\Description{Zero-hook rule crowding and post-mechanization recurrence gap in Meta-G01.}
+\label{fig:en-5}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Governance Funnel, Dynamic-Median Pure-Draft Cohorts, and Rule-Level Post-Mechanization Inference in \code{Meta-G01}}
+\label{tab:en-10}
+{\scriptsize\setlength{\tabcolsep}{3.0pt}\renewcommand{\arraystretch}{1.10}%
+\begin{tabularx}{\textwidth}{@{}L{0.27\textwidth}L{0.17\textwidth}YL{0.245\textwidth}@{}}
+\toprule
+\textbf{Analytical Contrast} & \textbf{Clusters / Obs.} & \textbf{Point Estimates \& Trajectories} & \textbf{Inference ($p, q_{\text{BH}}$, Effect, 95\% CI)} \\
+\midrule
+\textbf{A. Period P1 $\rightarrow$ P4 (Chronological Quartiles 1--4)} & 749 ev (187..188/period) & Draft rules $29.66 \rightarrow 92.81$; Known-Rule Escape $84.21\% \rightarrow 86.26\%$ & Escape $\Delta = +2.05$ pp; $5.00 \rightarrow 5.65$ recur/day (1.13$\times$) \\
+\textbf{B1. Pure-Draft Median ($K=100$)} & 93 rules (46 $>59$ vs.\ 47 $\le 59$) & Mean recurrences in $K=100$: 1.1304 vs.\ 0.6170 (incid.\ 43.5\% vs.\ 31.9\%; $K=50$ split $\le 61.5$) & MC perm.\ $p = 0.1976, q_{\text{BH}} = 0.4149$ (explor.); $\delta = +0.1332$ $[-0.063, +0.333]$ \\
+\textbf{B2. Sequential 50-Event Blocks} & 15 blocks (749 ev) & Active draft inventory ($16.9 \rightarrow 104.5$) vs.\ block pure-draft recurrences & MC perm.\ $p = 0.0910$ (explor., uncorr.); Spearman $\rho = +0.4538$ $[-0.061, +0.850]$ \\
+\textbf{C1. Rule-Level Post-Mech Gap} & 14 rules (7 prov.\ vs.\ 7 artifact) & Rule mean \textbf{2.5013} vs.\ \textbf{0.4062} (6.16$\times$; pooled 2.67 [97/3,632] vs.\ 0.55 [17/3,118, $-64.5\%$]) & \textbf{Exact perm.\ $p = 0.001748, q_{\text{BH}} = 0.0122$*}; $\delta = +0.9184$ $[+0.674, +1.000]$ \\
+\textbf{C2. Rule-Level DiD (Retracted)} & 14 rules ($\Delta_{\text{post-pre}}$) & Post-minus-pre mean shift: Provenance $-2.3125$ vs.\ Artifact $-2.3843$ & Exact perm.\ $p = 0.9575, q_{\text{BH}} = 1.0000$ (\textbf{null; retracted}); $\delta = +0.0204$ \\
+\textbf{C3. Composite Reclassification} & 14 rules (13 vs.\ 1) & Reclassifying 6 boundary rules combining file-change and delivery/claim checks (\code{R008, R026, R029, R048, R050, R074}): mean 1.5316 vs.\ 0.4425 & Mann--Whitney $p = 0.7143, q_{\text{BH}} = 0.9106$; $\delta = +0.3846$ $[-0.231, +0.846]$ \\
+\bottomrule
+\end{tabularx}%
+\par\vskip 1pt\raggedright\scriptsize
+*Survives family-wise BH-FDR $q_{\text{BH}} < 0.05$ across $m = 21$ primary field tests (Table~\ref{tab:en-a2}).}
+\end{table}
+
+\subsection{Conceptual Structural-Hazard Model of Prefix-Conditioned Clustering and Base-Rate Over-Blocking}
+
+Autoregressive trajectories are \textit{non-Markovian} \cite{ortega2021shaking}. We summarize this dynamic through a \textit{conceptual structural-hazard model (not regression-fitted on corpus traces)} across $T$ tool steps under resident prompt payload $B$. Let $R_k = \prod_{j=1}^{k}(1 - \lambda_j)$ denote soft-constraint retention after $k \le K$ lossy compactions ($\lambda_j \in [0, 1)$), let $V_{<t} = \sum_{s < t} \mathbb{I}[\text{violation at } s]$ count prior uncleaned violations in the active prefix, and let $q_t(\tau_{<t}, B) \triangleq \Pr(\text{viol}_t = 1 \mid \tau_{<t}, B)$ denote the per-step violation hazard governing expected cumulative violations $\mathbb{E}[V_T] = \sum_{t=1}^{T} \mathbb{E}[q_t(\tau_{<t}, B)]$:
+\begin{equation}
+\label{eq:prefix-contagion}
+\begin{aligned}
+q_t(\tau_{<t}, B) &= \sigma\!\Bigl(\beta_0 + \beta_B (B - B_0)_{+} + \beta_K \bigl(1 - R_{k(t)}\bigr) + \gamma \log(1 + V_{<t})\Bigr), \\
+R_k &= \prod_{j=1}^{k} (1 - \lambda_j), \qquad \mathbb{E}[V_T] = \sum_{t=1}^{T} \mathbb{E}\bigl[q_t(\tau_{<t}, B)\bigr].
+\end{aligned}
+\end{equation}
+Before the first violation ($V_{<t} = 0$), step risk in Equation~\eqref{eq:prefix-contagion} rises conceptually with prompt crowding $(B - B_0)_{+}$ \cite{liu2024lost} and cumulative compaction loss $1 - R_{k(t)}$. Once an uncleaned violation enters the prefix ($V_{<t} \ge 1$), $\gamma > 0$ represents hypothesized within-prefix conditioning, descriptively motivated by the pooled jump in shadow-file touches from $0.64\%$ to $16.10\%$ (25.14$\times$ overall; 12.50$\times$ for new files) in Table~\ref{tab:en-5} and $P(\ge 2 \mid \ge 1) = 77.78\%$ vs.\ $P(\ge 1) = 1.57\%$ file-level source-grep clustering, though not causally identified within sessions ($n = 37$ paired permutation $p = 0.4364$). Conversely, promoting $M$ independent heuristics with per-gate false-positive rate $\alpha_m > 0$ into blocking hard gates yields a compound suite over-blocking rate:
+\begin{equation}
+\label{eq:overblock}
+P_{\text{over-block}}(M) = 1 - \prod_{m=1}^{M} (1 - \alpha_m),
+\end{equation}
+Substituting $P_{\text{over-block}}(M)$ from Equation~\eqref{eq:overblock} and compound suite recall $R_{\text{gate}}(M)$ under true defect prevalence $p_0 \in (0, 1)$ directly into Axelsson's base-rate bound \cite{axelsson2000baserate,sadowski2015tricorder,sadowski2018lessons} gives suite blocking precision:
+\begin{equation}
+\label{eq:base-rate}
+\text{Precision}_{\text{gate}}(p_0, M) = \frac{p_0 \, R_{\text{gate}}(M)}{p_0 \, R_{\text{gate}}(M) + (1 - p_0) \, P_{\text{over-block}}(M)}.
+\end{equation}
+Concretely, chaining $M = 10$ blocking gates at $\alpha_m = 3\%$ each compounds to $P_{\text{over-block}}(10) = 1 - 0.97^{10} = 26.3\%$; at suite recall $R_{\text{gate}}(10) = 90\%$ and defect base rate $p_0 = 2\%$, \textbf{93.5\% of hard blocks (84.7\% at $p_0 = 5\%$; 6.5\%--15.3\% gate precision) are false alarms}. When true defects are rare, promoting imperfect heuristics into hard gates floods the developer with false blocks and encourages bypass or Goodhart gate-evading AST indirection (\code{DM-4}).
+
+\subsection{The Three-Stratum Observability--Precision Spectrum and Four Design Propositions}
+
+We map verification across a \textbf{Three-Stratum Observability--Precision Spectrum} and \textbf{Five Host-Agnostic Reduction Carriers} (Figure~\ref{fig:en-6}):
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.79\textheight,keepaspectratio]{../figures/fig6_decidability_carriers.pdf}
+\caption{Three-Stratum Observability--Precision Verification Spectrum and Five Host-Agnostic Reduction Carriers: \code{SK-01} operates as an upfront plan/contract preflight scanner, \code{SK-03} and \code{SK-05} operate as standalone diff/doc scanners, \code{SK-06} runs as an offline trace retrospective miner, and \code{skills/enforce\_closure\_gate.py} executes \code{SK-02, 04, 07} at the completion stop-hook together with built-in trace-bound polyglot test execution certificates and caller-denominator scope witnesses (Carrier~\circlednum{4}) and Builder-blind cold-start verification (Carrier~\circlednum{5}).}
+\Description{Three-stratum verification observability spectrum and five reduction carriers.}
+\label{fig:en-6}
+\end{figure}
+
+\begin{stratumbox}{Stratum 1 --- Closed-World Artifact Checks: 1A Exact Syntactic ($\alpha_{\text{FP}} = 0$) vs.\ 1B Soundy AST ($0 < \alpha_{\text{FP}} \ll 1$) $\rightarrow$ Carrier \circlednum{1}}
+\textit{1A Exact:} JSONL/TSV arity, CommonMark fences, dangling symlinks, SHA-256 digests, and \code{except:\ pass} AST nodes ($\alpha_{\text{FP}} = 0 \rightarrow \code{exit=1}$). \textit{1B Soundy AST:} Dynamic-language (\code{Python/TS}) cross-file call-graph and test-adequacy analyses, where Rice's theorem \cite{rice1953classes} and dynamic dispatch/defaults make static checks ``soundy'' \cite{livshits2015soundiness} (both incomplete on optional default parameters and $\alpha_{\text{FP}} > 0$ unless scoped or routed to \code{exit=0} advisories; \textbf{Carrier~\circlednum{1}}).
+\end{stratumbox}
+
+\begin{stratumbox}{Stratum 2 --- Cross-Horizon History Reification (Cooperative Poka-Yoke Threat Model) $\rightarrow$ Carrier \circlednum{2}}
+Persisting vanished conversational history in \code{.agent-handoff.json} (\textbf{Negative-Knowledge Tombstones} + \textbf{SHA-256 Invariant Slice Locks}, \code{SK-07}, Listing~1) converts multi-compaction/relay memory (\code{I2, I3b}) into a Stratum-1A disk check under a cooperative Poka-Yoke threat model, hardened against in-session tampering via \code{git show HEAD:.agent-handoff.json} (\textbf{Carrier~\circlednum{2}}).
+\end{stratumbox}
+
+\begin{schematicbox}{Listing 1 --- Minimal \code{.agent-handoff.json} Artifact Reifying Dead-End Tombstones and Slice Locks (\code{SK-07})}
+\begin{verbatim}
+{
+  "schema_version": 1, "from_agent": "claude_code", "to_agent": "codex",
+  "tombstones": [{
+    "id": "TOMB-01", "forbidden_pattern_or_symbol": "fnmatch.fnmatch",
+    "target_globs": ["gateway_svc/*.py"],
+    "falsified_by_evidence": "pytest tests/test_policy.py ('*' crossed tenant prefix)",
+    "reason": "Glob matching leaks cross-tenant grants across colon delimiters"
+  }],
+  "locked_invariants": [{
+    "id": "INV-01", "path": "gateway_svc/policy.py", "slice_lines": [40, 58],
+    "expected_sha256": "sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+    "negative_constraint": "MUST NOT weaken tenant isolation or delete TypeError tests"
+  }]
+}
+\end{verbatim}
+\end{schematicbox}
+
+\begin{stratumbox}{Stratum 3 --- Finite-Trace Runtime Monitorability vs.\ Open-World Oracle Completeness $\rightarrow$ Carriers \circlednum{3}, \circlednum{4} \& \circlednum{5}}
+Finite-trace provenance rules such as \code{R004} (verifying search scope on empty outputs), \code{R030} (\textit{``reconcile reported counts and denominators before delivery''}), and \code{R032} (\textit{``verify final claims against live execution evidence before declaring completion''}) are runtime-monitorable over finite execution prefixes \cite{bauer2011runtime} in $O(|\tau| + |\mathcal{R}|)$ time over trace $\tau$ and repository $\mathcal{R}$. They leaked in \code{Meta-G01} because of \textbf{trace erasure} ($\tau$ discarded), whereas open-world behavioral adequacy faces the \textbf{Testing Oracle Problem} \cite{barr2015oracle,ashby1956cybernetics}. Three carriers close this stratum: \textbf{Carrier~\circlednum{3}} supplies Poka-Yoke ACI Envelopes echoing scope and \code{exit=3} \code{EPERM} stops; \textbf{Carrier~\circlednum{4}} issues \textit{Trace-Bound Execution Certificates \& Scope Witnesses} (by operational analogy to proof-carrying code \cite{necula1997pcc}) binding host transcripts to Merkle worktree hashes in \code{enforce\_closure\_gate.py} (or lexical witness advisories in standalone \code{SK-01/04}); and \textbf{Carrier~\circlednum{5}} enforces \textit{Builder-blind cold-start read-only verifier} isolation (hereafter \textit{the cold-start verifier}) \cite{knight1986independence,irving2018debate}.
+\end{stratumbox}
+
+\begin{propbox}{Proposition 1 (Precision-Gated Enforcement)}
+By Equations~\eqref{eq:overblock}--\eqref{eq:base-rate}, only Stratum-1A exact checks, Stratum-2 locks, and trace-bound Stratum-3 receipts ($\alpha_{\text{FP}} \approx 0$) may block completion (\code{exit=1}); soundy Stratum-1B heuristics must remain \code{exit=0} advisories, and \code{EPERM} must fail closed (\code{exit=3}). \textit{Falsifier:} Promoting soundy heuristics ($\alpha_{\text{FP}} > 0$) into blocking \code{exit=1} gates improves hidden-oracle accuracy without inducing false-positive lockouts, gate-evading AST indirection, or valid-test distortion.
+\end{propbox}
+
+\begin{propbox}{Proposition 2 (Micro-Kernel Budgeting \& History Reification)}
+To bound resident payload $B$---an engineering heuristic motivated by Equation~\eqref{eq:prefix-contagion}, not algebraically derived from it---we cap each skill routing file at $\le 3.2\text{ KB}$ ($\sim 800$ tokens, stricter than Table~\ref{tab:en-6} \code{DM-3}'s $4,096\text{ B}$ bloat threshold) and reify cross-horizon prohibitions and slice hashes on disk (\code{.agent-handoff.json}) before shadow sprawl seeds $V_{<t} > 0$. \textit{Falsifier:} Unhooked prose growth cuts Known-Rule Escape below 50\% across multi-compaction marathons.
+\end{propbox}
+
+\begin{propbox}{Proposition 3 (Producer Normalization \& Caller-Denominator Auditing)}
+Remediation gates must target upstream producer contracts (\code{SK-03}) and pair repository-wide caller-denominator audits (\code{SK-04}) with behavioral boundary tests where optional default parameters make omissions arity-legal. \textit{Falsifier:} Consumer symptom patches extinguish 24h re-fix chains, or static arity parity alone catches optional default-argument omissions without behavioral boundary tests.
+\end{propbox}
+
+\begin{propbox}{Proposition 4 (Builder-Blind Verification Separation \& Two-Regime Scope Hypothesis)}
+Closing premature verification stopping pairs post-edit trace-bound execution receipts (\textbf{Carrier~\circlednum{4}}) with the cold-start verifier (\textbf{Carrier~\circlednum{5}}), motivating a prospective \textbf{Two-Regime Scope Hypothesis}. When tasks fit inside one uncompacted window with runnable local tests (\textbf{Regime~I}: $L_{\text{task}} \ll C_{\text{eff}}$), or cross a single compaction boundary while hidden constraints remain derivable from on-disk contracts (\code{.agent-handoff.json}, Proposition~2) or resume summaries, functional pass rates should approach ceiling; here outer-loop verification primarily supplies deterministic caller-denominator and execution-receipt auditability while avoiding multi-turn Builder KV-cache replay. Conversely, across multi-cycle ($k \gg 1$) cascading compactions where constraints exist only in ephemeral dialogue history or lack local test oracles (\textbf{Deep Regime~II}: $L_{\text{session}} \gg C_{\text{eff}}$), we hypothesize that Carrier~\circlednum{4}+\circlednum{5} reduces false-completion escapes relative to turn-matched same-context self-review. \textit{Falsifier:} Falsified if Carrier~\circlednum{4}+\circlednum{5} fails to reduce false-completion escapes relative to turn-matched same-context self-review under multi-cycle ($k \gg 1$) unexternalized chat-constraint loss, or if a parent-framed non-blind subagent matches the cold-start verifier under identical context pollution.
+\end{propbox}

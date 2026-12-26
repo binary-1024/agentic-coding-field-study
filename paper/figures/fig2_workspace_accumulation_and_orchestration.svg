@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="388pt" height="496pt" viewBox="0 0 388 496" version="1.1">
+  <title>Figure 2: Sub-Commit Workspace Accumulation and Multi-Agent De-Inflation</title>
+  <rect x="0.00" y="0.00" width="388.00" height="496.00" fill="#FFFFFF" stroke="none"/>
+  <rect x="8.00" y="8.00" width="372.00" height="222.00" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.00" rx="5.50" ry="5.50"/>
+  <rect x="8.00" y="8.00" width="372.00" height="22.00" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.00" rx="5.50" ry="5.50"/>
+  <rect x="8.00" y="24.00" width="372.00" height="6.00" fill="#F1F5F9" stroke="none"/>
+  <line x1="8.00" y1="30.00" x2="380.00" y2="30.00" stroke="#CBD5E1" stroke-width="0.90" stroke-linecap="round"/>
+  <rect x="14.00" y="11.80" width="18.78" height="14.50" fill="#0072B2" stroke="#0072B2" stroke-width="0.90" rx="3.50" ry="3.50"/>
+  <text x="23.39" y="22.24" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#FFFFFF" text-anchor="middle" font-weight="bold">(a)</text>
+  <text x="37.78" y="22.80" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.60" fill="#111827" text-anchor="start" font-weight="bold">Sub-Commit ACI Mutations vs. Commits (I1, N=28)</text>
+  <line x1="128.00" y1="38.00" x2="128.00" y2="156.00" stroke="#E2E8F0" stroke-width="0.80" stroke-linecap="round" stroke-dasharray="2.5,2.5"/>
+  <text x="128.00" y="167.50" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#64748B" text-anchor="middle">0</text>
+  <line x1="183.33" y1="38.00" x2="183.33" y2="156.00" stroke="#E2E8F0" stroke-width="0.80" stroke-linecap="round" stroke-dasharray="2.5,2.5"/>
+  <text x="183.33" y="167.50" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#64748B" text-anchor="middle">30k</text>
+  <line x1="238.67" y1="38.00" x2="238.67" y2="156.00" stroke="#E2E8F0" stroke-width="0.80" stroke-linecap="round" stroke-dasharray="2.5,2.5"/>
+  <text x="238.67" y="167.50" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#64748B" text-anchor="middle">60k</text>
+  <line x1="294.00" y1="38.00" x2="294.00" y2="156.00" stroke="#E2E8F0" stroke-width="0.80" stroke-linecap="round" stroke-dasharray="2.5,2.5"/>
+  <text x="294.00" y="167.50" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#64748B" text-anchor="middle">90k</text>
+  <line x1="128.00" y1="38.00" x2="128.00" y2="156.00" stroke="#94A3B8" stroke-width="1.00" stroke-linecap="round"/>
+  <line x1="128.00" y1="156.00" x2="294.00" y2="156.00" stroke="#94A3B8" stroke-width="1.00" stroke-linecap="round"/>
+  <text x="211.00" y="179.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#64748B" text-anchor="middle" font-style="italic">Count (Linear Scale from 0)</text>
+  <text x="123.00" y="53.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="end" font-weight="bold">Corpus Edits (Full)</text>
+  <rect x="128.00" y="41.00" width="155.10" height="15.00" fill="#0072B2" stroke="none" rx="2.00" ry="2.00"/>
+  <text x="287.10" y="53.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="start" font-weight="bold">84,089</text>
+  <text x="123.00" y="76.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="end">N=28 Edits (Match)</text>
+  <rect x="128.00" y="64.00" width="81.55" height="15.00" fill="#56B4E9" stroke="none" rx="2.00" ry="2.00"/>
+  <text x="213.55" y="76.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="start" font-weight="bold">44,213</text>
+  <text x="123.00" y="99.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="end">Conserv. Tool Calls</text>
+  <rect x="128.00" y="87.00" width="63.27" height="15.00" fill="#0072B2" stroke="none" rx="2.00" ry="2.00"/>
+  <text x="195.27" y="99.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="start" font-weight="bold">34,301</text>
+  <text x="123.00" y="122.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="end">Dirty Git (11/28)</text>
+  <rect x="128.00" y="110.00" width="3.31" height="15.00" fill="#D55E00" stroke="none" rx="2.00" ry="2.00"/>
+  <text x="135.31" y="122.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="start" font-weight="bold">1,796</text>
+  <text x="123.00" y="145.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="end" font-weight="bold">Agent-Era Commits</text>
+  <rect x="128.00" y="133.00" width="2.00" height="15.00" fill="#009E73" stroke="none" rx="2.00" ry="2.00"/>
+  <text x="134.00" y="145.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="start" font-weight="bold">1,087 (1.0x base)</text>
+  <text x="16.00" y="198.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#B45309" text-anchor="start" font-weight="bold">Uncommitted code: 79.63% (14,001/17,582) | No .git: 9/28 | 0-Commit: 11/28</text>
+  <text x="16.00" y="214.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#334155" text-anchor="start">Excludes 1,043 Single-S01 cron commits; 1,576 untracked + 220 modified.</text>
+  <rect x="8.00" y="238.00" width="372.00" height="254.00" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.00" rx="5.50" ry="5.50"/>
+  <rect x="8.00" y="238.00" width="372.00" height="22.00" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.00" rx="5.50" ry="5.50"/>
+  <rect x="8.00" y="254.00" width="372.00" height="6.00" fill="#F1F5F9" stroke="none"/>
+  <line x1="8.00" y1="260.00" x2="380.00" y2="260.00" stroke="#CBD5E1" stroke-width="0.90" stroke-linecap="round"/>
+  <rect x="14.00" y="241.80" width="19.22" height="14.50" fill="#D55E00" stroke="#D55E00" stroke-width="0.90" rx="3.50" ry="3.50"/>
+  <text x="23.61" y="252.24" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#FFFFFF" text-anchor="middle" font-weight="bold">(b)</text>
+  <text x="38.22" y="252.80" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.60" fill="#111827" text-anchor="start" font-weight="bold">Orchestration Skew &amp; Codex Token De-Inflation (AF-7)</text>
+  <line x1="126.00" y1="266.00" x2="126.00" y2="360.00" stroke="#E2E8F0" stroke-width="0.80" stroke-linecap="round" stroke-dasharray="2.0,2.0"/>
+  <text x="126.00" y="372.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#64748B" text-anchor="middle">0%</text>
+  <line x1="192.00" y1="266.00" x2="192.00" y2="360.00" stroke="#E2E8F0" stroke-width="0.80" stroke-linecap="round" stroke-dasharray="2.0,2.0"/>
+  <text x="192.00" y="372.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#64748B" text-anchor="middle">50%</text>
+  <line x1="258.00" y1="266.00" x2="258.00" y2="360.00" stroke="#E2E8F0" stroke-width="0.80" stroke-linecap="round" stroke-dasharray="2.0,2.0"/>
+  <text x="258.00" y="372.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#64748B" text-anchor="middle">100%</text>
+  <line x1="126.00" y1="266.00" x2="126.00" y2="360.00" stroke="#94A3B8" stroke-width="1.00" stroke-linecap="round"/>
+  <line x1="126.00" y1="360.00" x2="258.00" y2="360.00" stroke="#94A3B8" stroke-width="1.00" stroke-linecap="round"/>
+  <text x="121.00" y="280.50" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="end">Claude 0-Spawn (n=269)</text>
+  <rect x="126.00" y="269.00" width="118.26" height="14.50" fill="#56B4E9" stroke="none" rx="2.00" ry="2.00"/>
+  <line x1="238.69" y1="276.25" x2="248.36" y2="276.25" stroke="#111827" stroke-width="1.00" stroke-linecap="round"/>
+  <line x1="238.69" y1="273.85" x2="238.69" y2="278.65" stroke="#111827" stroke-width="1.00" stroke-linecap="round"/>
+  <line x1="248.36" y1="273.85" x2="248.36" y2="278.65" stroke="#111827" stroke-width="1.00" stroke-linecap="round"/>
+  <text x="263.00" y="280.50" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="start" font-weight="bold">89.59% (241/269)</text>
+  <text x="121.00" y="303.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="end">Codex 0-Spawn (n=377)</text>
+  <rect x="126.00" y="291.50" width="111.69" height="14.50" fill="#0072B2" stroke="none" rx="2.00" ry="2.00"/>
+  <line x1="232.43" y1="298.75" x2="242.04" y2="298.75" stroke="#111827" stroke-width="1.00" stroke-linecap="round"/>
+  <line x1="232.43" y1="296.35" x2="232.43" y2="301.15" stroke="#111827" stroke-width="1.00" stroke-linecap="round"/>
+  <line x1="242.04" y1="296.35" x2="242.04" y2="301.15" stroke="#111827" stroke-width="1.00" stroke-linecap="round"/>
+  <text x="263.00" y="303.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="start" font-weight="bold">84.62% (319/377)</text>
+  <text x="121.00" y="325.50" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="end">Open-Handle Complete</text>
+  <rect x="126.00" y="314.00" width="124.12" height="14.50" fill="#009E73" stroke="none" rx="2.00" ry="2.00"/>
+  <line x1="248.20" y1="321.25" x2="251.68" y2="321.25" stroke="#111827" stroke-width="1.00" stroke-linecap="round"/>
+  <line x1="248.20" y1="318.85" x2="248.20" y2="323.65" stroke="#111827" stroke-width="1.00" stroke-linecap="round"/>
+  <line x1="251.68" y1="318.85" x2="251.68" y2="323.65" stroke="#111827" stroke-width="1.00" stroke-linecap="round"/>
+  <text x="263.00" y="325.50" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="start" font-weight="bold">94.03% (1181/1256)</text>
+  <text x="121.00" y="348.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="end">Roots Full-Access+Never</text>
+  <rect x="126.00" y="336.50" width="116.59" height="14.50" fill="#E69F00" stroke="none" rx="2.00" ry="2.00"/>
+  <line x1="237.80" y1="343.75" x2="246.37" y2="343.75" stroke="#111827" stroke-width="1.00" stroke-linecap="round"/>
+  <line x1="237.80" y1="341.35" x2="237.80" y2="346.15" stroke="#111827" stroke-width="1.00" stroke-linecap="round"/>
+  <line x1="246.37" y1="341.35" x2="246.37" y2="346.15" stroke="#111827" stroke-width="1.00" stroke-linecap="round"/>
+  <text x="263.00" y="348.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="start" font-weight="bold">88.33% (333/377)</text>
+  <line x1="16.00" y1="381.00" x2="372.00" y2="381.00" stroke="#E2E8F0" stroke-width="1.00" stroke-linecap="round"/>
+  <text x="16.00" y="396.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="start" font-weight="bold">Codex Fork Token De-Inflation (21.6x Rollout Net / 26.4x SQLite Root):</text>
+  <text x="103.00" y="415.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="end">Raw Prefix Sum</text>
+  <rect x="108.00" y="403.00" width="114.00" height="15.00" fill="#D55E00" stroke="none" rx="2.00" ry="2.00"/>
+  <text x="227.00" y="415.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#D55E00" text-anchor="start" font-weight="bold">1.538T rollouts (1.537T SQLite)</text>
+  <text x="103.00" y="436.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="end" font-weight="bold">True Dedup Net</text>
+  <rect x="108.00" y="424.00" width="5.27" height="15.00" fill="#009E73" stroke="none" rx="2.00" ry="2.00"/>
+  <text x="118.27" y="436.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#009E73" text-anchor="start" font-weight="bold">71.04B (52.8B+18.23B) | SQLite root 58.27B</text>
+  <text x="16.00" y="459.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#334155" text-anchor="start">Dedup KV cache hit: 96.20% across 220,369 finished shell commands;</text>
+  <text x="16.00" y="475.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#334155" text-anchor="start">Claude non-root: 1,188 Task + 1,115 wf_* = 2,303 transcripts.</text>
+</svg>

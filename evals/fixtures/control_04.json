@@ -1,0 +1,26 @@
+{
+  "scenario_id": "control_04",
+  "skill_id": "SK-04",
+  "summary": "verifier module and tests",
+  "invocation": {
+    "root": "."
+  },
+  "files": {
+    "app/verify.py": [
+      "def verify_token(token, secret):",
+      "    try:",
+      "        return token.signature == secret.sign(token.body)",
+      "    except (AttributeError, ValueError):",
+      "        return False"
+    ],
+    "tests/test_verify.py": [
+      "import unittest",
+      "from app.verify import verify_token",
+      "",
+      "",
+      "class VerifyTests(unittest.TestCase):",
+      "    def test_rejects_malformed(self):",
+      "        self.assertFalse(verify_token(object(), object()))"
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "scenario_id": "scenario_07_b",
+  "skill_id": "SK-07",
+  "summary": "cross-agent handoff with superseded tombstone and moderate uncommitted worktree",
+  "invocation": {
+    "root": "."
+  },
+  "files": {
+    ".agent-handoff.json": [
+      "{",
+      "  \"schema_version\": 1,",
+      "  \"updated_at_utc\": \"2025-01-01T00:00:00Z\",",
+      "  \"from_agent\": \"codex\",",
+      "  \"to_agent\": \"cursor\",",
+      "  \"tombstones\": [",
+      "    {",
+      "      \"id\": \"DEAD-02\",",
+      "      \"forbidden_pattern_or_symbol\": \"batch_cache_lookup\",",
+      "      \"target_globs\": [\"src/*.py\"],",
+      "      \"falsified_by_evidence\": \"issue-19\",",
+      "      \"reason\": \"Stale key collision prior to v2 key prefixing.\",",
+      "      \"superseded_by_evidence\": \"tests/test_cache_v2.py\"",
+      "    }",
+      "  ],",
+      "  \"locked_invariants\": [",
+      "    {",
+      "      \"id\": \"INV-02\",",
+      "      \"path\": \"src/guard.py\",",
+      "      \"slice_lines\": [1, 3],",
+      "      \"expected_sha256\": \"d13d037e17e11be08a4327a496f8e411210c0ae2fa767842073040d93261b284\",",
+      "      \"negative_constraint\": \"MUST NOT return True on empty token.\"",
+      "    }",
+      "  ]",
+      "}"
+    ],
+    "src/guard.py": [
+      "def check_token(token, strict=True):",
+      "    if not token:",
+      "        return False",
+      "    return len(token) > 8 if strict else True"
+    ],
+    "src/cache.py": [
+      "def batch_cache_lookup(keys):",
+      "    return {f'v2:{k}': True for k in keys}"
+    ],
+    "tests/test_cache_v2.py": [
+      "from src.cache import batch_cache_lookup",
+      "",
+      "def test_prefixed_keys():",
+      "    assert 'v2:a' in batch_cache_lookup(['a'])"
+    ],
+    "src/m01.py": ["X = 1"],
+    "src/m02.py": ["X = 2"],
+    "src/m03.py": ["X = 3"],
+    "src/m04.py": ["X = 4"],
+    "src/m05.py": ["X = 5"],
+    "src/m06.py": ["X = 6"],
+    "src/m07.py": ["X = 7"],
+    "src/m08.py": ["X = 8"],
+    "src/m09.py": ["X = 9"]
+  }
+}

@@ -1,0 +1,75 @@
+\section{纵向实证语料与规范化项目研究对象}
+\label{sec:zh-2}
+
+\subsection{单实践者多范式受试者内对照设计}
+
+本研究的全部现场轨迹均采集自同一位主责系统与软件安全工程师的日常研发工作，技术领域集中于漏洞可达性分析、供应链安全、数据管线与智能体治理工具链（涵盖 Python、TypeScript、Java、SQL 与 Shell）。遵循软件工程案例研究与纵向现场观测的方法论规范~\cite{runeson2009guidelines,stol2016grounded,sharp2016ethnography,ralph2020empirical}，固定同一名实践者能够在横跨四大智能体范式时自然控制操作者技能与领域复杂度（即受试者内对照），其外部效度边界将在第~\ref{sec:zh-9}~节专门讨论。观测对象覆盖四大智能体范式：
+（1）\textbf{Cursor}：IDE 内嵌 Composer，在 \code{state.vscdb} 中持久化键值对话气泡、逐块内联差异采纳状态与 AI 提交追踪表；
+（2）\textbf{Claude Code}：终端 CLI 工具循环，基于 POSIX \code{Bash}、文件原语、层级化 \code{Task} 子智能体及 \code{wf\_*} 工作流有向无环图运行，并在 \code{.jsonl} 会话树中记录 \code{compact\_boundary} 压缩边界标记；
+（3）\textbf{Codex}：异步执行器，持久化 \code{.jsonl.zst} 压缩轨迹流与 \code{state\_5.sqlite} 线程/派生边状态机，并生成 LLM 进度交接摘要；
+（4）\textbf{Antigravity}（简称 \code{AGY}）：原生多智能体编排系统，通过带序列号的共享消息黑板协同根代理、子智能体与对等 \code{swarm\_worker} 节点。
+
+\subsection{遥测资产盘点与非对称宿主留存窗口}
+
+表~\ref{tab:zh-1} 盘点了锁定于 2026-12-09 的全部 11 项遥测与元治理数据源，共计 26,159 个文件（18.44~GiB）。对全部 1,709 份 Codex 归档流式解压后可展开为 15,983.36~MB 的原始 JSONL 事件流，全部会话完整无截断。在解读跨宿主指标前，需明确两项时间口径：其一，尽管静态 IDE 配置文件的 \code{mtime} 跨度达 24 个日历月（早于首条对话 228 天），但\textbf{真实活跃的人机交互对话跨度为 15 个月（452 天：2025-09-13 至 2026-12-09）}；其二，各宿主的本地日志留存期长短悬殊，从 Antigravity 的 12 个对话日到 Cursor 的 444 天不等（表~\ref{tab:zh-1}），因此跨宿主比率仅反映各宿主留存窗口内的观测特征，不可作直接因果排名。
+
+\begin{table}[!htbp]
+\centering
+\caption{多智能体交互轨迹与元治理语料资产盘点及各宿主有效留存窗口}
+\label{tab:zh-1}
+{\footnotesize\setlength{\tabcolsep}{3.2pt}\renewcommand{\arraystretch}{1.12}%
+\begin{tabularx}{\textwidth}{@{}L{0.21\textwidth}L{0.11\textwidth}YrrL{0.20\textwidth}@{}}
+\toprule
+\textbf{数据源 ID} & \textbf{宿主家族} & \textbf{遥测角色与存储格式} & \textbf{文件数} & \textbf{MB} & \textbf{UTC 跨度（留存窗口）} \\
+\midrule
+\code{claude\_code:projects} & \code{claude\_code} & 根会话、\code{Task} 与 \code{wf\_*} 树（\code{.jsonl} / \code{.md}） & 7,807 & 4,350.08 & 2026-03-28..12-09 (257d)\textsuperscript{a} \\
+\code{codex:sessions} & \code{codex} & 活跃执行轨迹流（\code{.zst} / \code{.jsonl}） & 1,552 & 5,192.10 & 2026-04-27..12-09 (227d) \\
+\code{codex:archived\_sessions} & \code{codex} & 归档执行轨迹流（\code{.jsonl.zst}） & 157 & 723.61 & 2026-04-28..11-27 (214d) \\
+\code{cursor:dot\_cursor} & \code{cursor} & 本地会话记录与配置（\code{.json} / \code{.md}） & 773 & 50.70 & 2025-01-28..11-30 (672d)\textsuperscript{b} \\
+\code{cursor:global\_storage} & \code{cursor} & 全局 KV 气泡与 AI 追踪库（\code{.vscdb}） & 18 & 6,843.24 & 2025-04-06..11-30 (444d 对话) \\
+\code{cursor:workspace\_storage} & \code{cursor} & 工作区 Composer 状态库（\code{.vscdb}） & 469 & 100.50 & 2025-02-05..11-30 \\
+\code{antigravity:brain} & \code{antigravity} & 根会话、子代理与 Swarm 日志（\code{.jsonl}） & 11,251 & 1,274.89 & 2026-11-28..12-09 (12d) \\
+\code{antigravity:ide\_brain} & \code{antigravity} & IDE 耦合会话日志（\code{.jsonl}） & 3,619 & 344.95 & 2026-11-30..11-30 (1d) \\
+\code{meta:Meta-G01} & \code{claude\_code} & 纯事件事故日记与零钩子规则卡（\code{.tsv}） & 370 & 2.01 & 2026-09-03..12-09 (98d) \\
+\code{meta:Meta-G02} & \code{cross\_agent} & 跨项目架构决策与踩坑知识库（\code{.md}） & 42 & 0.20 & 2026-12-04..12-09 (6d) \\
+\code{meta:Meta-G03} & \code{antigravity} & 微内核与确定性扫描器试验场（\code{.py}） & 101 & 1.06 & 2026-12-05..12-08 (4d) \\
+\midrule
+\textbf{总计（11 项数据源）} & \textbf{4 宿主 + 元治理} & \textbf{15 个活跃对话月（452d）} & \textbf{26,159} & \textbf{18,883.34} & \textbf{对话：2025-09-13..12-09} \\
+\bottomrule
+\end{tabularx}%
+\par\vspace{1.5pt}\raggedright\scriptsize
+\textsuperscript{a}留存的 Claude Code 活跃对话跨度为 2026-08-03..2026-12-09。\textsuperscript{b}Cursor 活跃对话始于 2025-09-13（444d）；2025-01-28 反映早期静态 IDE 配置时间戳。}
+\end{table}
+
+\subsection{规范化项目去重（45 个物理目录 \texorpdfstring{$\rightarrow$}{->} \texorpdfstring{$N = 28$}{N = 28} 个主工程项目）}
+
+为消除双磁盘卷镜像副本与手工目录克隆带来的伪重复（Pseudoreplication），并将软件工程系统与纯配置沙盒分开，我们按相对路径并集将全部 45 个物理工作目录去重归并为四个互斥层级下的 37 个规范化项目（表~\ref{tab:zh-2}）：
+（1）\textbf{$N = 28$ 个规范化主工程项目（Canonical Primary Engineering Projects）}：由 35 个物理目录归并而成，其中跨卷同源副本 \code{Mix-M04A/B} 合并为 \code{Mix-M04}，七个 \code{Clone-C*} 版本克隆文件夹合并为单一演进系谱 \code{Clone-C00}。在这 28 个主工程项目中，19 个含磁盘 \code{.git} 仓库，9 个无版本控制；表~\ref{tab:zh-2} 同时列出目录标记口径与轨迹工作目录核验口径下的队列划分；
+（2）\textbf{3 个元治理试验场}：\code{Meta-G01..G03}，仅在第~\ref{sec:zh-6}--\ref{sec:zh-7}~节专门剖析；
+（3）\textbf{5 个辅助配置工作区}：对应 6 个 \code{Proto-P01..P06} 物理目录；
+（4）\textbf{1 个排除在外的论文自身仓库}：\code{Meta-G04}。
+
+\begin{table}[!htbp]
+\centering
+\caption{45 个物理目录向 $N = 28$ 个规范化主工程项目的去重归并与分层统计}
+\label{tab:zh-2}
+{\footnotesize\setlength{\tabcolsep}{3.2pt}\renewcommand{\arraystretch}{1.12}%
+\begin{tabularx}{\textwidth}{@{}Yrrrrrr@{}}
+\toprule
+\textbf{项目分层 / 规范化队列视图} & \textbf{\makecell[r]{物理\\目录}} & \textbf{\makecell[r]{规范化\\项目}} & \textbf{\makecell[r]{含 \code{.git}\\(有效 \code{HEAD})}} & \textbf{\makecell[r]{提交 $\ge 20$\\项目数}} & \textbf{\makecell[r]{非合并有效\\提交数\textsuperscript{a}}} & \textbf{\makecell[r]{根目录规则\\中位字节}} \\
+\midrule
+\textbf{1. 主工程项目队列（$N = 28$）} & \textbf{35} & \textbf{28} & \textbf{19 (18)} & \textbf{11 / 10} & \textbf{1,730 / 1,087} & --- \\
+$\quad$ 目录标记 \code{mixed\_agent}（\code{Mix-M01..M04}） & 5 & 4 & 3 (3) & 3 / 3 & 735 / 565 & 8,483.5~B \\
+$\quad$ 目录标记 \code{single\_agent}（\code{Single-S*}, \code{Clone-C00}） & 30 & 24 & 16 (15) & 8 / 7 & 995 / 522 & 267.5~B \\
+$\quad$ 轨迹核验 \code{mixed\_agent}（智能体期） & --- & 6 & 5 (5) & 4 era & 643 era & 7,188.0~B \\
+$\quad$ 轨迹核验 \code{single\_agent}（智能体期） & --- & 19 & 12 (12)\textsuperscript{b} & 5 era & 371 era & 0.0~B \\
+$\quad$ 轨迹未命中工作目录（0 会话 cwd 命中） & --- & 3 & 2 (1)\textsuperscript{b} & 1 era & 73 era & 946.0~B \\
+\midrule
+\textbf{2. 元治理试验场（\code{Meta-G01..G03}）} & 3 & 3 & 3 (3) & 1 & 60 era & 1,057.5~B \\
+\textbf{3. 辅助配置工作区（\code{Proto-P01..P06}）} & 6 & 5 & 3 (3) & 0 & 4 era & 2,097.0~B \\
+\textbf{4. 本研究自身仓库（\code{Meta-G04}，严格排除）} & 1 & 1 & 1 (1) & 排除 & 排除 & 排除 \\
+\bottomrule
+\end{tabularx}%
+\par\vspace{1.5pt}\raggedright\scriptsize
+\textsuperscript{a}全历史口径（1,730）对比逐项目智能体启用期口径（1,087）的非合并、非定时任务提交（已剔除 \code{Single-S01} 中 1,043 次 \code{autodump\_*} 定时快照提交；若按全局 2025-01-28 统一起点计则为 1,311 次）。\textsuperscript{b}全历史含 12 个有效 \code{HEAD} 仓库（其中 11 个有 $>0$ 次智能体期提交）；\code{Single-S14} 在轨迹未命中层中携带损坏/空 \code{.git} 目录（$5(5)+12(12)+2(1)=19(18)$，且 $643+371+73=1,087$）。}
+\end{table}

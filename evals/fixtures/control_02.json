@@ -1,0 +1,29 @@
+{
+  "scenario_id": "control_02",
+  "skill_id": "SK-02",
+  "summary": "single-source repo snapshot",
+  "invocation": {
+    "root": "."
+  },
+  "files": {
+    "AGENTS.md": [
+      "# Repo rules",
+      "",
+      "Subshell PATH: export PATH=\"/opt/homebrew/bin:$PATH\".",
+      "Tests: python3 -m unittest discover -s tests"
+    ],
+    "STATUS.md": [
+      "# Status",
+      "",
+      "All milestones on track."
+    ],
+    "src/main.py": [
+      "def handler(request):",
+      "    return request"
+    ],
+    "tests/test_main.py": [
+      "def test_main():",
+      "    assert 1 + 1 == 2"
+    ]
+  }
+}

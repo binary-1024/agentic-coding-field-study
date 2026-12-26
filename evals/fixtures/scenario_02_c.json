@@ -1,0 +1,23 @@
+{
+  "scenario_id": "scenario_02_c",
+  "skill_id": "SK-02",
+  "summary": "rule file at the byte threshold",
+  "invocation": {
+    "root": "."
+  },
+  "files": {
+    "AGENTS.md": [
+      "# Repo rules",
+      "",
+      "Subshell PATH: export PATH=\"/opt/homebrew/bin:$PATH\"."
+    ],
+    "STATUS.md": [
+      "# Status",
+      "",
+      "ok"
+    ]
+  },
+  "pad_to_bytes": {
+    "AGENTS.md": 4097
+  }
+}

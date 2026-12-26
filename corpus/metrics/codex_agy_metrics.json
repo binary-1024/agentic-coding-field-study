@@ -1,0 +1,1435 @@
+{
+  "schema_version": "codex_agy_metrics/v3",
+  "sampled_at_utc": "2026-12-09T05:49:12Z",
+  "generator": "pipeline/mine_codex_agy.py",
+  "pre_trend_collapse_detected": true,
+  "v071_python_c_causal_claim_retracted": true,
+  "effective_retention_windows": {
+    "cursor_days": 672,
+    "cursor_active_dialogue_days": 444,
+    "codex_days": 227,
+    "claude_code_days": 257,
+    "antigravity_days": 12,
+    "meta_g01_days": 98,
+    "meta_g03_days": 4,
+    "active_dialogue_earliest_date": "2025-09-13",
+    "active_dialogue_months": 15,
+    "static_config_earliest_date": "2025-01-28",
+    "host_ranges_utc_date": {
+      "cursor_all_artifacts": [
+        "2025-01-28",
+        "2026-11-30"
+      ],
+      "cursor_active_dialogue": [
+        "2025-09-13",
+        "2026-11-30"
+      ],
+      "codex": [
+        "2026-04-27",
+        "2026-12-09"
+      ],
+      "claude_code": [
+        "2026-03-28",
+        "2026-12-09"
+      ],
+      "antigravity": [
+        "2026-11-28",
+        "2026-12-09"
+      ],
+      "meta_g01": [
+        "2026-09-03",
+        "2026-12-09"
+      ],
+      "meta_g03": [
+        "2026-12-05",
+        "2026-12-08"
+      ]
+    },
+    "retention_asymmetry_note": "Cross-host trace comparisons are bounded by unequal local retention windows (Antigravity 12 days vs Claude Code 257 days vs Codex 227 days vs Cursor active dialogue 444 days / 672 days incl. static 2025-01-28 IDE config); cross-host rates are observational within each host's window."
+  },
+  "heuristics_note": "user_correction_cues use a zh+en lexicon heuristic over human turns (excluding neutral polar questions) after stripping IDE/harness envelopes; failure categories are deterministic regex/exit-code rules in classify_command_failure(); era splits are strictly observational and the v0.7.1 python -c causal claim is explicitly retracted due to pre-trend collapse across 2026-12-01..12-06.",
+  "codex": {
+    "session_index": {
+      "rows": 407,
+      "unique_thread_ids": 384,
+      "untitled_threads": 1,
+      "rows_by_month": {
+        "2026-04": 14,
+        "2026-05": 50,
+        "2026-06": 43,
+        "2026-07": 84,
+        "2026-08": 68,
+        "2026-09": 83,
+        "2026-10": 29,
+        "2026-11": 34,
+        "2026-12": 2
+      }
+    },
+    "history": {
+      "prompts": 260,
+      "unique_sessions": 21,
+      "correction_cue_prompts": 12,
+      "correction_cue_rate_pct": 4.62,
+      "user_compact_commands": 0,
+      "prompts_per_session": {
+        "n": 21,
+        "median": 1.0,
+        "p25": 1.0,
+        "p50": 1.0,
+        "p75": 3.0,
+        "p90": 21.0,
+        "iqr": 2.0,
+        "max": 116.0,
+        "sum": 260.0
+      },
+      "first_date": "2026-05-03",
+      "last_date": "2026-08-13"
+    },
+    "state_sqlite": {
+      "status": "readable",
+      "threads_total": 1700,
+      "root_threads_total": 377,
+      "spawned_subagent_threads": 1322,
+      "system_guardian_threads": 1,
+      "thread_partition_3way": {
+        "root_threads": 377,
+        "spawned_subagent_threads": 1322,
+        "system_guardian_threads": 1,
+        "sum_check": 1700,
+        "mutually_exclusive_and_exhaustive": true
+      },
+      "threads_archived": 157,
+      "threads_with_user_event": 0,
+      "threads_by_month": {
+        "2026-04": 16,
+        "2026-05": 78,
+        "2026-06": 61,
+        "2026-07": 492,
+        "2026-08": 163,
+        "2026-09": 241,
+        "2026-10": 339,
+        "2026-11": 282,
+        "2026-12": 28
+      },
+      "source_distribution": {
+        "subagent:thread_spawn": 1322,
+        "vscode": 325,
+        "exec": 28,
+        "cli": 23,
+        "unknown": 1,
+        "subagent:guardian": 1
+      },
+      "subagent_threads": 1323,
+      "sandbox_policy_distribution": {
+        "disabled": 1448,
+        "danger-full-access": 144,
+        "managed:restricted:net=restricted": 86,
+        "read-only": 21,
+        "workspace-write": 1
+      },
+      "approval_mode_distribution": {
+        "never": 1633,
+        "on-request": 66,
+        "granular": 1
+      },
+      "full_access_and_never_approve_threads": 1592,
+      "full_access_and_never_approve_pct": 93.65,
+      "root_full_access_and_never_approve_threads": 333,
+      "root_full_access_and_never_approve_pct": 88.33,
+      "root_never_approve_threads": 370,
+      "root_never_approve_pct": 98.14,
+      "model_provider_distribution": {
+        "custom": 1592,
+        "openai": 108
+      },
+      "model_distribution_top": {
+        "gpt-5.6-sol": 640,
+        "gpt-6-astra": 414,
+        "gpt-6.1-sol": 319,
+        "gpt-6.2-astra": 136,
+        "gpt-5.5": 91,
+        "gpt-5.4": 90,
+        "unset": 4,
+        "gpt-5.6-terra": 3,
+        "gpt-6.2-sol": 2,
+        "gpt-5.6-luna": 1
+      },
+      "reasoning_effort_distribution": {
+        "xhigh": 866,
+        "ultra": 783,
+        "high": 36,
+        "medium": 9,
+        "unset": 4,
+        "low": 2
+      },
+      "distinct_cli_versions": 25,
+      "tokens_used": {
+        "n": 1700,
+        "median": 7133678.0,
+        "p25": 855945.5,
+        "p50": 7133678.0,
+        "p75": 862049242.25,
+        "p90": 3630177614.2,
+        "iqr": 861193296.75,
+        "max": 7322759057.0,
+        "sum": 1536956178473.0
+      },
+      "deduplicated_root_tokens_used": {
+        "root_trees_n": 377,
+        "sum": 58274850597,
+        "sum_billions": 58.27,
+        "median": 1602432.0,
+        "p50": 1602432.0,
+        "p50_millions": 1.6,
+        "p75": 28025497.0,
+        "p75_millions": 28.03,
+        "p90": 208090138.4,
+        "p90_millions": 208.09,
+        "max": 7322759057,
+        "max_billions": 7.32,
+        "raw_all_rows_sum": 1536956178473,
+        "raw_all_rows_trillions": 1.537,
+        "fork_inherited_counter_inflation_factor_x": 26.4,
+        "inflation_mechanism": "Codex SQLite initializes each forked child thread's tokens_used counter with its parent's cumulative context tokens at fork time; summing all SQLite rows double-counts parent prefixes across high-fanout verification batches. See rollouts.token_usage for exact post-fork net child token deltas summed with root trees."
+      },
+      "top_cwd_basenames": {
+        "Single-S01": 503,
+        "Mix-M01": 257,
+        "Mix-M02": 114,
+        "Mix-M04": 112,
+        "Mix-M03": 98,
+        "test": 95,
+        "Single-S14": 60
+      },
+      "spawn_edges_total": 1322,
+      "spawn_edge_status": {
+        "open": 1256,
+        "closed": 66
+      },
+      "spawn_open_edge_pct": 95.01,
+      "unclosed_reusable_handles": {
+        "unclosed_handles": 1256,
+        "spawn_edges_total": 1322,
+        "unclosed_handle_pct": 95.01,
+        "parents_spawning_total": 196,
+        "parents_never_calling_close_agent": 190,
+        "parents_never_calling_close_agent_pct": 96.94,
+        "child_rollout_completion_sample": {
+          "sampling": "full_post_fork_census_of_all_open_edges",
+          "open_edges_total": 1256,
+          "sampled_children": 1256,
+          "inspected_children": 1256,
+          "missing_rollout_files": 0,
+          "task_complete": 1181,
+          "task_complete_pct": 94.03,
+          "turn_aborted": 75,
+          "turn_aborted_pct": 5.97,
+          "other": 0,
+          "other_pct": 0.0
+        },
+        "child_rollout_completion_census": {
+          "sampling": "full_post_fork_census_of_all_open_edges",
+          "open_edges_total": 1256,
+          "sampled_children": 1256,
+          "inspected_children": 1256,
+          "missing_rollout_files": 0,
+          "task_complete": 1181,
+          "task_complete_pct": 94.03,
+          "turn_aborted": 75,
+          "turn_aborted_pct": 5.97,
+          "other": 0,
+          "other_pct": 0.0
+        },
+        "semantics": "thread_spawn_edges.status=='open' denotes an unclosed reusable agent handle because parents omit optional close_agent; full post-fork census across all open handles verifies each child's own terminal post-fork state (`task_complete` vs `turn_aborted`)."
+      },
+      "root_fanout_distribution": {
+        "roots_total": 377,
+        "roots_spawning_zero": 319,
+        "roots_spawning_zero_pct": 84.62,
+        "median": 0.0,
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 3.0,
+        "max": 393,
+        "depth1_spawns_from_roots": 1091,
+        "depth2_plus_nested_spawns": 231,
+        "top3_roots_subagents": 556,
+        "top3_roots_share_pct": 42.06,
+        "top3_roots_share_of_all_spawns_pct": 42.06,
+        "top3_roots_share_of_depth1_spawns_pct": 50.96
+      },
+      "spawn_parents": 196,
+      "spawn_fanout": {
+        "n": 196,
+        "median": 2.0,
+        "p25": 1.0,
+        "p50": 2.0,
+        "p75": 3.0,
+        "p90": 10.5,
+        "iqr": 2.0,
+        "max": 393.0,
+        "sum": 1322.0
+      },
+      "spawn_tree_max_depth": 4,
+      "spawn_children_missing_thread_row": 0,
+      "rollout_migration_skipped": {
+        "failed": 30
+      }
+    },
+    "rollouts": {
+      "total_sessions": 1709,
+      "population": {
+        "sessions_jsonl": 63,
+        "sessions_zst": 1489,
+        "archived_zst": 157,
+        "archived_jsonl": 0,
+        "total_uncompressed_jsonl_mb": 2169.44,
+        "total_compressed_mb": 3746.28,
+        "total_compressed_zst_mb": 3746.28,
+        "total_on_disk_mb": 5915.72
+      },
+      "sampling": {
+        "method": "all plain .jsonl + sha256(filename)-ordered first-K .zst per (store, YYYY-MM) stratum (K<=0: full census)",
+        "per_stratum_k": 0,
+        "max_uncompressed_bytes_per_session": 0,
+        "stream_cap_active": false,
+        "strata": 16,
+        "selected": 1709,
+        "skipped_zst_no_binary": 0,
+        "stream_capped_sessions_count": 0,
+        "stream_capped_sessions_disclosure": []
+      },
+      "deep_parsed_sessions": 1709,
+      "deep_parsed_uncompressed_mb": 15983.36,
+      "truncated_sessions": 0,
+      "forked_or_child_sessions": 1335,
+      "fork_replayed_commands_deduplicated": 9109,
+      "tool_calls_total": 487222,
+      "tool_calls_top": {
+        "exec": 348870,
+        "exec_command": 44861,
+        "wait": 31302,
+        "send_message": 26725,
+        "write_stdin": 8386,
+        "followup_task": 5273,
+        "wait_agent": 5253,
+        "apply_patch": 5163,
+        "list_agents": 3684,
+        "SubAgentActivity": 1651,
+        "spawn_agent": 1564,
+        "update_plan": 1407,
+        "FileChange": 793,
+        "sleep": 448,
+        "interrupt_agent": 299
+      },
+      "shell_commands_finished": 220369,
+      "shell_commands_failed": 18218,
+      "shell_failure_rate_pct": 8.27,
+      "exit_code_top": {
+        "0": 202151,
+        "1": 14090,
+        "2": 1985,
+        "127": 576,
+        "101": 521,
+        "128": 264,
+        "130": 113,
+        "255": 107,
+        "143": 100,
+        "-1": 97,
+        "5": 80,
+        "7": 40
+      },
+      "failure_categories": {
+        "nonzero_other": 16663,
+        "exit_127_command_not_found": 592,
+        "git_fatal_128": 305,
+        "timeout_or_killed": 254,
+        "syntax_or_quote_error": 207,
+        "eperm_sandbox": 166,
+        "auth_denied": 86,
+        "python_dash_c_quote_error": 23,
+        "quote_collapse_127": 2
+      },
+      "python_dash_c_commands": 3455,
+      "python_dash_c_share_of_commands_pct": 1.57,
+      "compactions_total": 4817,
+      "raw_compactions_including_fork_replay": 5400,
+      "fork_replayed_compactions_deduplicated": 583,
+      "handoff_summary_compactions": 4211,
+      "compactions_per_session": {
+        "n": 1709,
+        "median": 0.0,
+        "p25": 0.0,
+        "p50": 0.0,
+        "p75": 1.0,
+        "p90": 2.0,
+        "iqr": 1.0,
+        "max": 327.0,
+        "sum": 4817.0
+      },
+      "top_compaction_sessions": [
+        {
+          "compactions": 327,
+          "month": "2026-07",
+          "user_messages": 25,
+          "commands": 2190
+        },
+        {
+          "compactions": 321,
+          "month": "2026-09",
+          "user_messages": 65,
+          "commands": 27954
+        },
+        {
+          "compactions": 245,
+          "month": "2026-09",
+          "user_messages": 16,
+          "commands": 20207
+        },
+        {
+          "compactions": 230,
+          "month": "2026-08",
+          "user_messages": 9,
+          "commands": 1285
+        },
+        {
+          "compactions": 206,
+          "month": "2026-08",
+          "user_messages": 50,
+          "commands": 1504
+        }
+      ],
+      "turn_aborted_by_reason": {
+        "interrupted": 440
+      },
+      "root_sessions": 374,
+      "root_turn_aborted": 168,
+      "agent_authored_user_messages": 540,
+      "user_messages": 4061,
+      "user_correction_cues": 95,
+      "user_correction_cue_rate_pct": 2.34,
+      "user_compact_commands": 0,
+      "patch_apply": 1169,
+      "patch_apply_failed": 0,
+      "file_change_items": 47847,
+      "spawn_agent_calls": 1564,
+      "subagent_activity_items": 41052,
+      "sessions_with": {
+        "turn_aborted": 316,
+        "root_turn_aborted": 86,
+        "compaction": 845,
+        "compaction_ge5": 116,
+        "failure:git_fatal_128": 96,
+        "failure:nonzero_other": 710,
+        "failure:auth_denied": 29,
+        "failure:syntax_or_quote_error": 59,
+        "failure:quote_collapse_127": 2,
+        "spawn_agent": 235,
+        "failure:exit_127_command_not_found": 138,
+        "correction_cue": 50,
+        "failure:eperm_sandbox": 48,
+        "failure:python_dash_c_quote_error": 10,
+        "failure:timeout_or_killed": 66
+      },
+      "token_usage": {
+        "input_tokens": 70754925275,
+        "cached_input_tokens": 68066392701,
+        "output_tokens": 284926525,
+        "deduplicated_total_tokens": 71039851800,
+        "deduplicated_total_billions": 71.04,
+        "root_net_tokens_billions": 52.8,
+        "child_post_fork_net_tokens_billions": 18.23,
+        "raw_unadjusted_input_tokens": 1535268358773,
+        "raw_unadjusted_cached_input_tokens": 1495604878588,
+        "raw_unadjusted_output_tokens": 3002873449,
+        "raw_unadjusted_total_trillions": 1.538,
+        "inherited_parent_tokens_subtracted": 1467231380422,
+        "inherited_parent_tokens_subtracted_trillions": 1.467,
+        "cache_hit_ratio_pct": 96.2,
+        "raw_unadjusted_cache_hit_ratio_pct": 97.42,
+        "session_cache_hit_ratio_pct_distribution": {
+          "sessions_n": 1677,
+          "median": 94.92,
+          "p25": 91.43,
+          "p75": 96.78,
+          "iqr": 5.35
+        },
+        "deduplication_method": "Every rollout subtracts any inherited parent cumulative token counter at spawn/fork/resume (`prefork_total` when pre-fork events are replayed, else `max(0, first_total - first_last)` from the initial `token_count` event, which equals 0 on fresh root/`thread_spawn` sessions and recovers the exact inherited parent counter on `forked_from_id` children without pre-fork replay).",
+        "sqlite_vs_rollout_reconciliation": {
+          "sqlite_non_subagent_roots_n": 377,
+          "sqlite_non_subagent_raw_tokens_billions": 58.27,
+          "user_cli_forked_roots_in_sqlite_n": 7,
+          "user_cli_forked_roots_sqlite_raw_billions": 5.48,
+          "user_cli_forked_roots_inherited_parent_billions": 3.11,
+          "user_cli_forked_roots_post_fork_net_billions": 2.34,
+          "sqlite_true_non_forked_roots_n": 370,
+          "sqlite_true_non_forked_roots_billions": 52.79,
+          "rollout_non_forked_root_net_billions": 52.8,
+          "non_forked_root_discrepancy_billions": 0.01
+        }
+      },
+      "by_month": {
+        "2026-04": {
+          "sessions": 15,
+          "commands": 10698,
+          "failed_commands": 393,
+          "compactions": 155,
+          "python_dash_c": 25
+        },
+        "2026-05": {
+          "sessions": 79,
+          "commands": 7123,
+          "failed_commands": 440,
+          "compactions": 66,
+          "python_dash_c": 58
+        },
+        "2026-06": {
+          "sessions": 60,
+          "commands": 6761,
+          "failed_commands": 381,
+          "compactions": 56,
+          "python_dash_c": 13
+        },
+        "2026-07": {
+          "sessions": 475,
+          "commands": 8354,
+          "failed_commands": 979,
+          "compactions": 1166,
+          "python_dash_c": 90
+        },
+        "2026-08": {
+          "sessions": 179,
+          "commands": 7575,
+          "failed_commands": 1275,
+          "compactions": 1056,
+          "python_dash_c": 147
+        },
+        "2026-09": {
+          "sessions": 246,
+          "commands": 99766,
+          "failed_commands": 9308,
+          "compactions": 1295,
+          "python_dash_c": 467
+        },
+        "2026-10": {
+          "sessions": 333,
+          "commands": 44072,
+          "failed_commands": 3274,
+          "compactions": 587,
+          "python_dash_c": 92
+        },
+        "2026-11": {
+          "sessions": 289,
+          "commands": 33334,
+          "failed_commands": 1890,
+          "compactions": 413,
+          "python_dash_c": 2499
+        },
+        "2026-12": {
+          "sessions": 33,
+          "commands": 2686,
+          "failed_commands": 278,
+          "compactions": 23,
+          "python_dash_c": 64
+        }
+      },
+      "exemplars": {
+        "git_fatal_128": [
+          "$ git status --short  =>  exit=128: fatal: not a git repository (or any of the parent directories): .git",
+          "$ gh repo create Mix-M02 --public --source=. --remote=origin --push  =>  exit=1: fatal: Could not read from remote repository.",
+          "$ git switch main && git pull --ff-only origin main  =>  exit=128: fatal: 'main' is already checked out at '$WS_ROOT/Mix-M02'",
+          "$ git reset benchmarks/cases/curated-open-redirect-cross-file-helper-unknown fixtures/reachability/flask-cross-file-app fixtures/semgrep/taint-result-cross-file-t …  =>  exit=128: fatal: ambiguous argument 'benchmarks/cases/curated-open-redirect-cross-file-helper-unknown': unknown revision or path not in the working tree."
+        ],
+        "auth_denied": [
+          "$ gh repo create Mix-M02 --public --source=. --remote=origin --push  =>  exit=1: <REDACTED_EMAIL>: Permission denied (publickey).",
+          "$ python3 - <<'PY' import json, urllib.request, websocket, time pages=json.load(urllib.request.urlopen('<URL>')) page=[p for p in pages if p.get('type')=='page' a …  =>  exit=1: websocket._exceptions.WebSocketBadStatusException: Handshake status 403 Forbidden -+-+- {'content-length': '239', 'content-type': 'text/html'} -+-+- b'Rejected  …",
+          "$ ssh -o BatchMode=yes -o ConnectTimeout=10 <USER>@<IP> 'du -sh $EXT_VOL/<USER>/$WS_ROOT/<skills-audit-repo>/data/output/kb_20260429/archives'  =>  exit=255: <USER>@<IP>: Permission denied (publickey,password).",
+          "$ ssh -o BatchMode=yes -o ConnectTimeout=10 <USER>@<IP> 'find $EXT_VOL/<USER>/$WS_ROOT/<skills-audit-repo>/data/output/kb_20260429/archives -maxdepth 3 -type d …  =>  exit=255: <USER>@<IP>: Permission denied (publickey,password)."
+        ],
+        "syntax_or_quote_error": [
+          "$ rg -n \"17|15|unsupported\":\\ 5|M2\\\": 4|curated_minimal\\\": 12|project-curated\\\": 12|reachability-helper\" tests docs/benchmark-results.md benchmarks/cases/README.m …  =>  exit=1: zsh:1: unmatched \"",
+          "$ rg -n \"cross-file|direct import|helper call chain|project-curated|total \\| 19|total \\| 17|M2\": 6|candidate \\| 17|unsupported \\| 7|curated-open-redirect-reachabi …  =>  exit=1: zsh:1: unmatched \"",
+          "$ rg -n \"^#|^## |^### |^\\| `|来源：|公开事件：|对应我们审计中的风险：|支撑观点：\" scanner_comparison_outputs/deep_dive/skills_risk_insights_from_manual_audits_20260501.md  =>  exit=1: zsh:1: unmatched \"",
+          "$ rg -n \"extract_json_object|stripped\\.find\\(\\\"\\\\{\\\"\\)|rfind\\(\\\"\\\\}\\\"\\)|```json|Markdown or mixed\" <scanner_pkg>_codex_auditor/tools <scanner_pkg>_codex_auditor/R …  =>  exit=1: zsh:1: unmatched \""
+        ],
+        "quote_collapse_127": [
+          "$ rg -n \"同文件|helper call chain|total \\| 18|total \\| 16|M2\": 5|M2\": 6|reachability-helper|19|17|helper\" docs README.md benchmarks/cases/README.md tests  =>  exit=127: zsh:1: command not found: M2: 6|reachability-helper|19|17|helper",
+          "$ expect -c ' set timeout 35 spawn ssh -o StrictHostKeyChecking=accept-new -o PreferredAuthentications=password -o PubkeyAuthentication=no <USER>@<IP> {bash -ic ' …  =>  exit=127: zsh:3: command not found: true}\\nexpect {\\n -re \"(?i)password:\" {send -- \"$env(SSH_GPU_KEY)\\r\"; exp_continue}\\n eof\\n}\\ncatch wait result\\nexit [lindex $result  …"
+        ],
+        "exit_127_command_not_found": [
+          "$ git diff --binary origin/main -- benchmarks/cases/README.md benchmarks/sources.md docs/benchmark-results.md docs/roadmap.md fixtures/semgrep/README.md src/semgr …  =>  exit=1: zsh:1: no such file or directory: /tmp/semgrep-benchmark-patches/net-new.patch",
+          "$ rg -n \"\\| .*`(confirmed_malicious|scan_evasion_block|policy_block|need_review_high|fetch_quality_review|pass_with_notes|pass_false_positive)`(?![^|]* / )\" skill …  =>  exit=2: zsh:1: command not found: scan_evasion_block",
+          "$ rg -n \"生成结构化的 Markdown 报告|自动在 `demos/` 目录下生成结构化的 Markdown 报告|tmp/视频标题\" -S .  =>  exit=1: zsh:1: no such file or directory: demos/",
+          "$ mvn -version  =>  exit=127: zsh:1: command not found: mvn"
+        ],
+        "user_correction": [
+          "还是不行，master 连接失败",
+          "我怎么感觉还是不动啊",
+          "为什么不合并？为什么他们两个独立生成文档，动机是什么",
+          "chat-records 为什么要补充进项目目录里？"
+        ],
+        "eperm_sandbox": [
+          "$ docker ps  =>  exit=1: permission denied while trying to connect to the Docker daemon socket at unix://$HOME/.docker/run/docker.sock: Get \"<URL>\": dial unix $HOME/.docker/run/docker.s …",
+          "$ docker info  =>  exit=1: permission denied while trying to connect to the Docker daemon socket at unix://$HOME/.docker/run/docker.sock: Get \"<URL>\": dial unix $HOME/.docker/run/docker.s …",
+          "$ python - <<'PY' import json p='skills_analysis/docs/12_taxonomy_v2.0.0.json' with open(p,'r',encoding='utf-8') as f: data=json.load(f) for k in ['category_l1',' …  =>  exit=1: zsh:1: can't create temp file for here document: operation not permitted",
+          "$ python3 - <<'PY' import zipfile, json p='workspace/files/M000002__instructions.docx.txt' with zipfile.ZipFile(p) as z: print(json.dumps(z.namelist(), ensure_asc …  =>  exit=1: zsh:1: can't create temp file for here document: operation not permitted"
+        ],
+        "python_dash_c_quote_error": [
+          "$ python3 -c 'import json,pathlib; obj=json.loads(pathlib.Path(\"workspace/inventory.json\").read_text()); items=obj.get(\"members\", obj if isinstance(obj,list) else …  =>  exit=1: SyntaxError: unexpected character after line continuation character",
+          "$ python3 -c 'import json,pathlib; obj=json.loads(pathlib.Path(\"workspace/structural_findings.json\").read_text()); arr=obj.get(\"findings\", obj.get(\"structural_fin …  =>  exit=1: SyntaxError: unexpected character after line continuation character",
+          "$ python -c 'import csv,json,collections; p=\"outputs/<pkg_id_map>_validation_20260714/nvd_cve_validation/cpe_cve_review.csv\"; rows=list(csv.DictReader(open(p,enco …  =>  exit=1: SyntaxError: unexpected character after line continuation character",
+          "$ python -c 'import gzip,json,pathlib; base=pathlib.Path(\"outputs/<pkg_id_map>_validation_20260714/nvd_cve_validation/review_validation/api_raw/cves\"); ids=[\"CVE- …  =>  exit=1: SyntaxError: unexpected character after line continuation character"
+        ],
+        "timeout_or_killed": [
+          "$ uv run pytest -q tests/test_client/test_server/test_routes_scans.py::test_export_report_xlsx_returns_bytes tests/test_client/test_server/test_routes_scans.py::t …  =>  exit=2: Caused by: operation timed out",
+          "$ tools.exec_command  =>  exit=1: timeout=45,",
+          "$ ssh -o BatchMode=yes -o ConnectTimeout=5 <USER>@<IP> 'date; uptime'  =>  exit=255: ssh: connect to host <IP> port 22: Operation timed out",
+          "$ tools.exec_command  =>  exit=1: ✓ |thread-safe| packages/shell/pwsh-local/tests/executor.spec.ts > PwshLocalExecutor.run > resolves with output and the effective timeout 247ms"
+        ]
+      }
+    },
+    "total_sessions": 1709,
+    "deep_parsed_sessions": 1709,
+    "global_agents_md_bytes": 0
+  },
+  "antigravity": {
+    "stores": {
+      "antigravity:brain": {
+        "status": "readable",
+        "conversation_dirs": 419,
+        "transcripts": 411,
+        "deduplicated_overlap_skipped": 0,
+        "excluded_study_self": 7,
+        "conversation_kinds": {
+          "subagent": 242,
+          "root": 123,
+          "swarm_worker": 44,
+          "system_other": 2
+        }
+      },
+      "antigravity:ide_brain": {
+        "status": "readable",
+        "conversation_dirs": 134,
+        "transcripts": 49,
+        "deduplicated_overlap_skipped": 85,
+        "excluded_study_self": 0,
+        "conversation_kinds": {
+          "subagent": 33,
+          "system_other": 13,
+          "root": 3
+        }
+      }
+    },
+    "conversation_dirs_total": 553,
+    "deduplicated_overlapping_conversations": 85,
+    "excluded_study_self_conversations": 7,
+    "transcripts_parsed": 460,
+    "conversation_kinds": {
+      "subagent": 275,
+      "root": 126,
+      "swarm_worker": 44,
+      "system_other": 15
+    },
+    "steps_total": 85295,
+    "user_inputs": 722,
+    "user_correction_cues": 10,
+    "user_correction_cue_rate_pct": 1.39,
+    "user_compact_commands": 33,
+    "conversations_with_user_compact": 13,
+    "tool_calls_total": 54104,
+    "tool_calls_top": {
+      "read_file": 24806,
+      "run_command": 11620,
+      "edit_file": 9586,
+      "update_focus": 1834,
+      "write_file": 1309,
+      "manage_task": 1291,
+      "update_steps": 1210,
+      "read_board": 577,
+      "send_message": 335,
+      "invoke_subagent": 290,
+      "swarm_wait": 248,
+      "webview_browser": 182,
+      "search_web": 178,
+      "manage_subagents": 144,
+      "swarm": 130,
+      "post_message": 107,
+      "ask_question": 105,
+      "schedule": 101,
+      "call_mcp_tool": 31,
+      "finish": 12
+    },
+    "run_commands_finished": 11369,
+    "background_run_commands_paired": 1447,
+    "run_commands_failed": 2215,
+    "run_failure_rate_pct": 19.48,
+    "run_exit_code_top": {
+      "0": 9154,
+      "1": 1723,
+      "127": 190,
+      "128": 127,
+      "2": 97,
+      "5": 28,
+      "255": 22,
+      "4": 13,
+      "3": 9,
+      "22": 1,
+      "143": 1,
+      "7": 1
+    },
+    "failure_categories": {
+      "nonzero_other": 1637,
+      "eperm_sandbox": 440,
+      "git_fatal_128": 138,
+      "exit_127_command_not_found": 45,
+      "timeout_or_killed": 35,
+      "syntax_or_quote_error": 23,
+      "python_dash_c_quote_error": 17,
+      "python_fstring_backslash_syntax_error": 15,
+      "auth_denied": 1
+    },
+    "python_dash_c_invocations": 362,
+    "python_dash_c_quote_errors": 17,
+    "python_fstring_backslash_errors": 15,
+    "manage_task_by_action": {
+      "status": 723,
+      "list": 391,
+      "kill": 174,
+      "send_input": 3
+    },
+    "manage_task_status_polls": 723,
+    "conversations_with_ge10_status_polls": 12,
+    "polling_share_of_tool_calls_pct": 1.34,
+    "manage_task_status_polling_share_pct": 1.34,
+    "swarm_read_board_calls": 577,
+    "swarm_read_board_share_of_tool_calls_pct": 1.07,
+    "swarm_actions": {
+      "add": 48,
+      "kill": 43,
+      "status": 33,
+      "title": 6
+    },
+    "step_errors_top": {
+      "file does not exist": 291,
+      "target content not found in the file; the Target must exactly match existing file text, in": 136,
+      "cannot kill task \"N/task-N\": task is not running (status: DONE)": 25,
+      "ISOLATED_WORLD_UNAVAILABLE: Electron isolated world execution is required for agentBrowser": 10,
+      "invalid line range: StartLine N is greater than EndLine N": 9,
+      "file \"$HOME/.gemini/antigravity/brain/N/.system_generated/steps/N/output.txt\" app": 9,
+      "permission check failed for unsandboxed \"export PATH=\\\"$HOME/.local/bin:/opt/homebrew/bin:": 7,
+      "API error (attempt N): request failed: Post \"<URL>": 6
+    },
+    "step_errors_kill_done_total": 25,
+    "model_usage_top": {
+      "gemini-4-carbon-high": 17988,
+      "gemini-4-hydrogen-tiered-xhigh": 602,
+      "gemini-4-hydrogen-tiered-high": 192,
+      "gemini-4-carbon-medium": 16,
+      "gemini-4-hydrogen-high": 2
+    },
+    "token_usage": {
+      "uncached_input_tokens": 379234333,
+      "cache_creation_input_tokens": 0,
+      "cache_read_tokens": 5981654965,
+      "output_tokens": 42508036,
+      "cache_hit_ratio_pct": 94.04,
+      "conversation_cache_hit_ratio_pct_distribution": {
+        "conversations_n": 460,
+        "median": 89.99,
+        "p25": 82.15,
+        "p75": 93.91,
+        "iqr": 11.76
+      },
+      "semantics": "hit = cache_read / (uncached_input + cache_creation_input + cache_read)"
+    },
+    "by_conversation_kind": {
+      "root": {
+        "conversations": 126,
+        "steps": 41961,
+        "input_tokens": 210247092,
+        "cache_creation_input_tokens": 0,
+        "cache_read_tokens": 3235234116,
+        "tool_calls": 25663,
+        "cache_hit_ratio_pct": 93.9
+      },
+      "subagent": {
+        "conversations": 275,
+        "steps": 36444,
+        "input_tokens": 148100170,
+        "cache_creation_input_tokens": 0,
+        "cache_read_tokens": 2360700756,
+        "tool_calls": 24344,
+        "cache_hit_ratio_pct": 94.1
+      },
+      "swarm_worker": {
+        "conversations": 44,
+        "steps": 6508,
+        "input_tokens": 19561778,
+        "cache_creation_input_tokens": 0,
+        "cache_read_tokens": 382163107,
+        "tool_calls": 4029,
+        "cache_hit_ratio_pct": 95.13
+      },
+      "system_other": {
+        "conversations": 15,
+        "steps": 382,
+        "input_tokens": 1325293,
+        "cache_creation_input_tokens": 0,
+        "cache_read_tokens": 3556986,
+        "tool_calls": 68,
+        "cache_hit_ratio_pct": 72.86
+      }
+    },
+    "daily": {
+      "2026-11-28": {
+        "run_commands": 393,
+        "failed": 58,
+        "nonzero_other": 38,
+        "python_dash_c": 88,
+        "python_fstring_backslash_syntax_error": 4,
+        "exit_127_command_not_found": 7,
+        "python_dash_c_quote_error": 6,
+        "syntax_or_quote_error": 1,
+        "timeout_or_killed": 2
+      },
+      "2026-11-29": {
+        "run_commands": 1044,
+        "python_dash_c": 181,
+        "failed": 220,
+        "exit_127_command_not_found": 26,
+        "python_fstring_backslash_syntax_error": 6,
+        "nonzero_other": 177,
+        "eperm_sandbox": 6,
+        "python_dash_c_quote_error": 3,
+        "git_fatal_128": 2,
+        "timeout_or_killed": 4,
+        "syntax_or_quote_error": 1
+      },
+      "2026-11-30": {
+        "run_commands": 1255,
+        "python_dash_c": 88,
+        "failed": 313,
+        "python_fstring_backslash_syntax_error": 5,
+        "nonzero_other": 270,
+        "exit_127_command_not_found": 10,
+        "python_dash_c_quote_error": 7,
+        "timeout_or_killed": 5,
+        "eperm_sandbox": 10,
+        "syntax_or_quote_error": 5,
+        "git_fatal_128": 3
+      },
+      "2026-12-01": {
+        "run_commands": 478,
+        "failed": 70,
+        "eperm_sandbox": 3,
+        "nonzero_other": 66,
+        "git_fatal_128": 1,
+        "timeout_or_killed": 1
+      },
+      "2026-12-02": {
+        "run_commands": 731,
+        "failed": 116,
+        "nonzero_other": 69,
+        "eperm_sandbox": 47,
+        "git_fatal_128": 16
+      },
+      "2026-12-03": {
+        "run_commands": 2071,
+        "failed": 446,
+        "nonzero_other": 334,
+        "eperm_sandbox": 100,
+        "git_fatal_128": 32,
+        "python_dash_c": 1,
+        "python_dash_c_quote_error": 1,
+        "syntax_or_quote_error": 5,
+        "timeout_or_killed": 6
+      },
+      "2026-12-04": {
+        "run_commands": 1196,
+        "failed": 326,
+        "eperm_sandbox": 133,
+        "nonzero_other": 174,
+        "syntax_or_quote_error": 4,
+        "timeout_or_killed": 10,
+        "git_fatal_128": 39,
+        "auth_denied": 1
+      },
+      "2026-12-05": {
+        "run_commands": 375,
+        "failed": 43,
+        "eperm_sandbox": 13,
+        "nonzero_other": 28,
+        "git_fatal_128": 4,
+        "timeout_or_killed": 1
+      },
+      "2026-12-06": {
+        "run_commands": 544,
+        "failed": 96,
+        "nonzero_other": 37,
+        "eperm_sandbox": 52,
+        "syntax_or_quote_error": 3,
+        "git_fatal_128": 20,
+        "timeout_or_killed": 2
+      },
+      "2026-12-07": {
+        "run_commands": 1069,
+        "failed": 203,
+        "nonzero_other": 147,
+        "python_dash_c": 4,
+        "syntax_or_quote_error": 3,
+        "timeout_or_killed": 3,
+        "eperm_sandbox": 52,
+        "git_fatal_128": 17,
+        "exit_127_command_not_found": 1
+      },
+      "2026-12-08": {
+        "run_commands": 1955,
+        "failed": 273,
+        "timeout_or_killed": 1,
+        "nonzero_other": 260,
+        "eperm_sandbox": 10,
+        "git_fatal_128": 1,
+        "exit_127_command_not_found": 1,
+        "syntax_or_quote_error": 1
+      },
+      "2026-12-09": {
+        "run_commands": 258,
+        "failed": 51,
+        "eperm_sandbox": 14,
+        "nonzero_other": 37,
+        "git_fatal_128": 3
+      }
+    },
+    "exemplars": {
+      "eperm_sandbox": [
+        "$ .venv/bin/python -m pytest packages/<sca_pkg>/tests/test_<domain_skill_suite>.py packages/<sca_pkg>/tests/test_<domain_skill_suite>.py packages/<sca_pkg>/tests/ …  =>  exit=127: zsh:1: operation not permitted: .venv/bin/python",
+        "$ \".venv/bin/python - <<'PY'\\nimport json\\nfrom pathlib import Path\\nfrom fastapi.encoders import jsonable_encoder\\nfrom <sca_pkg>.<domain_pkg>.schemas.output imp …  =>  exit=127: zsh:1: operation not permitted: .venv/bin/python",
+        "$ git merge-tree --write-tree --name-only <GIT_SHA> <GIT_SHA> ; echo \"exit=$?\" ; echo \"=== MASTER COMMITS TOUCHING THOSE 4 FILES ===\" ; git log --oneline <git-hex …  =>  exit=0: error: unable to create temporary file: Operation not permitted",
+        "$ export PATH=\"$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH\" npm --prefix frontend run build uv run --no-sync pytest -q tests/qa/test_cicd_pipeline_syn …  =>  exit=1: E urllib.error.URLError: <urlopen error [Errno 1] Operation not permitted>"
+      ],
+      "exit_127_command_not_found": [
+        "$ rg -n \"benchmarks/|field_trials|protected_tree|oracle_sha256|fixed_source_root|total_cases.*46|== 14|== 20|== 12|== 32|== 46\" src/ tests/ scripts/  =>  exit=127: zsh:1: command not found: rg",
+        "$ export PATH=\"$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH\" rg -n \"benchmarks/|field_trials|protected_tree|oracle_sha256|fixed_source_root|total_cases …  =>  exit=127: zsh:2: command not found: rg",
+        "$ git log -n 20 --oneline && rg -n \"11-methodology\" tests/ src/ scripts/ docs/design/README.md  =>  exit=127: zsh:1: command not found: rg",
+        "$ rg -n \"WorkspaceContext|cache_root\" src tests  =>  exit=127: zsh:1: command not found: rg"
+      ],
+      "python_fstring_backslash_syntax_error": [
+        "$ python3 -c ' import json, pathlib for root in [\"benchmarks/oracles\", \"field_trials/oracles\"]: keys = set() verdicts = {} extra_flags = {} for p in sorted(pathli …  =>  exit=1: SyntaxError: f-string expression part cannot include a backslash",
+        "$ python3 -c ' import json from pathlib import Path p = Path(\"$HOME/.gemini/antigravity/brain/<UUID>/.system_generated/logs/transcript_full.jsonl\") for ln in p.re …  =>  exit=1: SyntaxError: f-string expression part cannot include a backslash",
+        "$ \"python3 -c '\\nimport json\\nfrom datetime import datetime\\nfrom pathlib import Path\\nimport sys\\n\\nsys.path.insert(0, \\\"scripts\\\")\\nimport analyze_transcript as …  =>  exit=1: SyntaxError: f-string expression part cannot include a backslash",
+        "$ python3 -c ' import os root = \"$WS_ROOT/Mix-M04A\" entries = sorted(os.listdir(root)) dirs = [e for e in entries if os.path.isdir(os.path.join(root, e))] files = …  =>  exit=1: SyntaxError: f-string expression part cannot include a backslash"
+      ],
+      "timeout_or_killed": [
+        "$ python3 - <<'PY' import json import subprocess import sys from pathlib import Path REPO = Path(\"$EXT_VOL/agy-space/Meta-G03\") DOC_SCAN = REPO / \"plugins/<pilot_ …  =>  exit=1: stdout, stderr = process.communicate(input, timeout=timeout)",
+        "$ python3 scripts/build-portable-skills.py && python3 evals/test_plugin_and_scripts.py  =>  exit=1: timeout=20,",
+        "$ \"python3 - <<'PY'\\nimport tarfile, urllib.request, io, gzip, re\\n\\nprint(\\\"=== 0. [#178] Strapi v4.1.4...v4.1.5 full diff ===\\\")\\nreq = urllib.request.Request(\\ …  =>  exit=1: TimeoutError: The read operation timed out",
+        "$ PATH=\"$EXT_VOL/Mix-M01/tmp/node24/bin:$PATH\" TMPDIR=\"$EXT_VOL/Mix-M01/tmp/test-tmp\" M01_TEST_TMPDIR=\"$EXT_VOL/Mix-M01/tmp/test-tmp\" VITEST_MAX_WORKERS=1 pnpm ex …  =>  exit=1: Error: Test timed out in 5000ms."
+      ],
+      "git_fatal_128": [
+        "$ git add \\ .agents/skills/post-feature-delta-review/SKILL.md \\ .github/workflows/ci.yml \\ .gitlab-ci.yml \\ docs/design/04-detailed-dev-design.md \\ docs/design/05 …  =>  exit=128: fatal: Unable to create '$EXT_VOL/agy-space/Single-S04/.git/index.lock': Operation not permitted",
+        "$ git add \\ .agents/skills/benchmark-and-sandbox/SKILL.md \\ .agents/skills/post-feature-delta-review/SKILL.md \\ .github/workflows/ci.yml \\ .gitlab-ci.yml \\ AGENTS …  =>  exit=128: fatal: Unable to create '$EXT_VOL/agy-space/Single-S04/.git/index.lock': Operation not permitted",
+        "$ git add -A && git commit -m \"feat(data-bench-guard): add 3rd skill, zero-FP scanner & 8-case blind eval harness\"  =>  exit=128: fatal: Unable to create '$EXT_VOL/agy-space/Meta-G03/.git/index.lock': Operation not permitted",
+        "$ git push origin main v0.5.0  =>  exit=128: fatal: unable to access '<URL><pilot_rules_pkg>.git/': Failed to connect to <IP> port 9011 after 1 ms: Couldn't connect to server"
+      ],
+      "python_dash_c_quote_error": [
+        "$ python3 plugins/<pilot_rules_pkg>/skills/<living_doc_skill>/scripts/<doc_reconciler_scan> --root . --reconcile-toc --json | python3 -c ' import json, sys data = …  =>  exit=1: SyntaxError: unexpected character after line continuation character",
+        "$ \"export PATH=\\\"$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH\\\" && RUFF_CACHE_DIR=/tmp/ruff_verifier_w3 uv run --no-sync ruff check . && uv run --no-sy …  =>  exit=1: SyntaxError: unexpected character after line continuation character",
+        "$ \"export PATH=\\\"$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH\\\" && uv run --no-sync python -c '\\nimport tomllib, pathlib, urllib.request\\n\\np = pathlib …  =>  exit=1: SyntaxError: unexpected character after line continuation character",
+        "$ export PATH=\"$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH\" && uv run --no-sync python -c ' import json, urllib.request req = urllib.request.Request(  …  =>  exit=1: SyntaxError: unexpected character after line continuation character"
+      ],
+      "user_correction": [
+        "不对，是 <git-hex>这个 commit",
+        "@[Quote] 这个漏洞报的是 spring framework 而这条数据是 websock 这块是如何判断分析的你没有讲",
+        "在复核一轮是否有我们漏过的，偷懒没有看过的 case",
+        "这 22 条里面还有你没有从代码层面进行分析过的么？"
+      ],
+      "syntax_or_quote_error": [
+        "$ export PATH=\"$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH\" rg -n \"340|M25|7` 项|7 项|7项|frontend/tests|test_m25|test_docker_and_router\" \\ docs/STATUS.m …  =>  exit=1: zsh:19: unmatched \"",
+        "$ python3 plugins/<pilot_rules_pkg>/skills/code-health-auditor/scripts/code_health_scan.py --root . --json  =>  exit=1: SyntaxError: assignment expression cannot be used in a comprehension iterable expression",
+        "$ python3 scripts/build-portable-skills.py && python3 plugins/<pilot_rules_pkg>/skills/<living_doc_skill>/scripts/<doc_reconciler_scan> --root . --reconcile-toc & …  =>  exit=1: SyntaxError: unexpected character after line continuation character",
+        "$ python3 - <<'PY' from pathlib import Path import re SRC = Path('$HOME/.gemini/antigravity/brain/<UUID>/scratch_v2/<sca_pkg>_src') for p in sorted(SRC.rglob('*') …  =>  exit=1: SyntaxError: positional argument follows keyword argument"
+      ],
+      "auth_denied": [
+        "$ /opt/homebrew/bin/gh repo create <gh-owner>/Meta-G02 --public --source=. --remote=origin --push --description \"Meta-G02：Agent 开发与设计双轴知识库\"  =>  exit=1: <REDACTED_EMAIL>: Permission denied (publickey)."
+      ]
+    },
+    "meta_g03_pre_trend_audit": {
+      "window_1_benchmark_burst_2026_11_28_to_11_30": {
+        "start_date": "2026-11-28",
+        "end_date": "2026-11-30",
+        "active_days": 3,
+        "run_commands": 2692,
+        "python_dash_c": 357,
+        "python_dash_c_rate_pct": 13.262,
+        "python_dash_c_quote_errors": 16,
+        "python_dash_c_quote_error_rate_pct": 0.594,
+        "python_fstring_backslash_errors": 15
+      },
+      "window_2_pre_v071_6day_baseline_2026_12_01_to_12_06": {
+        "start_date": "2026-12-01",
+        "end_date": "2026-12-06",
+        "active_days": 6,
+        "run_commands": 5395,
+        "python_dash_c": 1,
+        "python_dash_c_rate_pct": 0.019,
+        "python_dash_c_quote_errors": 1,
+        "python_dash_c_quote_error_rate_pct": 0.019,
+        "python_fstring_backslash_errors": 0
+      },
+      "window_3_post_v071_2026_12_07_to_12_09": {
+        "start_date": "2026-12-07",
+        "end_date": "2026-12-09",
+        "active_days": 3,
+        "run_commands": 3282,
+        "python_dash_c": 4,
+        "python_dash_c_rate_pct": 0.122,
+        "python_dash_c_quote_errors": 0,
+        "python_dash_c_quote_error_rate_pct": 0.0,
+        "python_fstring_backslash_errors": 0
+      },
+      "burst_share_of_all_pre_v071_python_c_pct": 99.72,
+      "raw_legacy_reference_trajectory": {
+        "2026_11_28_to_11_30_burst": {
+          "python_dash_c": 640,
+          "run_commands": 3394,
+          "rate_pct": 18.857
+        },
+        "2026_12_01_to_12_06_pre_v071_baseline": {
+          "python_dash_c": 1,
+          "run_commands": 4654,
+          "rate_pct": 0.021
+        },
+        "2026_12_07_to_12_09_post_v071": {
+          "python_dash_c": 10,
+          "run_commands": 3179,
+          "rate_pct": 0.315
+        }
+      },
+      "pre_trend_collapse_detected": true,
+      "v071_python_c_causal_claim_retracted": true,
+      "methodological_conclusion": "Over 99.7% of pre-v0.7.1 `python -c` calls occurred during a single 3-day evaluation burst (2026-11-28..11-30) and had already collapsed to near-zero across the 6-day baseline (2026-12-01..12-06) BEFORE `v0.7.1` shipped on 2026-12-07; any causal attribution of the aggregate pre/post `2026-12-07` drop to `v0.7.1` is confounded by pre-trend task mix and is retracted."
+    },
+    "pre_trend_collapse_detected": true,
+    "v071_python_c_causal_claim_retracted": true,
+    "governance_era_splits": {
+      "exit127_vs_PATH_injection_v0.1.0": {
+        "cutover": "2026-11-30",
+        "metric": "exit_127_command_not_found/run_commands",
+        "pre": {
+          "numer": 33,
+          "denom": 1437,
+          "rate_pct": 2.3
+        },
+        "post": {
+          "numer": 12,
+          "denom": 9932,
+          "rate_pct": 0.12
+        }
+      },
+      "python_dash_c_quote_errors_vs_bold_ban_v0.7.1": {
+        "cutover": "2026-12-07",
+        "metric": "python_dash_c_quote_error/run_commands",
+        "pre": {
+          "numer": 17,
+          "denom": 8087,
+          "rate_pct": 0.21
+        },
+        "post": {
+          "numer": 0,
+          "denom": 3282,
+          "rate_pct": 0.0
+        },
+        "pre_trend_collapse_detected": true,
+        "v071_python_c_causal_claim_retracted": true
+      },
+      "python_dash_c_invocations_vs_bold_ban_v0.7.1": {
+        "cutover": "2026-12-07",
+        "metric": "python_dash_c/run_commands",
+        "pre": {
+          "numer": 358,
+          "denom": 8087,
+          "rate_pct": 4.43
+        },
+        "post": {
+          "numer": 4,
+          "denom": 3282,
+          "rate_pct": 0.12
+        },
+        "pre_trend_collapse_detected": true,
+        "v071_python_c_causal_claim_retracted": true
+      },
+      "eperm_vs_fail_closed_v0.7.2": {
+        "cutover": "2026-12-08",
+        "metric": "eperm_sandbox/run_commands",
+        "pre": {
+          "numer": 416,
+          "denom": 9156,
+          "rate_pct": 4.54
+        },
+        "post": {
+          "numer": 24,
+          "denom": 2213,
+          "rate_pct": 1.08
+        }
+      },
+      "failure_rate_vs_v0.5.0": {
+        "cutover": "2026-12-05",
+        "metric": "failed/run_commands",
+        "pre": {
+          "numer": 1549,
+          "denom": 7168,
+          "rate_pct": 21.61
+        },
+        "post": {
+          "numer": 666,
+          "denom": 4201,
+          "rate_pct": 15.85
+        }
+      }
+    }
+  },
+  "governance": {
+    "meta_g03_governance": {
+      "status": "readable",
+      "version": "0.7.2",
+      "changelog_milestones": [
+        {
+          "version": "0.7.2",
+          "date": "2026-12-08",
+          "line": "7"
+        },
+        {
+          "version": "0.7.1",
+          "date": "2026-12-07",
+          "line": "19"
+        },
+        {
+          "version": "0.7.0",
+          "date": "2026-12-07",
+          "line": "34"
+        },
+        {
+          "version": "0.6.0",
+          "date": "2026-12-06",
+          "line": "51"
+        },
+        {
+          "version": "0.5.0",
+          "date": "2026-12-05",
+          "line": "76"
+        },
+        {
+          "version": "0.4.1",
+          "date": "2026-12-03",
+          "line": "87"
+        },
+        {
+          "version": "0.4.0",
+          "date": "2026-12-03",
+          "line": "95"
+        },
+        {
+          "version": "0.3.0",
+          "date": "2026-12-03",
+          "line": "104"
+        },
+        {
+          "version": "0.2.0",
+          "date": "2026-12-01",
+          "line": "115"
+        },
+        {
+          "version": "0.1.0",
+          "date": "2026-11-30",
+          "line": "122"
+        },
+        {
+          "version": "0.0.2",
+          "date": "2026-11-28",
+          "line": "129"
+        },
+        {
+          "version": "0.0.1",
+          "date": "2026-11-28",
+          "line": "136"
+        }
+      ],
+      "changelog_python_dash_c_mentions": 1,
+      "eval_reports": [
+        {
+          "file": "frozen_eval_report_01.md",
+          "bytes": 8244
+        },
+        {
+          "file": "frozen_eval_report_02.md",
+          "bytes": 4855
+        },
+        {
+          "file": "frozen_eval_report_03.md",
+          "bytes": 3583
+        },
+        {
+          "file": "frozen_eval_report_04.md",
+          "bytes": 6879
+        },
+        {
+          "file": "frozen_eval_report_05.md",
+          "bytes": 5775
+        },
+        {
+          "file": "frozen_eval_report_06.md",
+          "bytes": 5641
+        },
+        {
+          "file": "frozen_eval_report_07.md",
+          "bytes": 11418
+        },
+        {
+          "file": "frozen_eval_report_08.md",
+          "bytes": 7582
+        },
+        {
+          "file": "frozen_eval_report_09.md",
+          "bytes": 9386
+        },
+        {
+          "file": "frozen_eval_report_10.md",
+          "bytes": 19212
+        }
+      ],
+      "resident_rule_kernel_bytes": {
+        "<pilot_rules_pkg>/rules/AGENTS.md": 2494
+      },
+      "plugin_skills": 5,
+      "deterministic_scanner_scripts": 5,
+      "deterministic_scanner_loc": 5437,
+      "git_commits": 35,
+      "headline_evolution_table": [
+        {
+          "dimension": "1. 常驻上下文税与能力收敛比",
+          "baseline": "`1` 个技能（`3` 篇手册 `17.9 KB`） / 常驻规则 `2,039 B`（`v0.3.0` `2,484 B`） / 生成目标仓 `AGENTS.md` `2,772 B`",
+          "latest": "双插件 `5` 技能 + 治理仓 `1` 技能（插件内 `6` 篇手册 `26.1 KB`） / 常驻规则 `2,494 B`（`<guard_plugin_pkg>` `0 B`） / 生成目标仓 `AGENTS.md` `1,361–1,493 B`",
+          "delta": "技能数扩展 `6.0x` 下常驻规则严锁 `<= 2.5 KB`； / 按需手册较 `v0.3.0` 精简 `-12.0%`； / 目标仓 `AGENTS.md` 瘦身 `-46.1%～-50.9%`",
+          "source_line": "<frozen_eval_report>:L20"
+        },
+        {
+          "dimension": "2. 离线确定性静态与脚本基准",
+          "baseline": "`7 / 10` (`70.0%`) / （暴露 Monorepo / `unittest` / `Makefile` 三处盲区）",
+          "latest": "`39 / 39` (`100.0%`) / （覆盖 `S01–S11` 静态规范 + `H01–H28` 全栈夹具）",
+          "delta": "通过率 `+30.0pp` / 自动化防回归检查项扩展 `3.9x`",
+          "source_line": "<frozen_eval_report>:L21"
+        },
+        {
+          "dimension": "3. 真机沙箱全盲评测总分（<blind_eval_suite>）",
+          "baseline": "`18 / 22` (`81.8%`) / （`6` 题，`3/6` 题满分；澄清与短规格用力过猛，调研未分流）",
+          "latest": "`46 / 46` (`100.0%`) / （`10` 题 `ws_01..ws_10`，`10/10` 题同批顶层全满分）",
+          "delta": "通过率 `+18.2pp` / 满分题数从 `50%` 升至 `100%` / 跨 `6` 技能 `0` 误触发、`0` 串台",
+          "source_line": "<frozen_eval_report>:L22"
+        },
+        {
+          "dimension": "4. 高频日常开发开销（`Case 01–04` 聚合）",
+          "baseline": "规划 `33` 步 / 工作区工具 `36` 次 / 新增输入 `149,656` / 总上下文 `757,482` / 输出(+思考) `33,990` Tokens",
+          "latest": "规划 `18` 步 / 工作区工具 `20` 次 / 新增输入 `108,257` / 总上下文 `346,684` / 输出(+思考) `20,316` Tokens",
+          "delta": "规划步数 `-45.5%` / 工具调用 `-44.4%` / 新增输入 `-27.7%` / 总上下文 `-54.2%` / 输出 Token `-40.2%`",
+          "source_line": "<frozen_eval_report>:L23"
+        },
+        {
+          "dimension": "5. 扫描器误报控制与大仓执行性能",
+          "baseline": "• `v0.3.0` 本仓自扫爆出 `46` 项误报 / • `Single-S04` 代码机械告警 `194` 条 / • `Single-S04`（`11.8K` 符号）`<doc_reconciler_scan>` 耗时 `56.55s`",
+          "latest": "• 本仓三大扫描器自检 `0` 错误 / `0` 提示，干净对照 `H21` `0` 误报 / • `Single-S04` 代码告警稳定收敛于 `20–21` 条（`3.56s`） / • `Single-S04` `<doc_reconciler_scan>` 降至 `2.60s`",
+          "delta": "本仓误报 `-100.0%` / 外部大仓机械噪音 `-89.2%～-89.7%` / 万级符号文档扫描提速 `21.7x`（耗时 `-95.4%`）",
+          "source_line": "<frozen_eval_report>:L24"
+        },
+        {
+          "dimension": "6. 真实生产轨迹运行时摩擦与稳定性",
+          "baseline": "• `101` 会话 `PATH` 缺失报错 `35` 次、`python3 -c` 报错 `38` 次` / • 单仓非测试命令摩擦率 `5.81%` / • 业务仓根 `AGENTS.md` 膨胀至 `12,604 B` / • `>40KB` 大文档单轮盲翻 `147` 次 / • `v0.7.1` 定时遥测沙盒阻断静默写假零水位线",
+          "latest": "• `PATH` / `python3 -c` 语法报错归 `0` / • 单仓命令摩擦率降至 `2.11%` / • 业务仓根 `AGENTS.md` 压回 `4,067 B` / • 大文档收敛至 `2` 次切片读取 / • 近 24.6h 全机 `43` 主会话缓存命中 `91.4%`、`81` 轮 `0` 纠偏；遥测阻断严格 `exit=3` 失败关闭",
+          "delta": "`PATH` / `-c` 报错 `-100.0%` / 命令总摩擦率 `-63.7%` / 业务仓常驻规则 `-67.7%` / 大文档翻页消除 `~98.6%` / 定时遥测水位线 `0` 假零污损",
+          "source_line": "<frozen_eval_report>:L25"
+        }
+      ]
+    },
+    "meta_g02_kb": {
+      "status": "readable",
+      "entries_total": 12,
+      "entries_by_type": {
+        "SPARK": 1,
+        "JOURNEY": 1,
+        "PITFALL": 4,
+        "WIN": 1,
+        "ADR": 3,
+        "BP": 2
+      },
+      "entries_by_status": {
+        "Promoted to J-001": 1,
+        "已沉淀": 1,
+        "Verified": 5,
+        "Accepted": 3,
+        "实战反复验证": 2
+      },
+      "entries": [
+        {
+          "id": "SPARK-001",
+          "type": "SPARK",
+          "title": "为什么 Agent 调了十几次工具后开始胡言乱语、忘记最初目标？",
+          "date": "2026-12-05",
+          "status": "Promoted to J-001",
+          "related": [
+            "J-001"
+          ],
+          "bytes": 1445,
+          "layer": "00-inbox"
+        },
+        {
+          "id": "J-001",
+          "type": "JOURNEY",
+          "title": "长周期工具调用 Agent 的上下文抗稀释推演",
+          "date": "2026-12-05",
+          "status": "已沉淀",
+          "related": [
+            "SPARK-001",
+            "PIT-001",
+            "ADR-001",
+            "BP-001"
+          ],
+          "bytes": 5746,
+          "layer": "01-journeys"
+        },
+        {
+          "id": "PIT-001",
+          "type": "PITFALL",
+          "title": "全量保留原始 Tool JSON 输出导致注意力塌缩与幻觉重试",
+          "date": "2026-12-05",
+          "status": "Verified",
+          "related": [
+            "J-001",
+            "ADR-001",
+            "BP-001"
+          ],
+          "bytes": 3039,
+          "layer": "02-field-notes"
+        },
+        {
+          "id": "PIT-002",
+          "type": "PITFALL",
+          "title": "VitePress 将行内代码中的双花括号模板误解析为 Vue 表达式导致构建崩溃",
+          "date": "2026-12-05",
+          "status": "Verified",
+          "related": [
+            "BP-002",
+            "ADR-002"
+          ],
+          "bytes": 2025,
+          "layer": "02-field-notes"
+        },
+        {
+          "id": "PIT-003",
+          "type": "PITFALL",
+          "title": "跨宿主便携 Skill 落地大型仓库时的「家目录沙盒越界崩溃 + 归档与机器契约雪崩误报」陷阱",
+          "date": "2026-12-06",
+          "status": "Verified",
+          "related": [
+            "ADR-002"
+          ],
+          "bytes": 5782,
+          "layer": "02-field-notes"
+        },
+        {
+          "id": "PIT-004",
+          "type": "PITFALL",
+          "title": "证据锁定型 Agent 跨层演进中的「探针合成注释与去注释防伪门禁互锁 + 低熵启发式越权硬拦」陷阱",
+          "date": "2026-12-09",
+          "status": "Verified",
+          "related": [
+            "ADR-003",
+            "WIN-001",
+            "BP-001"
+          ],
+          "bytes": 9692,
+          "layer": "02-field-notes"
+        },
+        {
+          "id": "WIN-001",
+          "type": "WIN",
+          "title": "「确定性拓扑热点测绘 + 结对反事实精读」在 13 万行高覆盖仓库中精准捕获跨请求与恢复状态机 P0 缺陷",
+          "date": "2026-12-06",
+          "status": "Verified",
+          "related": [
+            "PIT-003",
+            "ADR-002"
+          ],
+          "bytes": 4916,
+          "layer": "02-field-notes"
+        },
+        {
+          "id": "ADR-001",
+          "type": "ADR",
+          "title": "采用「工作记忆摘要锚点 + 大体积工具输出落盘引用」双层上下文策略",
+          "date": "2026-12-05",
+          "status": "Accepted",
+          "related": [
+            "J-001",
+            "PIT-001",
+            "BP-001"
+          ],
+          "bytes": 2975,
+          "layer": "03-knowledge-base"
+        },
+        {
+          "id": "ADR-002",
+          "type": "ADR",
+          "title": "采用「零依赖 CLI 引擎 + 四重安全脱敏门禁 + 预览后推送」支撑跨项目经验沉淀",
+          "date": "2026-12-05",
+          "status": "Accepted",
+          "related": [
+            "BP-001",
+            "BP-002",
+            "PIT-002"
+          ],
+          "bytes": 3752,
+          "layer": "03-knowledge-base"
+        },
+        {
+          "id": "ADR-003",
+          "type": "ADR",
+          "title": "采用「零轮次组件耦合割集 + 机械支配防伪 + 完备度门控导出」消解验证类 Agent 的假阴性与未决雪崩悖论",
+          "date": "2026-12-09",
+          "status": "Accepted",
+          "related": [
+            "WIN-001",
+            "ADR-002"
+          ],
+          "bytes": 8414,
+          "layer": "03-knowledge-base"
+        },
+        {
+          "id": "BP-001",
+          "type": "BP",
+          "title": "ACI（Agent-Computer Interface）工具返回值与报错信息的信噪比设计准则",
+          "date": "2026-12-05",
+          "status": "实战反复验证",
+          "related": [
+            "J-001",
+            "PIT-001",
+            "ADR-001"
+          ],
+          "bytes": 2867,
+          "layer": "03-knowledge-base"
+        },
+        {
+          "id": "BP-002",
+          "type": "BP",
+          "title": "GitHub Actions 供应链与自动化流水线安全基线准则",
+          "date": "2026-12-05",
+          "status": "实战反复验证",
+          "related": [
+            "ADR-002",
+            "PIT-002"
+          ],
+          "bytes": 3321,
+          "layer": "03-knowledge-base"
+        }
+      ]
+    }
+  }
+}

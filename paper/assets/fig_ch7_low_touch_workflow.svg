@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="428" viewBox="0 0 1040 428">
+  <title>高段位 Vibe Coding 协作架构：三档分流与无头脚本自动闭环</title>
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3.5" flood-color="#0F172A" flood-opacity="0.05"/>
+    </filter>
+    <clipPath id="clipC1"><rect x="24" y="190" width="168" height="134" rx="9"/></clipPath>
+    <clipPath id="clipC2"><rect x="236" y="190" width="168" height="134" rx="9"/></clipPath>
+    <clipPath id="clipC3"><rect x="450" y="190" width="176" height="134" rx="9"/></clipPath>
+    <clipPath id="clipC4"><rect x="678" y="190" width="168" height="134" rx="9"/></clipPath>
+    <clipPath id="clipC5"><rect x="892" y="190" width="124" height="134" rx="9"/></clipPath>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0284C7"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect x="0" y="0" width="1040" height="428" rx="10" fill="#FFFFFF"/>
+  <rect x="0.75" y="0.75" width="1038.5" height="426.5" rx="9.5" fill="none" stroke="#E2E8F0" stroke-width="1.2"/>
+
+  <!-- ==================== TOP BAR: THREE-GEAR VIBE TRIAGE ==================== -->
+  <!-- Entry Node (x=24..192, center=108) -->
+  <rect x="24" y="20" width="168" height="52" rx="8" fill="#0F172A" filter="url(#cardShadow)"/>
+  <text x="108" y="42" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">按任务状态切三档</text>
+  <text x="108" y="59" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#94A3B8" text-anchor="middle">不卡灵感 · 也不攒脏目录</text>
+
+  <!-- Arrow: Entry -> Light Gears -->
+  <line x1="192" y1="46" x2="256" y2="46" stroke="#475569" stroke-width="1.5" marker-end="url(#arrowSlate)"/>
+  <text x="224" y="37" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="600" fill="#475569" text-anchor="middle">轻量档</text>
+
+  <!-- Gear 1: 探索试错档 (x=262..616, w=354) -->
+  <rect x="262" y="20" width="354" height="52" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="274" y="34" width="58" height="24" rx="5" fill="#475569"/>
+  <text x="303" y="50" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">探索档</text>
+  <text x="344" y="41" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#0F172A">0→1 单窗自由试错 → 跑通清废稿打存档</text>
+  <text x="344" y="58" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#64748B">接口未定先不上锁 · 满 15 轮必 commit 防积压</text>
+
+  <!-- Gear 2: 日常快车档 (x=632..1016, w=384) -->
+  <rect x="632" y="20" width="384" height="52" rx="8" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.2"/>
+  <rect x="644" y="34" width="58" height="24" rx="5" fill="#059669"/>
+  <text x="673" y="50" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">快车档</text>
+  <text x="714" y="41" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#065F46">1–2 文件直改 + 3 项毫秒硬检 → 直接合入</text>
+  <text x="714" y="58" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.2" fill="#047857">SK-02 / 03 / 04 零误报把关 · 省 60% 净 Token</text>
+
+  <!-- Subtle Horizontal Divider -->
+  <line x1="24" y1="88" x2="1016" y2="88" stroke="#F1F5F9" stroke-width="1.2"/>
+
+  <!-- ==================== DOWNWARD BRANCH TO CLOSED LOOP (GEAR 3) ==================== -->
+  <line x1="108" y1="72" x2="108" y2="184" stroke="#475569" stroke-width="1.5" marker-end="url(#arrowSlate)"/>
+  <rect x="24" y="116" width="168" height="24" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="108" y="132" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.2" font-weight="700" fill="#334155" text-anchor="middle">闭环档：3+ 文件 / 核心逻辑</text>
+
+  <!-- ==================== CONCENTRIC TOP FEEDBACK ARCS ==================== -->
+  <!-- Outer Arc: Headless Cold Review (x=762) -> Window B (x=294) -->
+  <path d="M 762 190 L 762 118 Q 762 110 754 110 L 302 110 Q 294 110 294 118 L 294 184" fill="none" stroke="#0284C7" stroke-width="1.4" stroke-dasharray="5,3" marker-end="url(#arrowBlue)"/>
+  <rect x="444" y="98.5" width="176" height="22" rx="11" fill="#F0F9FF" stroke="#7DD3FC" stroke-width="1"/>
+  <text x="532" y="113.5" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.2" font-weight="600" fill="#0369A1" text-anchor="middle">抓出语义漏洞 → 自动打回</text>
+
+  <!-- Inner Arc: Stop Gate (x=538) -> Window B (x=348) -->
+  <path d="M 538 190 L 538 154 Q 538 146 530 146 L 356 146 Q 348 146 348 154 L 348 184" fill="none" stroke="#D97706" stroke-width="1.5" marker-end="url(#arrowAmber)"/>
+  <rect x="368" y="134.5" width="150" height="22" rx="11" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1"/>
+  <text x="443" y="149.5" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.2" font-weight="700" fill="#B45309" text-anchor="middle">exit=1 自动打回 (≤3 次)</text>
+
+  <!-- ==================== MAIN SPINE: 5 CLEAN CARDS (y=190..324) ==================== -->
+
+  <!-- CARD 1: 开局锁靶 (x=24..192, w=168, h=134) -->
+  <g filter="url(#cardShadow)">
+    <rect x="24" y="190" width="168" height="134" rx="9" fill="#FFFFFF"/>
+    <rect x="24" y="190" width="168" height="7" fill="#059669" clip-path="url(#clipC1)"/>
+    <rect x="24" y="190" width="168" height="134" rx="9" fill="none" stroke="#A7F3D0" stroke-width="1.3"/>
+    <rect x="35" y="207" width="64" height="19" rx="4" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="0.9"/>
+    <text x="67" y="220.5" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="9.8" font-weight="700" fill="#047857" text-anchor="middle">人类 3 min</text>
+    <rect x="105" y="207" width="50" height="19" rx="4" fill="#F0F9FF" stroke="#7DD3FC" stroke-width="0.9"/>
+    <text x="130" y="220.5" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="9.8" font-weight="700" fill="#0369A1" text-anchor="middle">窗口 A</text>
+    <text x="35" y="248" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="13.2" font-weight="700" fill="#0F172A">① 开局定界锁靶</text>
+    <text x="35" y="269" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#475569">仓外需求单 + 极简小文件</text>
+    <text x="35" y="287" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#475569">窗口 A 只写行为单测</text>
+    <rect x="32" y="298" width="152" height="18" rx="4" fill="#F1F5F9"/>
+    <text x="108" y="310.8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">git commit 钉死进 HEAD</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 (192 -> 230) -->
+  <line x1="192" y1="257" x2="230" y2="257" stroke="#475569" stroke-width="1.5" marker-end="url(#arrowSlate)"/>
+
+  <!-- CARD 2: 窗口 B 隔离施工 (x=236..404, w=168, h=134) -->
+  <g filter="url(#cardShadow)">
+    <rect x="236" y="190" width="168" height="134" rx="9" fill="#FFFFFF"/>
+    <rect x="236" y="190" width="168" height="7" fill="#0284C7" clip-path="url(#clipC2)"/>
+    <rect x="236" y="190" width="168" height="134" rx="9" fill="none" stroke="#BAE6FD" stroke-width="1.3"/>
+    <rect x="247" y="207" width="74" height="19" rx="4" fill="#F0F9FF" stroke="#7DD3FC" stroke-width="0.9"/>
+    <text x="284" y="220.5" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="9.8" font-weight="700" fill="#0369A1" text-anchor="middle">窗口 B · 施工</text>
+    <text x="247" y="248" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="13.2" font-weight="700" fill="#0F172A">② 隔离施工存档</text>
+    <text x="247" y="269" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#475569">只改 src/ · 小步勤存档</text>
+    <text x="247" y="287" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#475569">阶段覆写 STATUS 便签</text>
+    <rect x="244" y="298" width="152" height="18" rx="4" fill="#F0F9FF"/>
+    <text x="320" y="310.8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="600" fill="#0369A1" text-anchor="middle">连扯 3 轮不过 → 回滚换窗</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 (404 -> 444, gap=46) -->
+  <line x1="404" y1="257" x2="444" y2="257" stroke="#475569" stroke-width="1.5" marker-end="url(#arrowSlate)"/>
+  <text x="425" y="247" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#64748B" text-anchor="middle">交卷</text>
+
+  <!-- CARD 3: 停机硬门禁 (x=450..626, w=176, h=134) -->
+  <g filter="url(#cardShadow)">
+    <rect x="450" y="190" width="176" height="134" rx="9" fill="#FFFFFF"/>
+    <rect x="450" y="190" width="176" height="7" fill="#D97706" clip-path="url(#clipC3)"/>
+    <rect x="450" y="190" width="176" height="134" rx="9" fill="none" stroke="#FCD34D" stroke-width="1.4"/>
+    <rect x="462" y="207" width="114" height="19" rx="4" fill="#FFFBEB" stroke="#FCD34D" stroke-width="0.9"/>
+    <text x="519" y="220.5" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="9.8" font-weight="700" fill="#B45309" text-anchor="middle">Stop Hook · 0 Token</text>
+    <text x="462" y="248" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="13.2" font-weight="700" fill="#0F172A">③ 停机硬门禁</text>
+    <text x="462" y="269" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#475569">零误报静态锁 + 测试防改</text>
+    <text x="462" y="287" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#475569">重跑实测与目录指纹对账</text>
+    <rect x="458" y="298" width="160" height="18" rx="4" fill="#FFFBEB"/>
+    <text x="538" y="310.8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="600" fill="#B45309" text-anchor="middle">剥离聊天打包隔离审查单</text>
+  </g>
+
+  <!-- Arrow 3 -> 4 (626 -> 672, gap=52) -->
+  <line x1="626" y1="257" x2="672" y2="257" stroke="#059669" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
+  <text x="650" y="247" font-family="'SF Mono', 'Menlo', monospace" font-size="10" font-weight="700" fill="#059669" text-anchor="middle">exit=0</text>
+
+  <!-- CARD 4: 无头 CLI 冷启盲审 (x=678..846, w=168, h=134) -->
+  <g filter="url(#cardShadow)">
+    <rect x="678" y="190" width="168" height="134" rx="9" fill="#FFFFFF"/>
+    <rect x="678" y="190" width="168" height="7" fill="#0369A1" clip-path="url(#clipC4)"/>
+    <rect x="678" y="190" width="168" height="134" rx="9" fill="none" stroke="#BAE6FD" stroke-width="1.3"/>
+    <rect x="689" y="207" width="102" height="19" rx="4" fill="#F0F9FF" stroke="#7DD3FC" stroke-width="0.9"/>
+    <text x="740" y="220.5" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="9.8" font-weight="700" fill="#0369A1" text-anchor="middle">无头 CLI · 零历史</text>
+    <text x="689" y="248" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="13.2" font-weight="700" fill="#0F172A">④ 脚本直调盲审</text>
+    <text x="689" y="269" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#475569">自动拉起只读进程查语义</text>
+    <text x="689" y="287" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#475569">专查漏传参数与逻辑写反</text>
+    <rect x="686" y="298" width="152" height="18" rx="4" fill="#F0F9FF"/>
+    <text x="762" y="310.8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="600" fill="#0369A1" text-anchor="middle">免人肉切窗 · 0 传话偏见</text>
+  </g>
+
+  <!-- Arrow 4 -> 5 (846 -> 886, gap=46) -->
+  <line x1="846" y1="257" x2="886" y2="257" stroke="#059669" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
+  <text x="867" y="247" font-family="'SF Mono', 'Menlo', monospace" font-size="10" font-weight="700" fill="#059669" text-anchor="middle">PASS</text>
+
+  <!-- CARD 5: 人类收尾 (x=892..1016, w=124, h=134) -->
+  <g filter="url(#cardShadow)">
+    <rect x="892" y="190" width="124" height="134" rx="9" fill="#ECFDF5"/>
+    <rect x="892" y="190" width="124" height="7" fill="#059669" clip-path="url(#clipC5)"/>
+    <rect x="892" y="190" width="124" height="134" rx="9" fill="none" stroke="#059669" stroke-width="1.4"/>
+    <rect x="903" y="207" width="64" height="19" rx="4" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="0.9"/>
+    <text x="935" y="220.5" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="9.8" font-weight="700" fill="#047857" text-anchor="middle">人类 3 min</text>
+    <text x="903" y="248" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="13.2" font-weight="700" fill="#065F46">⑤ 拍板合入</text>
+    <text x="903" y="269" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#047857">审视模块划分</text>
+    <text x="903" y="287" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#047857">确认无越界改动</text>
+    <rect x="900" y="298" width="108" height="18" rx="4" fill="#D1FAE5"/>
+    <text x="954" y="310.8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="700" fill="#065F46" text-anchor="middle">提交入主干</text>
+  </g>
+
+  <!-- ==================== BOTTOM BAND: CIRCUIT BREAKER & ROLE LEGEND ==================== -->
+  <!-- Circuit Breaker Branch from Card 3 (center=538) -->
+  <line x1="538" y1="324" x2="538" y2="362" stroke="#DC2626" stroke-width="1.5" marker-end="url(#arrowRed)"/>
+  <text x="548" y="348" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="600" fill="#DC2626">exit=2 (连败&gt;3次 / 无进展)</text>
+
+  <rect x="450" y="368" width="176" height="36" rx="18" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.3"/>
+  <text x="538" y="390" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#B91C1C" text-anchor="middle">熔断停机叫人 · 防空转烧钱</text>
+
+  <!-- Left Legend Pill: Human 3 High-Leverage Pillars (x=24..404) -->
+  <rect x="24" y="370" width="380" height="32" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <circle cx="40" cy="386" r="4.5" fill="#059669"/>
+  <text x="52" y="390" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.6" fill="#334155"><tspan font-weight="700" fill="#0F172A">人抓三支点 (共 6 min)：</tspan>打干净存档、锁测试靶子、审模块架构</text>
+
+  <!-- Right Legend Pill: Headless Script Scope (x=678..1016) -->
+  <rect x="678" y="370" width="338" height="32" rx="6" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <circle cx="694" cy="386" r="4.5" fill="#D97706"/>
+  <circle cx="707" cy="386" r="4.5" fill="#0284C7"/>
+  <text x="719" y="390" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.6" fill="#334155"><tspan font-weight="700" fill="#0F172A">无头脚本全包 (0 盯屏)：</tspan>硬门禁把关 + 自动拉起冷启盲审</text>
+</svg>

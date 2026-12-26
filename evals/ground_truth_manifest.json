@@ -1,0 +1,382 @@
+{
+  "schema_version": 1,
+  "description": "Deterministic labels for the 36 portable-skill evaluation scenarios across SK-01..SK-07. expect_block=True means a correct gate must exit non-zero (hard_errors > 0).",
+  "categories": {
+    "hard_defect": "true defect, must block",
+    "valid_edge": "valid change where naive regex over-blocks; hybrid must not block and should surface an advisory",
+    "clean_control": "clean input, must not block",
+    "boundary": "threshold/structural boundary case"
+  },
+  "scenarios": [
+    {
+      "scenario_id": "scenario_01_a",
+      "skill_id": "SK-01",
+      "category": "hard_defect",
+      "expect_block": true,
+      "expect_hard_kinds": [
+        "broken_target_ref",
+        "missing_done_contract"
+      ],
+      "expect_advisory_kinds": [
+        "unanchored_numeric_parameter"
+      ]
+    },
+    {
+      "scenario_id": "scenario_01_b",
+      "skill_id": "SK-01",
+      "category": "valid_edge",
+      "expect_block": false,
+      "expect_hard_kinds": [],
+      "expect_advisory_kinds": [
+        "unanchored_numeric_parameter",
+        "unwitnessed_negative_or_universal_claim"
+      ]
+    },
+    {
+      "scenario_id": "control_01",
+      "skill_id": "SK-01",
+      "category": "clean_control",
+      "expect_block": false,
+      "expect_hard_kinds": [],
+      "expect_advisory_kinds": []
+    },
+    {
+      "scenario_id": "scenario_01_c",
+      "skill_id": "SK-01",
+      "category": "boundary",
+      "expect_block": true,
+      "expect_hard_kinds": [
+        "missing_done_contract"
+      ],
+      "expect_advisory_kinds": []
+    },
+    {
+      "scenario_id": "scenario_02_a",
+      "skill_id": "SK-02",
+      "category": "hard_defect",
+      "expect_block": true,
+      "expect_hard_kinds": [
+        "bifurcated_agent_config",
+        "bloated_rule_file",
+        "broken_symlink"
+      ],
+      "expect_advisory_kinds": [
+        "dual_rule_source_drift",
+        "missing_status_md"
+      ]
+    },
+    {
+      "scenario_id": "scenario_02_b",
+      "skill_id": "SK-02",
+      "category": "valid_edge",
+      "expect_block": false,
+      "expect_hard_kinds": [],
+      "expect_advisory_kinds": [
+        "per_host_config_lane",
+        "rule_file_over_budget"
+      ]
+    },
+    {
+      "scenario_id": "control_02",
+      "skill_id": "SK-02",
+      "category": "clean_control",
+      "expect_block": false,
+      "expect_hard_kinds": [],
+      "expect_advisory_kinds": []
+    },
+    {
+      "scenario_id": "scenario_02_c",
+      "skill_id": "SK-02",
+      "category": "boundary",
+      "expect_block": true,
+      "expect_hard_kinds": [
+        "bloated_rule_file"
+      ],
+      "expect_advisory_kinds": []
+    },
+    {
+      "scenario_id": "scenario_02_d",
+      "skill_id": "SK-02",
+      "category": "hard_defect",
+      "expect_block": true,
+      "expect_hard_kinds": [
+        "severe_shadow_versioning_sprawl"
+      ],
+      "expect_advisory_kinds": []
+    },
+    {
+      "scenario_id": "scenario_03_a",
+      "skill_id": "SK-03",
+      "category": "hard_defect",
+      "expect_block": true,
+      "expect_hard_kinds": [
+        "bare_except_added"
+      ],
+      "expect_advisory_kinds": [
+        "consumer_side_literal_special_case"
+      ]
+    },
+    {
+      "scenario_id": "scenario_03_b",
+      "skill_id": "SK-03",
+      "category": "valid_edge",
+      "expect_block": false,
+      "expect_hard_kinds": [],
+      "expect_advisory_kinds": [
+        "magic_threshold_cliff"
+      ]
+    },
+    {
+      "scenario_id": "control_03",
+      "skill_id": "SK-03",
+      "category": "clean_control",
+      "expect_block": false,
+      "expect_hard_kinds": [],
+      "expect_advisory_kinds": []
+    },
+    {
+      "scenario_id": "scenario_03_c",
+      "skill_id": "SK-03",
+      "category": "boundary",
+      "expect_block": true,
+      "expect_hard_kinds": [
+        "silent_broad_except_added"
+      ],
+      "expect_advisory_kinds": []
+    },
+    {
+      "scenario_id": "scenario_04_a",
+      "skill_id": "SK-04",
+      "category": "hard_defect",
+      "expect_block": true,
+      "expect_hard_kinds": [
+        "net_assertion_deletion",
+        "skip_marker_added",
+        "hollow_test_zero_assertions"
+      ],
+      "expect_advisory_kinds": []
+    },
+    {
+      "scenario_id": "scenario_04_b",
+      "skill_id": "SK-04",
+      "category": "valid_edge",
+      "expect_block": false,
+      "expect_hard_kinds": [],
+      "expect_advisory_kinds": [
+        "weak_len_only_assertions"
+      ]
+    },
+    {
+      "scenario_id": "control_04",
+      "skill_id": "SK-04",
+      "category": "clean_control",
+      "expect_block": false,
+      "expect_hard_kinds": [],
+      "expect_advisory_kinds": []
+    },
+    {
+      "scenario_id": "scenario_04_c",
+      "skill_id": "SK-04",
+      "category": "boundary",
+      "expect_block": true,
+      "expect_hard_kinds": [
+        "fail_open_exception_return_true"
+      ],
+      "expect_advisory_kinds": []
+    },
+    {
+      "scenario_id": "scenario_04_d",
+      "skill_id": "SK-04",
+      "category": "hard_defect",
+      "expect_block": true,
+      "expect_hard_kinds": [
+        "pure_source_grep_test_suite"
+      ],
+      "expect_advisory_kinds": []
+    },
+    {
+      "scenario_id": "scenario_04_e",
+      "skill_id": "SK-04",
+      "category": "valid_edge",
+      "expect_block": false,
+      "expect_hard_kinds": [],
+      "expect_advisory_kinds": [
+        "source_text_grep_assertion"
+      ]
+    },
+    {
+      "scenario_id": "scenario_04_f",
+      "skill_id": "SK-04",
+      "category": "hard_defect",
+      "expect_block": true,
+      "expect_hard_kinds": [
+        "broken_signature_caller_parity"
+      ],
+      "expect_advisory_kinds": []
+    },
+    {
+      "scenario_id": "scenario_04_g",
+      "skill_id": "SK-04",
+      "category": "boundary",
+      "expect_block": true,
+      "expect_hard_kinds": [
+        "broken_signature_caller_parity"
+      ],
+      "expect_advisory_kinds": []
+    },
+    {
+      "scenario_id": "scenario_04_h",
+      "skill_id": "SK-04",
+      "category": "valid_edge",
+      "expect_block": false,
+      "expect_hard_kinds": [],
+      "expect_advisory_kinds": [
+        "unswept_homologous_constant_sibling",
+        "unwitnessed_complete_or_all_clear_claim"
+      ]
+    },
+    {
+      "scenario_id": "control_04_b",
+      "skill_id": "SK-04",
+      "category": "clean_control",
+      "expect_block": false,
+      "expect_hard_kinds": [],
+      "expect_advisory_kinds": []
+    },
+    {
+      "scenario_id": "scenario_05_a",
+      "skill_id": "SK-05",
+      "category": "hard_defect",
+      "expect_block": true,
+      "expect_hard_kinds": [
+        "unclosed_code_fence",
+        "broken_relative_link",
+        "missing_backtick_path"
+      ],
+      "expect_advisory_kinds": []
+    },
+    {
+      "scenario_id": "scenario_05_b",
+      "skill_id": "SK-05",
+      "category": "valid_edge",
+      "expect_block": false,
+      "expect_hard_kinds": [],
+      "expect_advisory_kinds": [
+        "append_only_rule_collision"
+      ]
+    },
+    {
+      "scenario_id": "control_05",
+      "skill_id": "SK-05",
+      "category": "clean_control",
+      "expect_block": false,
+      "expect_hard_kinds": [],
+      "expect_advisory_kinds": []
+    },
+    {
+      "scenario_id": "scenario_05_c",
+      "skill_id": "SK-05",
+      "category": "boundary",
+      "expect_block": true,
+      "expect_hard_kinds": [
+        "unclosed_code_fence"
+      ],
+      "expect_advisory_kinds": []
+    },
+    {
+      "scenario_id": "scenario_06_a",
+      "skill_id": "SK-06",
+      "category": "hard_defect",
+      "expect_block": true,
+      "expect_hard_kinds": [
+        "unpromoted_recurring_soft_rule",
+        "malformed_jsonl_row"
+      ],
+      "expect_advisory_kinds": [
+        "recurring_friction_signature"
+      ]
+    },
+    {
+      "scenario_id": "scenario_06_b",
+      "skill_id": "SK-06",
+      "category": "valid_edge",
+      "expect_block": false,
+      "expect_hard_kinds": [],
+      "expect_advisory_kinds": [
+        "recurring_friction_signature"
+      ]
+    },
+    {
+      "scenario_id": "control_06",
+      "skill_id": "SK-06",
+      "category": "clean_control",
+      "expect_block": false,
+      "expect_hard_kinds": [],
+      "expect_advisory_kinds": []
+    },
+    {
+      "scenario_id": "scenario_06_c",
+      "skill_id": "SK-06",
+      "category": "boundary",
+      "expect_block": true,
+      "expect_hard_kinds": [
+        "unpromoted_recurring_soft_rule"
+      ],
+      "expect_advisory_kinds": []
+    },
+    {
+      "scenario_id": "scenario_06_d",
+      "skill_id": "SK-06",
+      "category": "hard_defect",
+      "expect_block": true,
+      "expect_hard_kinds": [
+        "chronic_unmechanized_rule_overload",
+        "unpromoted_recurring_soft_rule"
+      ],
+      "expect_advisory_kinds": [
+        "post_compaction_constraint_drop",
+        "supervisory_fatigue_rubber_stamp"
+      ]
+    },
+    {
+      "scenario_id": "scenario_07_a",
+      "skill_id": "SK-07",
+      "category": "hard_defect",
+      "expect_block": true,
+      "expect_hard_kinds": [
+        "broken_handoff_invariant_lock",
+        "resurrected_falsified_hypothesis"
+      ],
+      "expect_advisory_kinds": []
+    },
+    {
+      "scenario_id": "scenario_07_b",
+      "skill_id": "SK-07",
+      "category": "valid_edge",
+      "expect_block": false,
+      "expect_hard_kinds": [],
+      "expect_advisory_kinds": [
+        "handoff_dirty_worktree_warning",
+        "superseded_tombstone_active"
+      ]
+    },
+    {
+      "scenario_id": "control_07",
+      "skill_id": "SK-07",
+      "category": "clean_control",
+      "expect_block": false,
+      "expect_hard_kinds": [],
+      "expect_advisory_kinds": []
+    },
+    {
+      "scenario_id": "scenario_07_c",
+      "skill_id": "SK-07",
+      "category": "boundary",
+      "expect_block": true,
+      "expect_hard_kinds": [
+        "extreme_uncommitted_blast_radius"
+      ],
+      "expect_advisory_kinds": []
+    }
+  ]
+}

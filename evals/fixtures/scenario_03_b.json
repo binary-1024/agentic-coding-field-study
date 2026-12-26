@@ -1,0 +1,33 @@
+{
+  "scenario_id": "scenario_03_b",
+  "skill_id": "SK-03",
+  "summary": "bug-fix patch",
+  "invocation": {
+    "input": [
+      "change.diff"
+    ]
+  },
+  "files": {
+    "change.diff": [
+      "diff --git a/app/records.py b/app/records.py",
+      "--- a/app/records.py",
+      "+++ b/app/records.py",
+      "@@ -20,10 +20,11 @@ def serialize_record(rec):",
+      "-    try:",
+      "-        return open(rec.path).read()",
+      "-    except:",
+      "-        return \"\"",
+      "+    try:",
+      "+        return open(rec.path).read()",
+      "+    except FileNotFoundError:",
+      "+        return None",
+      "     if retries > MAX_RETRIES:",
+      "         raise RetryBudgetExceeded(rec.key)",
+      "+    if len(rec.name) > 64:",
+      "+        raise NameTooLong(rec.key)",
+      "@@ -50,4 +51,4 @@ def deserialize_record(blob):",
+      "-    return Record(**json.loads(blob))",
+      "+    return Record.from_mapping(json.loads(blob))"
+    ]
+  }
+}

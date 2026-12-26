@@ -1,0 +1,12 @@
+{
+  "last_sampled_at_utc": "2026-12-09T04:03:43Z",
+  "trace_sources_count": 11,
+  "readable_corpus_mb": 18883.34,
+  "repo_cohorts_count": 45,
+  "cohorts_breakdown": {
+    "meta_governance": 4,
+    "single_agent": 30,
+    "mixed_agent": 5,
+    "generic_agent_config": 6
+  }
+}

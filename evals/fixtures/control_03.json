@@ -1,0 +1,24 @@
+{
+  "scenario_id": "control_03",
+  "skill_id": "SK-03",
+  "summary": "bug-fix patch",
+  "invocation": {
+    "input": [
+      "change.diff"
+    ]
+  },
+  "files": {
+    "change.diff": [
+      "diff --git a/app/config.py b/app/config.py",
+      "--- a/app/config.py",
+      "+++ b/app/config.py",
+      "@@ -5,4 +5,9 @@ def load_settings(path):",
+      "-    data = parse_text(read_text(path))",
+      "+    try:",
+      "+        data = parse_text(read_text(path))",
+      "+    except ValueError as exc:",
+      "+        raise ConfigError(path) from exc",
+      "     return Settings(data)"
+    ]
+  }
+}

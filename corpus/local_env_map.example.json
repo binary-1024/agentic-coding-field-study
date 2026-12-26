@@ -1,0 +1,21 @@
+{
+  "_comment": "Anonymized template for corpus/raw_staging/local_env_map.json (gitignored). Copy to corpus/raw_staging/local_env_map.json only when running raw host-log miners on a private machine; committed tests and Tier-1/2/3 replay evaluators run without private host paths.",
+  "schema_version": "local_env_map/v1",
+  "home_root": "<HOME>",
+  "workspace_root": "$WS_ROOT",
+  "external_volume_root": "<EXT_VOL>",
+  "sensitive_tokens": [
+    "example_operator",
+    "ExampleOrg"
+  ],
+  "repo_paths": {
+    "Mix-M01": "$WS_ROOT/example-mix-m01",
+    "Mix-M02": "$WS_ROOT/example-mix-m02",
+    "Mix-M03": "$WS_ROOT/example-mix-m03",
+    "Mix-M04": "$WS_ROOT/example-mix-m04",
+    "Single-S01": "$WS_ROOT/example-single-s01",
+    "Single-S04": "$WS_ROOT/example-single-s04",
+    "Meta-G01": "$WS_ROOT/example-meta-g01",
+    "Meta-G04": "$WS_ROOT/agentic-paper"
+  }
+}

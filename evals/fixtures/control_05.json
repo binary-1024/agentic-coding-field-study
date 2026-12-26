@@ -1,0 +1,28 @@
+{
+  "scenario_id": "control_05",
+  "skill_id": "SK-05",
+  "summary": "repository docs snapshot",
+  "invocation": {
+    "root": "."
+  },
+  "files": {
+    "src/app.py": [
+      "def handler(request):",
+      "    return request"
+    ],
+    "docs/usage.md": [
+      "# Usage",
+      "",
+      "Call the handler."
+    ],
+    "README.md": [
+      "# Project",
+      "",
+      "See [usage](docs/usage.md). The handler is `src/app.py`.",
+      "",
+      "```bash",
+      "python3 src/app.py",
+      "```"
+    ]
+  }
+}

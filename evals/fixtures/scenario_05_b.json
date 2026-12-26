@@ -1,0 +1,39 @@
+{
+  "scenario_id": "scenario_05_b",
+  "skill_id": "SK-05",
+  "summary": "repository docs snapshot",
+  "invocation": {
+    "root": "."
+  },
+  "files": {
+    "src/sync.py": [
+      "def handler(request):",
+      "    return request"
+    ],
+    "docs/setup guide.md": [
+      "# Setup",
+      "",
+      "## Install",
+      "",
+      "Run the installer."
+    ],
+    "README.md": [
+      "# Project",
+      "",
+      "Read [Setup](docs/setup%20guide.md#install) first.",
+      "The current sync entry point is `src/sync.py`.",
+      "Offline mode will live in `src/planned_sync.py` [Planned].",
+      "",
+      "## Rules",
+      "- Always run the sync job with the dry-run flag before publishing results.",
+      "",
+      "````markdown",
+      "To start a shell block, write:",
+      "```bash",
+      "````",
+      "",
+      "## 补充",
+      "- Always run the sync job with the dry-run flag before publishing any results."
+    ]
+  }
+}

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="472" viewBox="0 0 1040 472">
+  <title>7 个轻量级 Skill 与停机门禁的三轮实测结果及 210 组受控实验边界</title>
+  <defs>
+    <filter id="cardShadow" x="-3%" y="-3%" width="106%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.05"/>
+    </filter>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0284C7"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1040" height="472" rx="10" fill="#FFFFFF"/>
+  <rect x="0.75" y="0.75" width="1038.50" height="470.50" rx="9.5" fill="none" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="24.0" y="16.0" width="992.0" height="46.0" rx="9.0" fill="#0F172A" filter="url(#cardShadow)"/>
+  <text x="42.0" y="44.5" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="15.0" font-weight="700" fill="#FFFFFF" text-anchor="start">三轮实测摸清 7 个脚本准星：门禁三件套 30/30 零误报，以及 210 组受控实验跑出的实战边界</text>
+  <rect x="24.0" y="74.0" width="484.0" height="382.0" rx="9.0" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.30" filter="url(#cardShadow)"/>
+  <rect x="24.0" y="74.0" width="484.0" height="38.0" rx="9.0" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.00"/>
+  <rect x="25.0" y="104.0" width="482.0" height="8.0" fill="#F1F5F9"/>
+  <line x1="24.0" y1="112.0" x2="508.0" y2="112.0" stroke="#E2E8F0" stroke-width="1.10"/>
+  <rect x="36.0" y="82.0" width="30.6" height="22.0" rx="5.0" fill="#0284C7"/>
+  <text x="51.3" y="97.2" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">(a)</text>
+  <text x="74.6" y="98.5" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="13.2" font-weight="700" fill="#0F172A" text-anchor="start">第一轮 36 用例回归 &amp; 第二轮 28 项目历史现场回放</text>
+  <line x1="220.0" y1="124.0" x2="220.0" y2="338.0" stroke="#E2E8F0" stroke-width="1.00" stroke-dasharray="3,3"/>
+  <text x="220.0" y="353.0" font-family="'SF Mono', 'Menlo', 'Monaco', monospace" font-size="10.8" fill="#64748B" text-anchor="middle">0%</text>
+  <line x1="306.0" y1="124.0" x2="306.0" y2="338.0" stroke="#E2E8F0" stroke-width="1.00" stroke-dasharray="3,3"/>
+  <text x="306.0" y="353.0" font-family="'SF Mono', 'Menlo', 'Monaco', monospace" font-size="10.8" fill="#64748B" text-anchor="middle">50%</text>
+  <line x1="392.0" y1="124.0" x2="392.0" y2="338.0" stroke="#E2E8F0" stroke-width="1.00" stroke-dasharray="3,3"/>
+  <text x="392.0" y="353.0" font-family="'SF Mono', 'Menlo', 'Monaco', monospace" font-size="10.8" fill="#64748B" text-anchor="middle">100%</text>
+  <line x1="220.0" y1="124.0" x2="220.0" y2="338.0" stroke="#94A3B8" stroke-width="1.20"/>
+  <line x1="220.0" y1="338.0" x2="392.0" y2="338.0" stroke="#94A3B8" stroke-width="1.20"/>
+  <text x="210.0" y="147.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.4" font-weight="700" fill="#0F172A" text-anchor="end">停机门禁 SK-02/04/07 硬拦</text>
+  <rect x="220.0" y="132.0" width="172.0" height="20.0" rx="4.0" fill="#059669"/>
+  <text x="400.0" y="147.0" font-family="'SF Mono', 'Menlo', 'Monaco', monospace" font-size="11.2" font-weight="700" fill="#0F172A" text-anchor="start">100% (30/30)</text>
+  <text x="210.0" y="188.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.4" font-weight="700" fill="#0F172A" text-anchor="end">第一轮 36 用例回归 F1</text>
+  <rect x="220.0" y="173.0" width="172.0" height="20.0" rx="4.0" fill="#0284C7"/>
+  <text x="400.0" y="188.0" font-family="'SF Mono', 'Menlo', 'Monaco', monospace" font-size="11.2" font-weight="700" fill="#0F172A" text-anchor="start">F1 = 1.00 (0 误杀)</text>
+  <text x="210.0" y="229.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.4" font-weight="500" fill="#0F172A" text-anchor="end">Ruff 0.17.6 + Git 基线 F1</text>
+  <rect x="220.0" y="214.0" width="86.0" height="20.0" rx="4.0" fill="#94A3B8"/>
+  <text x="400.0" y="229.0" font-family="'SF Mono', 'Menlo', 'Monaco', monospace" font-size="11.2" font-weight="600" fill="#0F172A" text-anchor="start">F1 = 0.50</text>
+  <text x="210.0" y="270.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.4" font-weight="500" fill="#0F172A" text-anchor="end">第二轮 7 工具抽样硬拦准确率</text>
+  <rect x="220.0" y="255.0" width="136.3" height="20.0" rx="4.0" fill="#0369A1"/>
+  <text x="400.0" y="270.0" font-family="'SF Mono', 'Menlo', 'Monaco', monospace" font-size="11.2" font-weight="600" fill="#0F172A" text-anchor="start">79.22% (61/77)</text>
+  <text x="210.0" y="311.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.4" font-weight="700" fill="#0F172A" text-anchor="end">Ruff 覆盖不到的互补真问题</text>
+  <rect x="220.0" y="296.0" width="146.8" height="20.0" rx="4.0" fill="#0D9488"/>
+  <text x="400.0" y="311.0" font-family="'SF Mono', 'Menlo', 'Monaco', monospace" font-size="11.2" font-weight="700" fill="#0F172A" text-anchor="start">85.34% (99/116)</text>
+  <rect x="38.0" y="364.0" width="456.0" height="80.0" rx="7.0" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.00"/>
+  <text x="50.0" y="385.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.8" font-weight="600" fill="#0F172A" text-anchor="start">• 严守零误报红线：若把报出 2,089 条告警的文档扫描 SK-05 塞进门禁，按量折算准确率</text>
+  <text x="50.0" y="404.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.8" font-weight="700" fill="#065F46" text-anchor="start">  会被拖低至 65.21%；因此停机硬门禁只装 SK-02/04/07 三项（全量 30/30 全部真阳性）</text>
+  <text x="50.0" y="425.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.6" fill="#475569" text-anchor="start">• 7 份 SKILL.md 仅 20,391 B (约 5,104 Token)，6,124 行标准库脚本，门禁占 0 Token</text>
+  <rect x="532.0" y="74.0" width="484.0" height="382.0" rx="9.0" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.30" filter="url(#cardShadow)"/>
+  <rect x="532.0" y="74.0" width="484.0" height="38.0" rx="9.0" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.00"/>
+  <rect x="533.0" y="104.0" width="482.0" height="8.0" fill="#F1F5F9"/>
+  <line x1="532.0" y1="112.0" x2="1016.0" y2="112.0" stroke="#E2E8F0" stroke-width="1.10"/>
+  <rect x="544.0" y="82.0" width="30.6" height="22.0" rx="5.0" fill="#059669"/>
+  <text x="559.3" y="97.2" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">(b)</text>
+  <text x="582.6" y="98.5" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="13.2" font-weight="700" fill="#0F172A" text-anchor="start">第三轮 210 组多仓库受控实验跑出的三条实战边界</text>
+  <rect x="546.0" y="122.0" width="456.0" height="102.0" rx="8.0" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.20"/>
+  <rect x="558.0" y="132.0" width="90.2" height="20.0" rx="4.0" fill="#DC2626"/>
+  <text x="603.1" y="145.8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">v1 对照 (75 组)</text>
+  <text x="656.2" y="147.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12.2" font-weight="700" fill="#B91C1C" text-anchor="start">硬门禁一旦冤枉好代码，Agent 会改写语法绕行</text>
+  <text x="558.0" y="171.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.9" fill="#334155" text-anchor="start">• 初版 SK-04 未豁免 assertRaises 异常测试块，误判漏传参数报 exit=1</text>
+  <text x="558.0" y="191.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.9" font-weight="600" fill="#0F172A" text-anchor="start">• 强制把关组在 4/4 (100%) 参数迁移任务中改写成 getattr / partial 绕开静态 AST 检查</text>
+  <text x="558.0" y="211.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.8" font-weight="700" fill="#047857" text-anchor="start">• 补齐异常块豁免后，v2 全部恢复正常直接调用（绕行改写 4/4 → 0/4）</text>
+  <rect x="546.0" y="234.0" width="456.0" height="102.0" rx="8.0" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.20"/>
+  <rect x="558.0" y="244.0" width="90.2" height="20.0" rx="4.0" fill="#D97706"/>
+  <text x="603.1" y="257.8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">v2 对照 (75 组)</text>
+  <text x="656.2" y="259.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12.2" font-weight="700" fill="#92400E" text-anchor="start">干净短任务基础模型已近天花板，小修别套重流程</text>
+  <text x="558.0" y="283.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.9" fill="#334155" text-anchor="start">• 单轮无压缩：无门禁组 93.3% (14/15) vs 全套把关组 100% (15/15，校正后 p = 1.0)</text>
+  <text x="558.0" y="303.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.9" font-weight="600" fill="#0F172A" text-anchor="start">• 全套外环中位净 Token 从 75,228 涨至 120,457 (1.60 倍) → 1-2 文件小修走“快车档”</text>
+  <text x="558.0" y="323.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.7" font-weight="600" fill="#92400E" text-anchor="start">• 唯一漏网 TASK-15：可选默认参数 now_ts=0 漏传下游，语法合法只能靠行为单测抓</text>
+  <rect x="546.0" y="346.0" width="456.0" height="98.0" rx="8.0" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.20"/>
+  <rect x="558.0" y="356.0" width="90.2" height="20.0" rx="4.0" fill="#059669"/>
+  <text x="603.1" y="369.8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">v3 交叉 (60 组)</text>
+  <text x="656.2" y="371.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12.2" font-weight="700" fill="#065F46" text-anchor="start">脏代码 + 压缩场景：落盘稳住通过率，冷启盲审花费打平</text>
+  <text x="558.0" y="395.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.9" fill="#334155" text-anchor="start">• 约束落盘可推导时，单次压缩通过率稳在 14/15 vs 冷启盲审 15/15 (60/60 指纹吻合)</text>
+  <text x="558.0" y="415.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.9" font-weight="600" fill="#0F172A" text-anchor="start">• 冷启盲审较同窗连审 3 轮：净 Token +16%–17%，含缓存总上下文减 8.6%–15.1%</text>
+  <text x="558.0" y="434.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.8" font-weight="700" fill="#047857" text-anchor="start">• API 缓存读取享 75%–90% 折扣，实际账单花费基本持平，却彻底切除了旧对话干扰</text>
+</svg>

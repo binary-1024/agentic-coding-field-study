@@ -1,0 +1,102 @@
+\section{RQ1: In-Situ Agent Failure Modes, Sub-Commit Ecology \& Change-Detector Pseudo-Tests}
+\label{sec:en-4}
+
+None of the four agent paradigms fails primarily on single-file syntax; field friction clusters at environment boundaries, context compactions, and completion checks (\textbf{RQ1}). Table~\ref{tab:en-3} cross-tabulates de-inflated runtime telemetry across all four paradigms, and Table~\ref{tab:en-4} synthesizes seven recurring failure modes \code{AF-1}..\code{AF-7} from 27 empirical failure dossiers. Throughout Sections~\ref{sec:en-4}--\ref{sec:en-6}, labels \code{I1}--\code{I6} denote fixed schema keys in \code{unified\_empirical\_summary.json}, grouped by research question: artifact accumulation, compaction attrition, and pseudo-testing in \code{RQ1} (\code{I1, I3b, I5}; Section~\ref{sec:en-4}), human supervisory dynamics and relays in \code{RQ2} (\code{I3a, I6, I2}; Section~\ref{sec:en-5}), and governance rule recurrence in \code{RQ3} (\code{I4}; Section~\ref{sec:en-6}). Because each host logs a different failure denominator across unequal retention windows (12--444 days)---all tool calls in \code{Cursor} (3.36\%) and \code{Claude Code} (3.26\%) versus finished shell executions in \code{Codex} (8.27\%) and \code{Antigravity} (19.48\%, including negative searches and sandbox probes)---raw error percentages in Table~\ref{tab:en-3} cannot be read as cross-host quality rankings.
+
+\begin{table}[!htbp]
+\centering
+\caption{Cross-Paradigm De-Inflated Runtime Telemetry Across Retained Observation Windows. Host failure denominators differ by schema and retention window and are non-comparable as cross-host rankings.}
+\label{tab:en-3}
+{\scriptsize\setlength{\tabcolsep}{3.0pt}\renewcommand{\arraystretch}{1.10}%
+\begin{tabularx}{\textwidth}{@{}L{0.155\textwidth}YYYY@{}}
+\toprule
+\textbf{Dimension} & \textbf{\code{Cursor} (444d dlg)} & \textbf{\code{Claude Code} (257d)} & \textbf{\code{Codex} (227d)} & \textbf{\code{Antigravity} (12d)} \\
+\midrule
+\textbf{Deduplicated Population} & 1,420 composers (280 active); 35,902 bubbles & 269 roots + 2,303 non-root (1,188 \code{Task} + 1,115 \code{wf\_*} / 19 parents) & 1,709 rollouts (0 capped); 1,700 SQLite threads (377 root, 1,322 sub, 1 sys) & 460 non-self logs (126 root, 275 subagent, 44 swarm, 15 sys) \\
+\textbf{Fan-Out \& Handle Skew} & 0 native subagents & 4.42:1 \code{Task}:root; 89.6\% spawn 0 (max=488, top-10=95.0\%) & 84.62\% spawn 0 (max=393, top-3=42.06\% [556/1,322]); 95.01\% (1,256) open (94.03\% \code{task\_complete}) & 2.53:1 sub+swarm:root; 1.34\% (723) polls vs.\ 1.07\% (577) \code{read\_board} \\
+\textbf{Parsed Tool Calls} & 20,237 tool calls & 126,077 calls (94,615 \code{Bash}) & 487,222 calls (220,369 shell) & 54,104 calls (11,369 shell) \\
+\textbf{Host Error / Non-Zero Rate} & 3.36\% non-comp.\ (1.70\% err, 1.12\% cancel, 0.53\% hung) & 3.26\% all: root 2.70\%, \code{Task} 3.90\% (+44.4\%), \code{wf\_*} 3.66\% & 8.27\% shell non-zero (18,218 / 220,369) & 19.48\% \code{run\_command} non-zero (2,215 / 11,369) \\
+\textbf{Friction Breakdown} & Popup accept 98.86\% (87.53\% w/\ cancel); hunk 98.79\% & \code{Bash} 3.63\%; 7,023 \code{py -c} @ 5.08\% (20 quote); 19,784 heredoc @ 5.10\% & \code{exit\_127} (592), \code{git\_128} (305), \code{timeout} (254), \code{quote} (207), \code{eperm} (166), \code{py -c} (23) & \code{eperm} (440), \code{git\_128} (138), \code{exit\_127} (45), \code{timeout} (35), \code{py -c} quote (17) \\
+\textbf{Compactions \& Net Tokens} & Session rotation & 771 auto + 6 manual (18 roots, max=315) & 4,817 dedup (max=327); 71.04B net tok @ 96.20\% cache (26.4$\times$ SQLite / 21.6$\times$ rollout infl.) & 33 manual \code{/compact}; 94.04\% cache (med 89.99\%, IQR 11.76 pp) \\
+\textbf{Steering Cues} & 1,186 user bubbles (1.11\% corr.) & 3,536 turns (0.43\% corr., 15.29\% post-claim re-review) & 4,061 root turns (2.34\% corr.); 2,702 HTTP 429 & 722 human inputs (1.39\% corr.); 44 HTTP 429 \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Taxonomy of Agent Engineering Failure Modes (\code{AF-1}..\code{AF-7}) Across 27 Empirical Failure Dossiers}
+\label{tab:en-4}
+{\scriptsize\setlength{\tabcolsep}{3.0pt}\renewcommand{\arraystretch}{1.10}%
+\begin{tabularx}{\textwidth}{@{}C{0.055\textwidth}L{0.16\textwidth}YYL{0.135\textwidth}@{}}
+\toprule
+\textbf{ID} & \textbf{Failure Mode} & \textbf{Generative Mechanism} & \textbf{Canonical Empirical Anchors ($N = 28$ / Corpus)} & \textbf{Failure Dossiers} \\
+\midrule
+\textbf{\code{AF-1}} & \textbf{Append-Only Bloat \& Doc Drift} & Additive bias appends files/sections rather than overwriting stale state & 21/28 (75.0\%) projects carry hard doc-path/link drift; 104 \code{D01..D99} scripts \& 558 dated files in \code{Mix-M04} & \code{[CASE-0306]} (1/27) \\
+\textbf{\code{AF-2}} & \textbf{Instruction \& Compaction Decay} & Attention dilution and schema-biased summaries erode soft constraints & 84.21\%$\rightarrow$86.26\% Known-Rule Escape (\code{Meta-G01}, 0 hooks); 75.41\% vs.\ 52.94\% prohibition \& 7.24\% pooled file retention ($n=374$) & \code{[CASE-0101, 0103, 0203, 0404, 0405]} (5/27) \\
+\textbf{\code{AF-3}} & \textbf{Consumer Symptom Patching} & Local downstream guards suppress symptoms without producer repair & 25.93\% (7/27; 28.00\% decided) LLM-coded consumer symptom fixes in \code{Mix-M03} vs.\ 0/10 in \code{Single-S04} ($\kappa_{\text{LLM-heur}} = 0.9565$); 24/27 24h fix chains & \code{[CASE-0104, 0303]} (2/27) \\
+\textbf{\code{AF-4}} & \textbf{Change-Detector Tests \& Early Stop} & Co-source tests grep patch text or agent halts without completeness oracle & 222 source-grep pseudo-assertions in 3/16 tested projects (98.20\% in Top-2; 54.05\% [20/37] fix co-edits in 2 repos); 658 interrogations (39.21\% edit yield) & \code{[CASE-0105, 0304, 0305, 0406, 0407]} (5/27) \\
+\textbf{\code{AF-5}} & \textbf{Mis-Calibrated Task Routing} & Blind edits on under-specified openings, or heavy ceremony on simple queries & 73.08\% (19/26) 0-prohibition marathon openings; 227 cancelled + 108 hung \code{Cursor} calls; 75 aborted \code{Codex} child handles & \code{[CASE-0107, 0205, 0403]} (3/27) \\
+\textbf{\code{AF-6}} & \textbf{Runtime \& Scale Blindness} & Non-login \code{PATH} drops, inline quote collapse, \code{EPERM} loops, $O(N^2)$ scans & 592 \code{Codex} + 45 \code{AGY} \code{exit-127}; 440 \code{AGY} + 166 \code{Codex} \code{EPERM}; 7,023 \code{Claude} \code{python -c} @ 5.08\% err & \code{[CASE-0102, 0204, 0207]} (3/27) \\
+\textbf{\code{AF-7}} & \textbf{Sub-Commit \& Relay Drift} & Uncommitted sprawl, prefix-clustered shadow copies, stateless host relays & 9/28 non-Git \& 11/28 zero-commit projects; 79.63\% uncommitted code files (92.96\% LOC in Top-2); 25.14$\times$ pooled shadow clustering; 17 host switches & \code{[CASE-0106, 0108, 0201, 0202, 0302, 0307, 0401, 0402]} (8/27) \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\subsection{Ecological Baseline \code{I1}: Sub-Commit Workspace Accumulation and Pooled Prefix-Conditioned Clustering (\code{AF-1}, \code{AF-7})}
+
+Git commits capture only a fraction of agentic editing \cite{robbes2008spyware,negara2012dangerous,proksch2017enriching}. We refer to the surviving stock of uncommitted source code and shadow backup files outside \code{git log} as \textit{sub-commit workspace accumulation}. Across $N = 28$ canonical primary projects (Figure~\ref{fig:en-2} and Table~\ref{tab:en-5}), we separate \textit{Agent--Computer Interface (\code{ACI}) micro-edit invocation granularity} from \textit{surviving uncommitted artifact mass}. Micro-edit tool calls total 34,301 under our conservative count excluding \code{Codex} \code{FileChange} sub-items and 84,089 across full micro-edit items (44,213 across the $N = 28$ primary projects, or 40.67$\times$ per agent-era commit). On disk, 9/28 (32.14\%) primary projects lack \code{.git} entirely and 11/28 (39.29\%) record zero agent-era commits. Of 329,230 logical files across $N = 28$ primary projects (excluding bulk vendor mirrors), 279,920 are VCS-untracked (280,124 uncommitted or untracked total), including \textbf{14,001 / 17,582 (79.63\%) surviving uncommitted logical code files (27.06M LOC)} and 1,550 deduplicated shadow artifacts (334 versioned scripts and 1,216 dated/backup files across 16 projects). Within the 19 Git-initialized repositories, 11 dirty worktrees expose 1,796 \code{git status} entries (1,576 untracked and 220 modified, with 1,198 or 66.70\% in \code{Single-S03}). Aggregate uncommitted volume is heavily right-skewed: \textbf{one non-Git workspace and one automated data-mirror checkout (\code{Mix-M04} and \code{Single-S01}) account for 92.96\% (25.16M / 27.06M) of uncommitted code LOC and 92.84\% (1,439 / 1,550) of shadow artifacts}. Because agents tend to append new files or sections rather than overwrite stale documentation (\code{AF-1}), 75.00\% (21/28) of primary projects also carry broken hardcoded paths or links (\code{[CASE-0306]}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.79\textheight,keepaspectratio]{../figures/fig2_workspace_accumulation_and_orchestration.pdf}
+\caption{Sub-commit accumulation and orchestration de-inflation (\code{RQ1} / \code{I1} \& \code{AF-7}): (a) \code{ACI} micro-edit calls (34,301 conservative vs.\ 84,089 full items) and surviving uncommitted mass across $N = 28$ (79.63\% [14,001/17,582] uncommitted code files, 92.96\% of LOC in \code{Mix-M04} + \code{Single-S01}; 1,796 dirty Git entries); (b) subagent fan-out skew (\code{Codex} top-3 roots $= 42.06\%$ of spawns), open-handle census, and 1.538T (1,537.5B) raw token de-inflation (26.4$\times$ over 58.27B SQLite roots; 21.6$\times$ over 71.04B rollout net tokens; Table~\ref{tab:en-5}).}
+\Description{Sub-commit workspace accumulation and orchestration de-inflation charts.}
+\label{fig:en-2}
+\end{figure}
+
+Shadow backup files (\code{*\_v2.py}) show a sharp ecological contrast between \textbf{extreme cross-session concentration and stable within-session rates} (Table~\ref{tab:en-5}). Pooled across all 442 multi-turn root sessions, shadow-touch rates jump \textbf{25.14$\times$} from 0.64\% across pre-onset and onset turns (37/5,779) to \textbf{16.10\%} across post-onset turns (521/3,237 across the 37 shadow-active sessions; 4,000-draw session-cluster bootstrap $p = 0.00025$, $1/4,001$ floor, 95\% CI $[+9.57, +23.67]$~pp). Those post-onset touches split almost evenly into \textbf{8.00\% (259/3,237, 12.50$\times$ vs.\ 0.64\%) brand-new shadow-file creations} and \textbf{8.09\% (262/3,237) repeat edits}. Within the \textbf{$n = 37$ shadow-active sessions (8.37\% of 442)}, however, paired reanalysis of pre-including-onset versus post-onset rates shows \textbf{no temporal acceleration} (median $16.67\% \rightarrow 20.31\%$, mean $28.65\% \rightarrow 23.18\%$, 20,000-draw paired sign-flip permutation $p = 0.4364$). Over 91\% of sessions remain shadow-free, whereas shadow sprawl concentrates inside a small subset of exploratory sessions from the outset ($P(\ge 2 \mid \ge 1) = 78.38\%$). Spatial clustering across all 36,713 logical directories displays similar over-dispersion ($P(\ge 2 \mid \ge 1) = 52.80\%$ vs.\ $P(\ge 1) = 0.44\%$; Fano dispersion index $\text{Var}/\text{Mean} = 343.1$ vs.\ $1.0$ under a homogeneous Poisson baseline), whereas cross-project burden contrasts across $N = 28$ do not survive BH-FDR ($q_{\text{BH}} \ge 0.1063$, Table~\ref{tab:en-5}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Sub-Commit Artifact Mass, Pooled Post-Onset Clustering, and Project-Level Exploratory Tests Across $N = 28$}
+\label{tab:en-5}
+{\scriptsize\setlength{\tabcolsep}{3.0pt}\renewcommand{\arraystretch}{1.10}%
+\begin{tabularx}{\textwidth}{@{}L{0.24\textwidth}L{0.17\textwidth}YL{0.255\textwidth}@{}}
+\toprule
+\textbf{Dimension / Test} & \textbf{Clusters / Obs.} & \textbf{Point Estimate \& Distributional Summary} & \textbf{Inference ($p, q_{\text{BH}}$, Effect, 95\% CI)} \\
+\midrule
+\textbf{VCS \& Zero-Commit Share} & 28 projects & 9/28 (32.14\%) no \code{.git}; 11/28 (39.29\%) 0 agent-era commits & 1,087 agent-era commits (1,043 cron excl.) \\
+\textbf{Surviving Uncommitted Code} & 28 proj / 17,582 files & 14,001 (79.63\%, 27.06M LOC; 92.96\% LOC in Top-2) untracked/dirty (of 279,920 untracked logical files); 1,796 dirty Git entries; 1,550 shadow artifacts (92.84\% in Top-2; 16 proj) & Separated from 44,213 primary ACI micro-edit calls (34,301 conserv.\ / 84,089 full corpus-wide) \\
+\textbf{Pooled Post-Onset Turn Clustering} & 442 roots / 9,016 turns & Pre+onset 0.64\% (37/5,779) $\rightarrow$ post 16.10\% (521/3,237: 8.00\% [259, 12.50$\times$] new + 8.09\% [262] repeat) & 4k cluster boot.\ $p = 0.00025$ (1/4,001 floor, explor.); $\text{RR} = 25.14\times$ ($\text{OR} = 29.77$); $\Delta = +15.45$ pp $[+9.57, +23.67]$ \\
+\textbf{Within-Shadow-Session Paired Reanalysis} & 37 shadow roots (8.37\%) & Pre+onset vs.\ post: med $16.67\% \rightarrow 20.31\%$, mean $28.65\% \rightarrow 23.18\%$; session-level $P(\ge 2 \mid \ge 1) = 78.38\%$ & 20k paired perm.\ $p = 0.4364$ (null acceleration; pooled 25.14$\times$ reflects between-session concentration) \\
+\textbf{Directory Spatial Over-Dispersion} & 36,713 dirs (incl.\ 0s) & $P(\ge 1) = 0.44\%$ (161/36,713) vs.\ $P(\ge 2 \mid \ge 1) = 52.80\%$ (85/161); Fano $= 343.1$\textsuperscript{a} & $\text{RR} = 120.39\times$ ($\text{OR} = 253.92$); CI $[44.78\%, 60.70\%]$ \\
+\textbf{High- vs.\ Low-Session Burden} & 28 proj (10 vs.\ 18) & Mean dirty+shadow 201.00 vs.\ 74.22 (med 12.5 vs.\ 4.5) & MC perm.\ $p = 0.4635, q_{\text{BH}} = 0.7980$ (null); $\delta = +0.4444$ $[+0.0111, +0.7833]$ \\
+\textbf{\code{approval=never} vs.\ Burden} & 28 projects & Unapproved thread count vs.\ project dirty+shadow burden & MC perm.\ $p = 0.0219, q_{\text{BH}} = 0.1063$ (explor.); $\rho = +0.4279$ $[+0.0919, +0.6902]$ \\
+\bottomrule
+\end{tabularx}%
+\par\vskip 1pt\raggedright\scriptsize
+\textsuperscript{a}Fano factor $\triangleq \text{Var}/\text{Mean}$ of shadow-file counts per directory ($1.0$ under an independent Poisson process; $343.1$ indicates extreme spatial over-dispersion).}
+\end{table}
+
+\subsection{Schema-Biased Selective Compaction Attrition (\code{AF-2} \& \code{I3b}) and Symptom Patching (\code{AF-3})}
+
+Single-issue benchmarks rarely fill a context window. Multi-hundred-file engineering sessions, by contrast, cross 5,588 deduplicated automatic compactions (771 in \code{Claude Code} and 4,817 in \code{Codex}) and suffer \textbf{schema-biased compaction attrition} \cite{tishby1999information,packer2023memgpt,jiang2023llmlingua}. We audited all 374 pre/post-compaction constraint anchors in \code{compaction\_retention\_ledger.jsonl} (LLM-coded, Section~\ref{sec:en-3-stats}; $\kappa_{\text{LLM-heur}} = 0.7732$, $\kappa_{\text{heur}} = 0.9735$; Figure~\ref{fig:en-3}b, \code{[CASE-0404]}). \code{Claude Code}'s 9-section summary retains 75.41\% (46/61) of strict negative prohibitions but only 15.38\% (2/13) of numeric bounds. On file-path anchors, \code{Claude Code}'s six raw session fractions (7/187, 0/25, 4/4, 3/3, 1/1, and 1/1) average \textbf{67.29\% across sessions when weighted equally, yet drop to 7.24\% (16/221) when pooled}: a single flagship marathon lost 180/187 anchors ($7/187 = 3.74\%$), alongside a second multi-file session at 0/25 (\textbf{Simpson's mega-session concentration}). \code{Codex}'s progress summary retains 52.94\% (27/51) of negative prohibitions and 58.33\% (14/24) of file basenames; clustered by session (20,000-draw permutation), cross-host differences are non-significant after BH-FDR ($q_{\text{BH}} = 0.1944$ and $0.7980$).
+
+Downstream of eroded constraints, agents frequently patch symptoms at consumer call-sites (\code{AF-3}). Across all 37 \code{fix:} commits in \code{Mix-M03} (27) and \code{Single-S04} (10), \code{fix\_commit\_coding\_ledger.jsonl} (LLM-coded, Section~\ref{sec:en-3-stats}; $\kappa_{\text{LLM-heur}} = 0.9565$ against a diff rule incorporating tokens observed in these 37 diffs; \code{[CASE-0303]}) separates legitimate UI feature fixes (29.63\%) from structural root-cause repairs (37.04\%). The ledger identifies \textbf{25.93\% (7/27; 28.00\% decided) consumer symptom patches} in \code{Mix-M03}, such as downstream \code{AliasChoices} typo tolerance in \code{[commit M03-fix-19]} and a downstream \code{v}-prefix tag retry loop in \code{[commit M03-fix-02]}, compared with 0/10 in \code{Single-S04}. Within \code{Mix-M03}, 88.89\% (24/27) of fixes also re-touched files edited within the preceding 24h.
+
+\subsection{Core Pillar 1 (\code{AF-4} \& \code{I5}): Co-Source Change-Detector Pseudo-Tests via Source-String Greps}
+
+Agents do not write \code{read\_text()} source-grep pseudo-tests uniformly across repositories: \textbf{13/16 tested projects remain 100\% clean}, yet once a first source-grep enters a test file, same-file imitation jumps \textbf{49.60$\times$} ($P(\ge 2 \mid \ge 1) = 77.78\%$ vs.\ $P(\ge 1) = 1.57\%$). When a single autoregressive context writes both patch and test without an external adequacy oracle \cite{barr2015oracle,schuler2011checked,knight1986independence}, green CI can mask \textit{co-source change-detector pseudo-tests} \cite{winters2020segoogle,smith2015cure}. We ran a de-confounded AST scan across all 16 tested projects (2,296 test files and 18,397 test functions; \code{[CASE-0406]}, exempting static analyzers, negative \code{assertNotIn} checks, shebangs, and archives) and found \textbf{222 positive code-literal source-grep assertions}: 147 direct production \code{read\_text()} checks and 75 served-markup greps. All 222 assertions concentrate in \textbf{3/16 tested projects} (Gini $= 0.8846$), with \textbf{98.20\% (218/222) in Top-2} repositories \code{Mix-M04} (132) and \code{Mix-M03} (86), plus 4 in \code{Single-S04}. Across the two Git-tracked affected repositories (\code{Mix-M03} and \code{Single-S04}; \code{Mix-M04} lacks Git), \textbf{54.05\% (20/37) of audited \code{fix:} commits} co-edited a flagged pseudo-test file (18/27 or 66.67\% in \code{Mix-M03}; 2/10 or 20.00\% in \code{Single-S04}). Decomposing those 20 commits shows that \textbf{18.92\% (7/37)} directly rewrote or deleted existing asserted source literals (6/27 or 22.22\% in \code{Mix-M03}; 1/10 or 10.00\% in \code{Single-S04}), whereas \textbf{35.14\% (13/37)} appended new source-string assertions alongside the patch (Box~1). Because we lack a matched baseline of bug fixes touching non-grep test files, we treat this 54.05\% co-edit rate as associative maintenance coupling.
+
+\begin{tracebox}{Box 1 --- Co-Source Source-Grep Pseudo-Test vs.\ Behavioral Oracle (\code{Mix-M03}, \code{[CASE-0304]})}
+\textbf{In-Situ Excerpt (\code{tests/test\_[gateway\_ui].py}, 74 positive served-markup greps in \code{Mix-M03}):}
+\begin{verbatim}
+  page = client.get("/ui/dashboard").text
+  self.assertIn("setCurrent(card, '.stage', data.stage)", page)
+  self.assertIn("function selectTab(card, name)", page)
+\end{verbatim}
+\textbf{Pathology \& Remedy:} Asserting verbatim JS substrings certifies literal patch spelling rather than DOM state transitions, breaking on harmless identifier refactors while missing runtime regressions. Behavioral tests execute rendered state transitions independent of source spelling (\code{SK-04} flags pure source-grep suites as \code{exit=1} hard errors and mixed snapshot suites as \code{exit=0} advisories).
+\end{tracebox}
+
+Finally, across low-level runtime execution (\code{AF-5..7}, Table~\ref{tab:en-3}), \code{Claude Code} \code{Task} subagents incur a +44.4\% higher error rate than root sessions (3.90\% vs.\ 2.70\%), reflecting their heavier \code{Bash} execution share. Across CLI runners, friction concentrates in non-login \code{PATH} drops (592 \code{Codex} \code{exit=127} failures), inline \code{python -c} quoting errors (5.08\% across 7,023 \code{Claude} calls), and macOS sandbox \code{EPERM} denials (\code{[CASE-0102, 0204, 0207]}).

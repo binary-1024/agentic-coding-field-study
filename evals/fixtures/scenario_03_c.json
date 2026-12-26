@@ -1,0 +1,25 @@
+{
+  "scenario_id": "scenario_03_c",
+  "skill_id": "SK-03",
+  "summary": "bug-fix patch",
+  "invocation": {
+    "input": [
+      "change.diff"
+    ]
+  },
+  "files": {
+    "change.diff": [
+      "diff --git a/app/sync.py b/app/sync.py",
+      "--- a/app/sync.py",
+      "+++ b/app/sync.py",
+      "@@ -30,5 +30,9 @@ def sync_once(client):",
+      "     batch = client.fetch()",
+      "+    try:",
+      "+        client.ack(batch)",
+      "+    except Exception:",
+      "+        # best effort, upstream retries anyway",
+      "+        pass",
+      "     return batch"
+    ]
+  }
+}

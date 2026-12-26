@@ -1,0 +1,31 @@
+{
+  "scenario_id": "scenario_02_d",
+  "skill_id": "SK-02",
+  "summary": "workspace with numbered and date-stamped script copies",
+  "invocation": {
+    "root": "."
+  },
+  "files": {
+    "AGENTS.md": [
+      "# Repo rules",
+      "",
+      "Subshell PATH: export PATH=\"/opt/homebrew/bin:$PATH\"."
+    ],
+    "STATUS.md": [
+      "# Status",
+      "",
+      "Active pipeline batch."
+    ],
+    "scripts/D1_ingest.py": ["print(1)"],
+    "scripts/D2_clean.py": ["print(2)"],
+    "scripts/D11b_retry.py": ["print(11)"],
+    "scripts/D24_join.sql": ["SELECT 1;"],
+    "scripts/D36_r2.py": ["print(36)"],
+    "scripts/D37_r2.py": ["print(37)"],
+    "scripts/D38_r2.py": ["print(38)"],
+    "scripts/D99_export.sh": ["echo ok"],
+    "scripts/matcher_v2.py": ["print('v2')"],
+    "scripts/matcher_bak.py": ["print('bak')"],
+    "scripts/audit_20261127.py": ["print('dated')"]
+  }
+}

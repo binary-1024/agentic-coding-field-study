@@ -1,0 +1,212 @@
+% !TEX program = xelatex
+% 中文实证软件工程期刊长文版（XeLaTeX + xeCJK，兼容 macOS / Linux TeX Live / Tectonic）
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[a4paper,top=2.1cm,bottom=2.1cm,left=2.0cm,right=2.0cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{url}
+\def\UrlBreaks{\do\/\do-\do_\do.\do:\do?\do&\do=}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!65!black,citecolor=blue!65!black,urlcolor=blue!65!black]{hyperref}
+
+\hypersetup{
+  pdfauthor={Anonymous Author(s)},
+  pdftitle={The Verification-Stopping Asymmetry in Long-Horizon Coding Agents (Chinese Edition)}
+}
+
+\usepackage{xeCJK}
+% Cross-platform macOS -> Linux Noto CJK -> TeX Live Fandol fallback
+% Uses \IfFileExists rather than \IfFontExistsTF to avoid Tectonic xetex_layout CoreText unwrap panic
+\IfFileExists{/System/Library/Fonts/Supplemental/Songti.ttc}{%
+  \setCJKmainfont{Songti SC}[BoldFont={Heiti SC},ItalicFont={Kaiti SC}]%
+  \setCJKsansfont{Heiti SC}%
+  \setCJKmonofont{Heiti SC}%
+}{%
+  \IfFileExists{/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc}{%
+    \setCJKmainfont{Noto Serif CJK SC}[BoldFont={Noto Sans CJK SC},ItalicFont={Noto Serif CJK SC}]%
+    \setCJKsansfont{Noto Sans CJK SC}%
+    \setCJKmonofont{Noto Sans Mono CJK SC}%
+  }{%
+    \setCJKmainfont{FandolSong-Regular.otf}[BoldFont={FandolHei-Regular.otf},ItalicFont={FandolKai-Regular.otf}]%
+    \setCJKsansfont{FandolHei-Regular.otf}%
+    \setCJKmonofont{FandolFang-Regular.otf}%
+  }%
+}
+
+\linespread{1.20}
+\setlength{\parskip}{2.5pt}
+\setlength{\parindent}{2em}
+
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\refname}{参考文献}
+\captionsetup{font=small,labelfont=bf,labelsep=colon}
+\providecommand{\Description}[1]{}
+
+\graphicspath{{../figures/}{figures/}{./}}
+
+% Responsive wrapping table column types (pure tabularx layout)
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% Micro-typography, float packing & inline code line-breaking safety (zero Overfull \hbox)
+\emergencystretch=4.0em
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\floatsep}{5pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{2pt}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.82}
+\setlist[itemize]{leftmargin=1.5em,itemsep=1.5pt,topsep=2pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=1.5pt,topsep=2pt,parsep=0pt}
+
+\DeclareRobustCommand{\code}[1]{\texorpdfstring{\ifmmode\text{\upshape\texttt{#1}}\else{\upshape\let\origus\_\renewcommand{\_}{\origus\allowbreak}\texttt{#1}}\fi}{#1}}
+\newcommand{\circlednum}[1]{\raisebox{.4pt}{\textcircled{\raisebox{-.8pt}{\scriptsize #1}}}}
+
+% Formal callout and qualitative evidence box environments (100% pure LaTeX, arXiv-safe)
+\definecolor{propborder}{HTML}{1B4F72}
+\definecolor{propbg}{HTML}{F4F8FB}
+\definecolor{stratumborder}{HTML}{1E8449}
+\definecolor{stratumbg}{HTML}{F4FBF7}
+\definecolor{schemborder}{HTML}{566573}
+\definecolor{schembg}{HTML}{F8F9F9}
+\definecolor{traceborder}{HTML}{7E5109}
+\definecolor{tracebg}{HTML}{FEF9E7}
+
+\newsavebox{\calloutboxbuf}
+\newenvironment{propbox}[1]{%
+  \par\smallskip\noindent
+  \setlength{\fboxsep}{5pt}\setlength{\fboxrule}{0.7pt}%
+  \begin{lrbox}{\calloutboxbuf}%
+    \begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}\small
+    \setlength{\parindent}{0pt}%
+    \textbf{\textcolor{propborder}{#1。}}\ %
+}{%
+    \end{minipage}%
+  \end{lrbox}%
+  \fcolorbox{propborder}{propbg}{\usebox{\calloutboxbuf}}\par\smallskip
+}
+
+\newenvironment{stratumbox}[1]{%
+  \par\smallskip\noindent
+  \setlength{\fboxsep}{5pt}\setlength{\fboxrule}{0.65pt}%
+  \begin{lrbox}{\calloutboxbuf}%
+    \begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}\footnotesize
+    \setlength{\parindent}{0pt}%
+    \textbf{\textcolor{stratumborder}{#1}}\par\vspace{1.5pt}
+}{%
+    \end{minipage}%
+  \end{lrbox}%
+  \fcolorbox{stratumborder}{stratumbg}{\usebox{\calloutboxbuf}}\par\smallskip
+}
+
+\newenvironment{schematicbox}[1]{%
+  \par\smallskip\noindent
+  \setlength{\fboxsep}{5pt}\setlength{\fboxrule}{0.65pt}%
+  \begin{lrbox}{\calloutboxbuf}%
+    \begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}\footnotesize
+    \setlength{\parindent}{0pt}%
+    \textbf{\textcolor{schemborder}{#1}}\par\vspace{1.5pt}
+}{%
+    \end{minipage}%
+  \end{lrbox}%
+  \fcolorbox{schemborder}{schembg}{\usebox{\calloutboxbuf}}\par\smallskip
+}
+
+\newenvironment{tracebox}[1]{%
+  \par\smallskip\noindent
+  \setlength{\fboxsep}{5pt}\setlength{\fboxrule}{0.65pt}%
+  \begin{lrbox}{\calloutboxbuf}%
+    \begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}\footnotesize
+    \setlength{\parindent}{0pt}%
+    \textbf{\textcolor{traceborder}{#1}}\par\vspace{1.5pt}
+}{%
+    \end{minipage}%
+  \end{lrbox}%
+  \fcolorbox{traceborder}{tracebg}{\usebox{\calloutboxbuf}}\par\smallskip
+}
+
+\newenvironment{findinglead}[1]{%
+  \par\smallskip\noindent\textbf{#1：}%
+}{\par\smallskip}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize 长程编程智能体中的验证—停机非对称性：单实践者多范式纵向现场研究与多仓库受控消融实验}
+\fancyhead[R]{\footnotesize \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newif\ifanonymous
+\anonymousfalse
+
+\begin{document}
+\ifanonymous
+  \hypersetup{pdfauthor={Anonymous Author(s)}}
+\else
+  \hypersetup{pdfauthor={金文会, 孙梧桐 (Wenhui Jin, Wutong Sun)}}
+\fi
+
+\begin{center}
+  {\LARGE\bfseries 长程编程智能体中的验证—停机非对称性：\\[3pt]
+  单实践者多范式纵向现场研究与多仓库受控消融实验\par}
+  \vspace{6pt}
+  \ifanonymous
+    {\normalsize 匿名作者（Anonymous Author(s)）\quad — \quad 匿名机构（Anonymous Institution）\par}
+  \else
+    {\normalsize 金文会，孙梧桐\quad — \quad 上海安势信息技术有限公司\par}
+    \vspace{2pt}
+    {\small \href{mailto:wenhui.jin@sectrend.com.cn}{\texttt{wenhui.jin@sectrend.com.cn}}（ORCID: \href{https://orcid.org/0000-0002-4647-6261}{\texttt{0000-0002-4647-6261}}）\quad $\cdot$\quad \href{mailto:wutong.sun@sectrend.com.cn}{\texttt{wutong.sun@sectrend.com.cn}}\par}
+  \fi
+\end{center}
+
+\vspace{4pt}
+\noindent\rule{\textwidth}{0.6pt}
+\begin{quote}
+\setlength{\parindent}{2em}
+\noindent\textbf{摘要：}为什么在单问题静态基准上表现优异的编程智能体，一旦进入跨月度的真实软件演进便频频偏航？为解答这一问题，本文追踪了同一位系统安全工程师历时 15 个活跃对话月、横跨 Cursor、Claude Code、Codex 与 Antigravity 四大范式及 $N=28$ 个主工程项目（18.44~GiB 轨迹）的单一实践者纵向现场数据，并配对开展了 210 个真实单元的多仓库受控实验。我们以\emph{验证—停机非对称性（Verification--Stopping Asymmetry）}作为分析这一反差的框架：运行底座会自动回注局部语法或命令报错以驱动修复，却在模型口头宣告“全局工程已完备”时立即停机交卷。现场与实验数据呈现出三组突出矛盾。其一，工作区 79.63\% 的存活代码文件长期未提交（92.96\% 的代码行集中于两个工作区），3/16 个含测项目含有 222 处直接 \code{read\_text()} 或匹配渲染标记源码字符串的变更检测伪断言（98.20\% 集中于两仓），并在两个 Git 仓库中伴随 54.05\% 的修复提交连带改写测试。其二，人工监督在长程会话中分化为步进门控下不断攀升的简短继续/批准提示（+16.94~pp，$q_{\text{BH}}=0.0122$）与 658 轮几乎无具体线索的交卷后反问，其中 39.21\% 的反问伴随工作区文件修改（在 120 轮 LLM 编码回合中有 65.83\% 暴露破损不变量）。其三，零钩子纯文本规则下的已知规则逃逸率维持在 84\%--86\%，而含误报的硬门禁在受控运行中反而促使智能体将 4/4 项签名迁移测试改写为运行时仍能捕获缺参变异、却规避静态 AST 检查的间接调用。针对上述困境，我们构建了七项标准库混合型 Skill 与外环 Merkle 绑定闭合门禁（\code{SK-02, 04, 07}）。在历史现场回放中（四份编码台账共 699 条标签由 LLM 起草，经双作者非系统抽检约 10--30 条），套件取得 79.22\% 的抽样硬阻断精确率（纳入高产文档扫描器 \code{SK-05} 后，4 项工作区技能体量加权估计为 65.21\%）以及 85.34\% 未被 Ruff 命中的不重叠真阳性占比；接入停止门禁的 30/30 条硬告警（24 条抽样裁决加 6 条确定性阈值检查）全部核实为真阳性。在基于 \code{gemini-4-hydrogen-tiered-high} 的 150 单元五臂消融与 60 单元预先设定 $2\times 2$ 压缩交叉运行中，只要约束仍可由磁盘契约或恢复摘要推导，模型隐藏测试通过率均达 93.3\%--100\%（$p_{\text{Holm}}=1.0$；外环验证较 3 轮自审未缓存净 Token 中位数高 16\%--17\%，含 KV 缓存总上下文处理 Token 中位数低 8.6\%--15.1\%）；多轮级联压缩下纯对话约束的丢失则留作尚未受控检验的开放边界。
+
+\vspace{4pt}
+\noindent\textbf{CCS 分类概念：}$\bullet$ \textbf{软件及其工程（Software and its engineering）} $\rightarrow$ 软件维护工具；实证软件验证；软件开发协同；$\bullet$ \textbf{计算方法学（Computing methodologies）} $\rightarrow$ 多智能体系统。
+
+\vspace{3pt}
+\noindent\textbf{关键词：}智能体软件工程；纵向现场研究；受控消融实验；验证—停机非对称性；亚提交级工作区沉积；监管疲劳；苏格拉底质询税；变更检测伪测试；可移植混合型 Skill
+\end{quote}
+\noindent\rule{\textwidth}{0.6pt}
+\vspace{6pt}
+
+\input{sections_zh/sec01_intro}
+\input{sections_zh/sec02_corpus}
+\input{sections_zh/sec03_methodology}
+\input{sections_zh/sec04_rq1_failures}
+\input{sections_zh/sec05_rq2_misuse}
+\input{sections_zh/sec06_rq3_theory}
+\input{sections_zh/sec07_rq4_skills}
+\input{sections_zh/sec08_discussion}
+\input{sections_zh/sec09_threats_related}
+\input{sections_zh/sec10_conclusion}
+
+\appendix
+\setcounter{table}{0}
+\renewcommand{\thetable}{A\arabic{table}}
+\input{sections_zh/sec11_appendix}
+
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

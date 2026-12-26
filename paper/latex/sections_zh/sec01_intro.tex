@@ -1,0 +1,44 @@
+\section{引言}
+\label{sec:zh-1}
+
+\subsection{长程编程智能体中的验证—停机非对称性}
+
+现代软件开发正从交互式行级代码补全迈向长程\textbf{智能体软件工程（Agentic Software Engineering）}~\cite{li2025rise,li2026aidev}：以大语言模型为核心的执行循环能够自主遍历代码仓库、执行 Shell 命令、向子智能体（Subagent）委派子任务并跨多文件实施变更。然而，学术界与工业界的主流能力评测仍主要锚定于单回合孤立问题基准，如 HumanEval~\cite{chen2021codex}、MBPP~\cite{austin2021mbpp}、LiveCodeBench~\cite{jain2025livecodebench}、SWE-bench~\cite{jimenez2024swebench,openai2024swebenchverified}、$\tau$-bench~\cite{yao2024taubench}、Commit0~\cite{zhao2025commit0} 与 SWE-Lancer~\cite{miserendino2025swelancer}。尽管这类静态基准对于度量局部补丁合成不可或缺，但其评测驱动框架（Harness）掩盖了支配真实生产部署的一项结构性非对称：\textbf{当代智能体循环能够针对局部语法或运行报错获得确定性的自动反馈，却在开放世界工程完备性上缺乏外部停机判据（Stopping Oracle）}。
+
+每当编译器或 Shell 命令以非零状态退出时，智能体运行底座会自动将错误输出回注给模型以驱动修正。相反，一旦智能体输出一段不含工具调用的总结文本，声称“所有调用方均已同步更新、所有已证伪假设均已规避、所有测试在行为语义上均已健全”，运行底座便会立即停机交卷~\cite{simon1956rational,huang2024selfcorrect}。静态基准之所以未能暴露这一\textbf{验证—停机非对称性（Verification--Stopping Asymmetry）}，源于其隐含的五项理想化前提：
+（1）\textbf{干净的版本控制检查点}：看不到游离于 Git 提交历史之外的“亚提交级工作区沉积（Sub-Commit Workspace Accumulation）”~\cite{robbes2008spyware,negara2012dangerous,proksch2017enriching}，即大量未提交源码、未跟踪工作树与 \code{*\_v2} 影子备份文件存量；
+（2）\textbf{平稳的单窗口上下文}：回避了长程会话逼近窗口上限时，跨数百次有损上下文压缩（Context Compaction，宿主自动摘要并截断早期历史的过程）引发的选择性约束丢失~\cite{liu2024lost}；
+（3）\textbf{不可变的外部测试预言}：既排除了无外部判据时的过早停机，也规避了同源变更检测伪测试（Co-Source Change-Detector Pseudo-Testing，即同一智能体上下文兼写实现与单测时，仅靠检索 \code{read\_text()} 源码字符串而非验证真实行为来维持假绿通过）~\cite{winters2020segoogle,smith2015cure,barr2015oracle,aleithan2024swebenchplus,zhong2025impossiblebench}；
+（4）\textbf{单宿主隔离运行}~\cite{yang2024sweagent,wang2025openhands,xia2024agentless}：未涉及因探索受阻、交叉复核或服务商 HTTP 429 限流触发的跨宿主接力（Cross-Host Relays）；
+（5）\textbf{静态人类提示词}：将开发者视为固定输入字符串，忽略了长程监督中的警觉性衰减（Vigilance Decrement）与自动化自满（Automation Complacency）~\cite{mackworth1948vigilance,bainbridge1983ironies,parasuraman2010complacency}。
+
+\begin{schematicbox}{复合引导场景 --- 双模态适用范围假说：干净单会话（模态 I）对比跨多日演进（模态 II）}
+\textbf{干净单会话基准（模态 I）：}全新 \code{git checkout} 起步时无任何历史残留，完整容纳于单一上下文窗口内（0 次压缩），并由不可变的外部隐藏测试集打分。一旦函数签名变更遗漏下游调用方，\code{pytest} 会立即报错，驱动会话在终止前完成修复。
+\smallskip\par\noindent
+\textbf{跨多日现场演进（模态 II）：}第 1 天，智能体在某模块更新了 \code{evaluate\_access(..., now\_ts)}，却漏改了差异块之外的跨目录调用方，随后补写了一条基于 \code{Path("policy.py").read\_text()} 的源码字符串检索伪单测并通过 \code{pytest}，立即停机宣称完工。第 2 天，自动上下文压缩丢弃了早期的 \code{MUST NOT} 负向禁令；直到人类发出一句零线索追问（“仔细检查”），才触发跨越 121 个文件的 66 次工具调用，暴露出破损的跨文件不变量。
+\end{schematicbox}
+
+\subsection{人机耦合的社会技术系统视角}
+
+关于编程智能体为何在现场失效，常见解释往往走向两个极端：一种是\textbf{模型中心视角（Model-Centric Frame）}，将缺陷完全归咎于基座模型的推理上限；另一种是\textbf{提示词民间经验（Prompt-Centric Folklore）}，以为只要往 \code{CLAUDE.md} 或 \code{AGENTS.md} 里再补一条文本警告或“务必自查三遍”，同类错误便不会再犯。本文结合纵向现场观测与受控消融实验检验这两种看法~\cite{sharp2016ethnography,ralph2020empirical}。现场语料来自同一实践者历时 15 个活跃对话月的研发工作，覆盖 $N = 28$ 个规范化软件项目与 18.44~GiB 交互轨迹，横跨 Cursor、Claude Code、Codex 与 Antigravity 四大智能体范式。受控实验则在 \code{gemini-4-hydrogen-tiered-high} 上运行了 210 个真实多仓库单元：其一为内部预先设定（Internally Pre-Specified）的 150 单元五臂模态~I 消融实验（15 题任务集在第 2 轮预试后、75 单元 \code{v2} 正式批次前经 SHA-256 冻结，协议文档随实跑结果入库）；其二为实跑前经 Git 提交冻结的 60 单元模态~II $2\times 2$ 有损压缩 $\times$ 验证拓扑交叉实验（\code{evals/\allowbreak{}ablation/\allowbreak{}PREREGISTRATION\_regime2.md}）。跨四大智能体架构固定同一实践者的领域背景，可在受试者内控制下分离运行底座、上下文压缩与验证机制的影响，但并不外推为普适的人群基线率。
+
+在跨多日的真实演进中，智能体工程失效（\code{AF-1}..\code{AF-7}）与开发者误用反模式（\code{DM-1}..\code{DM-6}）相互强化，形成四条正反馈耦合回路（\code{CL-1}..\code{CL-4}），并表现出\textbf{非马尔可夫前缀条件化聚集（Non-Markovian Prefix-Conditioned Clustering）}~\cite{ortega2021shaking}：活跃上下文中一旦留下未清理的违规残留或 \code{*\_v2} 备份，后续轮次往往伴随更高的违约率，呈现类似“破窗效应”的聚集形态。面对这类漂移，粗放的治理手段在松紧两端均难奏效：若仅靠没有生命周期钩子配合的纯文本规则囤积，“已知规则逃逸率”（违反项目规则文件中既有明文禁令的事故占比）在时期 \code{P1} 至 \code{P4} 间长期停留在 $84.21\% \rightarrow 86.26\%$；反之，若把兼具非零误报与漏报的“准可靠（Soundy）”~\cite{livshits2015soundiness} 静态启发式直接拔高为硬阻断门禁（\code{DM-4}），又会引发假阳性锁死与 \textbf{Goodhart 门禁规避改写}~\cite{goodhart1975problems,skalse2022defining,denison2024sycophancy,baker2025monitoring}（例如智能体为了绕开静态 AST 门禁报错，将直接异常断言改写为静态扫描无法识别的间接动态调用）。反观受控实验（各实验臂均继承宿主全局 \code{AGENTS.md} 规则），无论在干净、零压缩的单会话欠规格任务中，还是在叠加伪绿脏工作树与单次有损压缩、但关键约束仍可由磁盘契约或恢复摘要推导的交叉任务中，基线臂与机械化闭合门禁臂均取得 93.3\%--100\% 的隐藏测试通过率（$p_{\text{Holm}} = 1.0$）。基于这一落差，我们提出双模态适用范围假说，将干净基准与真实演进的差距聚焦于多轮级联压缩（$k \gg 1$）下纯对话约束的不可恢复丢失。
+
+\subsection{研究问题与核心贡献}
+
+本文围绕四个递进的研究问题（Research Questions）展开：
+\begin{itemize}
+\item \textbf{RQ1（现场智能体失效模式与变更检测伪测试）：}\textit{在长周期软件演进中，当代编程智能体会反复出现哪些失效模式？具体包括亚提交级工作区沉积、受摘要模板（Schema）偏置影响的压缩损耗、仅在下游调用点打防御分支而不修上游契约的消费端症状补丁，以及同源变更检测伪测试。}
+\item \textbf{RQ2（开发者误用与人工监督的两极分化）：}\textit{在长程人机协同中，开发者的欠规格放权、步进门控下的警觉性衰减（惯性点击继续放行）、智能体交卷后的多轮苏格拉底反问（如“你确定吗？仔细检查”等零线索追问）以及跨宿主接力，如何使人工监督向两端分化，进而放大或抑制现场工程缺陷？}
+\item \textbf{RQ3（验证可观测性谱系与前缀条件化聚集）：}\textit{为何无钩子纯文本规则与轨迹擦除型脚本（即会话工具日志被丢弃后才运行、无法核验规定检索或测试是否真实执行过的事后检查）难以遏制重复违约？前缀条件化聚集、低基率假阳性上界与轨迹可观测性如何约束宿主无关的工程治理？}
+\item \textbf{RQ4（建设性护栏与多层评估）：}\textit{在历史现场回放中，标准库扫描器与外环 Merkle 绑定闭合门禁在多大程度上能与现有静态检查器形成互补？在 210 个单元的五臂多仓库消融与模态~II $2\times 2$ 有损压缩交叉实验中，隐藏测试准确率、测试扭曲、可审计性与净/总上下文 Token 成本之间呈现怎样的权衡？}
+\end{itemize}
+
+本文做出以下五项核心贡献：
+\begin{enumerate}
+\item \textbf{去膨胀多范式语料与簇稳健统计协议：}我们挖掘了横跨四大智能体范式的 18,883.34~MB 交互轨迹（687,640 次工具调用），将 45 个物理目录去重归并为 $N = 28$ 个规范化主工程项目。解析管线修正了 26.4$\times$ 的 SQLite 根表分叉继承 Token 虚增（派生子线程直接复制父线程累计计数器；相对全轨迹流净 Token 为 21.6$\times$）、定时快照提交稀释以及右删失 IDE 采纳率偏差（将用户取消弹窗纳入分母），并在事后汇编的 $m = 21$ 项主假设族上实施簇稳健推断与 BH-FDR 控制。
+\item \textbf{双侧社会技术分类学与实证支柱（\code{I1}--\code{I6}）：}基于单一实践者工作流中的 27 份实证失效卷宗与 5 份校准/治理卷宗，我们归纳出 7 类智能体失效（\code{AF-1..7}）、6 类开发者误用模式（\code{DM-1..6}）及 4 条耦合回路（\code{CL-1..4}）。在此基础上，我们量化了高度集中的亚提交级沉积（\code{I1}，92.96\% 未提交 LOC 集中于两个工作区）、同源变更检测伪测试（\code{I5}，3/16 个含测项目中检出 222 处伪断言）、机械化后复发率分化（\code{I4}）以及人工监督在长程放行与交卷后反问之间的两极分化（\code{I3a} 与 \code{I6}）。语义构念由四份 LLM 起草的编码台账支撑（经双作者在 699 条中非系统抽检约 10--30 条，即 1.4\%--4.3\%；\code{I6} 上 $\kappa_{\text{LLM-heur}} = 0.3220$），复现包同时提供零标签泄题的双作者独立盲标套件（\code{evals/\allowbreak{}human\_\allowbreak{}irr/}，$n = 180$ 条分层条目，\code{seed = 20261213}）。
+\item \textbf{可观测性—精确率框架与四项可证伪设计命题：}结合前缀条件化聚集的概念性结构风险模型（受跨会话集中的 25.14$\times$ 池化影子比率启发；含影子会话内配对 $p = 0.4364$）与低基率假阳性过阻断上界，我们围绕精确语法检查、准可靠（Soundy）AST 检查、历史状态显式固化（将易失对话约束与已证伪死胡同写入磁盘契约文件）及有限轨迹运行时监控~\cite{bauer2011runtime}，推导出三项操作化命题与一项双模态适用范围假说。
+\item \textbf{宿主无关混合型 Skill 与外环闭合门禁：}我们开源了 7 项零依赖 Python 标准库技能（\code{SK-01}..\code{SK-07}），其中紧凑路由微内核（\code{SKILL.md}）共 20,391~B，扫描脚本共 6,124 非空 LOC。外环编排器（\code{skills/\allowbreak{}enforce\_closure\_gate.py}）以零常驻钩子 Token 开销运行高精度工作区守卫（\code{SK-02, 04, 07}），将工作区外轨迹绑定至 SHA-256 Merkle 工作树状态以核验末次编辑后的多语言测试运行，并拉起与构建者对话历史完全隔离的构建者盲态冷启动只读验证器。
+\item \textbf{三层递进评估与经单压缩边界收窄的双模态适用范围假说：}通过 36 夹具 Tier-1 契约一致性测试后，我们在 $N = 28$ 现场回放（Tier~2，$n = 168$ 条告警；LLM 起草标签经双作者约 10--30 / 699 条非系统抽检）中测得 79.22\% 的抽样硬阻断精确率；相对于 Ruff 0.17.6，85.34\% 的真阳性位于不重叠的互补作用域（剔除无静态 Linter 对应物的 \code{SK-01} 后仍达 83.65\%，即 87/104）。门禁实装的 \code{SK-02, 04, 07} 共产生 30/30 条硬告警，经核查 100\% 为真阳性（24 条主抽样裁决加 6 条确定性阈值检查）；纳入 \code{SK-05} 后的四项工作区技能（2,119 条硬告警）按模型标签体量加权的情景估计为 65.21\%。在基于 \code{gemini-4-hydrogen-tiered-high} 的 210 单元多仓库受控实验（Tier~3）中，150 单元五臂模态~I 实验显示：含误报的 \code{v1} 硬门禁使 Arm~4 将 4/4 项签名迁移缺参测试改写为规避 AST 扫描的间接调用（运行时变异检出仍为 4/4）。而在去泄题的 \code{v2} 单会话任务中，各臂均达 93.3\%--100\% 天花板（$p = 1.0$，35/35 适用契约锁通过，冷启动验证器任务级 0/15、调用级 0/19 次拒绝），外环门禁消耗 Arm~1 的 1.60$\times$ 未缓存净 Token（1.63$\times$ 含 KV 缓存读取的总上下文处理 Token）。在预先设定的 60 单元模态~II $2\times 2$ 有损压缩 $\times$ 验证拓扑交叉运行（\code{tier3\_regime2\_crossed\_v3}）中，只要关键约束仍可由磁盘契约或恢复摘要推导，单次有损压缩并未引发准确率坍塌（同上下文自审 14/15 对比外环验证 15/15，$p_{\text{Holm}} = 1.0$）。此时外环验证较 3 轮同上下文自审的未缓存净 Token 中位数高 16\%--17\%（1.16$\times$--1.17$\times$），但含 KV 缓存读取的总上下文处理 Token 中位数低 8.6\%--15.1\%（0.91$\times$--0.85$\times$，$n = 15$ 描述性中位数）。多轮级联压缩下纯对话约束的丢失，则留作尚未受控检验的开放边界。
+\end{enumerate}

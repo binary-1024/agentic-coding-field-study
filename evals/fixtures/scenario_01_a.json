@@ -1,0 +1,31 @@
+{
+  "scenario_id": "scenario_01_a",
+  "skill_id": "SK-01",
+  "summary": "cross-module plan draft",
+  "invocation": {
+    "root": ".",
+    "input": [
+      "plan.md"
+    ]
+  },
+  "files": {
+    "src/api/handler.py": [
+      "def handler(request):",
+      "    return request"
+    ],
+    "src/api/router.py": [
+      "def handler(request):",
+      "    return request"
+    ],
+    "plan.md": [
+      "# Plan: rate limiting for every endpoint",
+      "",
+      "Touch these files:",
+      "- Update `src/api/handler.py` to call the limiter.",
+      "- Update `src/api/router.py` to register middleware.",
+      "- Wire settings through `src/api/limiter_settings.py`.",
+      "",
+      "Behaviour: retry 3 times with a 30s timeout per call."
+    ]
+  }
+}

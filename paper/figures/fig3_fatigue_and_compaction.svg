@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="388pt" height="492pt" viewBox="0 0 388 492" version="1.1">
+  <title>Figure 3: Within-Session Vigilance Decay and Schema-Biased Attrition</title>
+  <rect x="0.00" y="0.00" width="388.00" height="492.00" fill="#FFFFFF" stroke="none"/>
+  <rect x="8.00" y="8.00" width="372.00" height="226.00" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.00" rx="5.50" ry="5.50"/>
+  <rect x="8.00" y="8.00" width="372.00" height="22.00" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.00" rx="5.50" ry="5.50"/>
+  <rect x="8.00" y="24.00" width="372.00" height="6.00" fill="#F1F5F9" stroke="none"/>
+  <line x1="8.00" y1="30.00" x2="380.00" y2="30.00" stroke="#CBD5E1" stroke-width="0.90" stroke-linecap="round"/>
+  <rect x="14.00" y="11.80" width="18.78" height="14.50" fill="#D55E00" stroke="#D55E00" stroke-width="0.90" rx="3.50" ry="3.50"/>
+  <text x="23.39" y="22.24" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#FFFFFF" text-anchor="middle" font-weight="bold">(a)</text>
+  <text x="37.78" y="22.80" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.60" fill="#111827" text-anchor="start" font-weight="bold">Within-Session Vigilance Decay (I3a, n=26 Sessions)</text>
+  <text transform="translate(20.00,96.00) rotate(-90)" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#334155" text-anchor="middle" font-weight="bold">Bare-Nudge (%)</text>
+  <line x1="56.00" y1="148.00" x2="360.00" y2="148.00" stroke="#E2E8F0" stroke-width="0.80" stroke-linecap="round" stroke-dasharray="2.5,2.5"/>
+  <text x="51.00" y="151.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#64748B" text-anchor="end">0%</text>
+  <line x1="56.00" y1="116.00" x2="360.00" y2="116.00" stroke="#E2E8F0" stroke-width="0.80" stroke-linecap="round" stroke-dasharray="2.5,2.5"/>
+  <text x="51.00" y="119.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#64748B" text-anchor="end">20%</text>
+  <line x1="56.00" y1="84.00" x2="360.00" y2="84.00" stroke="#E2E8F0" stroke-width="0.80" stroke-linecap="round" stroke-dasharray="2.5,2.5"/>
+  <text x="51.00" y="87.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#64748B" text-anchor="end">40%</text>
+  <line x1="56.00" y1="52.00" x2="360.00" y2="52.00" stroke="#E2E8F0" stroke-width="0.80" stroke-linecap="round" stroke-dasharray="2.5,2.5"/>
+  <text x="51.00" y="55.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#64748B" text-anchor="end">60%</text>
+  <line x1="56.00" y1="44.00" x2="56.00" y2="148.00" stroke="#94A3B8" stroke-width="1.00" stroke-linecap="round"/>
+  <line x1="56.00" y1="148.00" x2="360.00" y2="148.00" stroke="#94A3B8" stroke-width="1.00" stroke-linecap="round"/>
+  <polyline points="86.00,98.77 162.00,75.92 238.00,80.93 314.00,71.66" fill="none" stroke="#D55E00" stroke-width="2.10" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="86.00" cy="98.77" r="3.30" fill="#D55E00" stroke="#FFFFFF" stroke-width="0.90"/>
+  <text x="86.00" y="90.77" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#D55E00" text-anchor="middle" font-weight="bold">30.77%</text>
+  <text x="86.00" y="162.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="middle" font-weight="bold">Turns 1-3</text>
+  <circle cx="162.00" cy="75.92" r="3.30" fill="#D55E00" stroke="#FFFFFF" stroke-width="0.90"/>
+  <text x="162.00" y="68.42" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#D55E00" text-anchor="middle">45.05%</text>
+  <text x="162.00" y="162.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="middle" font-weight="bold">Turns 4-10</text>
+  <circle cx="238.00" cy="80.93" r="3.30" fill="#D55E00" stroke="#FFFFFF" stroke-width="0.90"/>
+  <text x="238.00" y="73.43" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#D55E00" text-anchor="middle">41.92%</text>
+  <text x="238.00" y="162.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="middle" font-weight="bold">Turns 11-20</text>
+  <circle cx="314.00" cy="71.66" r="3.30" fill="#D55E00" stroke="#FFFFFF" stroke-width="0.90"/>
+  <text x="314.00" y="64.16" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#D55E00" text-anchor="middle" font-weight="bold">47.71%</text>
+  <text x="314.00" y="162.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="middle" font-weight="bold">Turns 21+</text>
+  <rect x="16.00" y="172.00" width="356.00" height="54.00" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="0.80" rx="4.00" ry="4.00"/>
+  <text x="22.00" y="187.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#D55E00" text-anchor="start" font-weight="bold">&lt;12-char bare nudges escalate (paired perm. p=0.00125, q_BH=0.0122);</text>
+  <text x="22.00" y="203.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="start">Median length drops 24.5 -&gt; 12.5 chars (p=0.00025, q_BH=0.00525)</text>
+  <text x="22.00" y="219.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#334155" text-anchor="start">while raw log pastes pull mean length 44.63 -&gt; 251.89 chars.</text>
+  <rect x="8.00" y="242.00" width="372.00" height="242.00" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.00" rx="5.50" ry="5.50"/>
+  <rect x="8.00" y="242.00" width="372.00" height="22.00" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.00" rx="5.50" ry="5.50"/>
+  <rect x="8.00" y="258.00" width="372.00" height="6.00" fill="#F1F5F9" stroke="none"/>
+  <line x1="8.00" y1="264.00" x2="380.00" y2="264.00" stroke="#CBD5E1" stroke-width="0.90" stroke-linecap="round"/>
+  <rect x="14.00" y="245.80" width="19.22" height="14.50" fill="#0072B2" stroke="#0072B2" stroke-width="0.90" rx="3.50" ry="3.50"/>
+  <text x="23.61" y="256.24" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#FFFFFF" text-anchor="middle" font-weight="bold">(b)</text>
+  <text x="38.22" y="256.80" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.60" fill="#111827" text-anchor="start" font-weight="bold">Schema-Biased Compaction Retention (I3b, 5,588 Auto)</text>
+  <rect x="18.00" y="270.00" width="10.00" height="9.00" fill="#0072B2" stroke="none" rx="1.50" ry="1.50"/>
+  <text x="32.00" y="278.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="start" font-weight="bold">Claude 9-Sec (n=19 sess)</text>
+  <rect x="198.00" y="270.00" width="10.00" height="9.00" fill="#E69F00" stroke="none" rx="1.50" ry="1.50"/>
+  <text x="212.00" y="278.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="start" font-weight="bold">Codex Handoff (n=110 sess)</text>
+  <text transform="translate(20.00,355.00) rotate(-90)" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#334155" text-anchor="middle" font-weight="bold">Pooled Ret. (%)</text>
+  <line x1="56.00" y1="416.00" x2="368.00" y2="416.00" stroke="#E2E8F0" stroke-width="0.80" stroke-linecap="round" stroke-dasharray="2.5,2.5"/>
+  <text x="52.00" y="419.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#64748B" text-anchor="end">0%</text>
+  <line x1="56.00" y1="385.50" x2="368.00" y2="385.50" stroke="#E2E8F0" stroke-width="0.80" stroke-linecap="round" stroke-dasharray="2.5,2.5"/>
+  <text x="52.00" y="388.50" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#64748B" text-anchor="end">25%</text>
+  <line x1="56.00" y1="355.00" x2="368.00" y2="355.00" stroke="#E2E8F0" stroke-width="0.80" stroke-linecap="round" stroke-dasharray="2.5,2.5"/>
+  <text x="52.00" y="358.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#64748B" text-anchor="end">50%</text>
+  <line x1="56.00" y1="324.50" x2="368.00" y2="324.50" stroke="#E2E8F0" stroke-width="0.80" stroke-linecap="round" stroke-dasharray="2.5,2.5"/>
+  <text x="52.00" y="327.50" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#64748B" text-anchor="end">75%</text>
+  <line x1="56.00" y1="294.00" x2="368.00" y2="294.00" stroke="#E2E8F0" stroke-width="0.80" stroke-linecap="round" stroke-dasharray="2.5,2.5"/>
+  <text x="52.00" y="297.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#64748B" text-anchor="end">100%</text>
+  <line x1="56.00" y1="294.00" x2="56.00" y2="416.00" stroke="#94A3B8" stroke-width="1.00" stroke-linecap="round"/>
+  <line x1="56.00" y1="416.00" x2="368.00" y2="416.00" stroke="#94A3B8" stroke-width="1.00" stroke-linecap="round"/>
+  <rect x="75.00" y="324.00" width="33.00" height="92.00" fill="#0072B2" stroke="none" rx="2.00" ry="2.00"/>
+  <line x1="91.50" y1="311.64" x2="91.50" y2="339.49" stroke="#111827" stroke-width="1.00" stroke-linecap="round"/>
+  <line x1="88.90" y1="311.64" x2="94.10" y2="311.64" stroke="#111827" stroke-width="1.00" stroke-linecap="round"/>
+  <line x1="88.90" y1="339.49" x2="94.10" y2="339.49" stroke="#111827" stroke-width="1.00" stroke-linecap="round"/>
+  <text x="91.50" y="307.64" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#0072B2" text-anchor="middle" font-weight="bold">75.41%</text>
+  <rect x="112.00" y="351.41" width="33.00" height="64.59" fill="#E69F00" stroke="none" rx="2.00" ry="2.00"/>
+  <line x1="128.50" y1="334.17" x2="128.50" y2="369.08" stroke="#111827" stroke-width="1.00" stroke-linecap="round"/>
+  <line x1="125.90" y1="334.17" x2="131.10" y2="334.17" stroke="#111827" stroke-width="1.00" stroke-linecap="round"/>
+  <line x1="125.90" y1="369.08" x2="131.10" y2="369.08" stroke="#111827" stroke-width="1.00" stroke-linecap="round"/>
+  <text x="128.50" y="330.17" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#B45309" text-anchor="middle" font-weight="bold">52.94%</text>
+  <text x="110.00" y="429.50" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="middle" font-weight="bold">Neg. Prohibitions</text>
+  <text x="110.00" y="441.50" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#64748B" text-anchor="middle">(46/61 | 27/51)</text>
+  <rect x="179.00" y="407.17" width="33.00" height="8.83" fill="#0072B2" stroke="none" rx="2.00" ry="2.00"/>
+  <line x1="195.50" y1="401.98" x2="195.50" y2="410.89" stroke="#111827" stroke-width="1.00" stroke-linecap="round"/>
+  <line x1="192.90" y1="401.98" x2="198.10" y2="401.98" stroke="#111827" stroke-width="1.00" stroke-linecap="round"/>
+  <line x1="192.90" y1="410.89" x2="198.10" y2="410.89" stroke="#111827" stroke-width="1.00" stroke-linecap="round"/>
+  <text x="195.50" y="397.98" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#0072B2" text-anchor="middle" font-weight="bold">7.24%</text>
+  <line x1="179.00" y1="333.91" x2="212.00" y2="333.91" stroke="#0072B2" stroke-width="1.40" stroke-linecap="round" stroke-dasharray="2.0,2.0"/>
+  <text x="195.50" y="329.91" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#0072B2" text-anchor="middle" font-weight="bold">sess 67.29%</text>
+  <rect x="216.00" y="344.84" width="33.00" height="71.16" fill="#E69F00" stroke="none" rx="2.00" ry="2.00"/>
+  <line x1="232.50" y1="320.97" x2="232.50" y2="371.30" stroke="#111827" stroke-width="1.00" stroke-linecap="round"/>
+  <line x1="229.90" y1="320.97" x2="235.10" y2="320.97" stroke="#111827" stroke-width="1.00" stroke-linecap="round"/>
+  <line x1="229.90" y1="371.30" x2="235.10" y2="371.30" stroke="#111827" stroke-width="1.00" stroke-linecap="round"/>
+  <text x="232.50" y="316.97" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#B45309" text-anchor="middle" font-weight="bold">58.33%</text>
+  <text x="214.00" y="429.50" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="middle" font-weight="bold">File-Path Anchors</text>
+  <text x="214.00" y="441.50" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#64748B" text-anchor="middle">(16/221 | 14/24)</text>
+  <rect x="283.00" y="397.24" width="33.00" height="18.76" fill="#0072B2" stroke="none" rx="2.00" ry="2.00"/>
+  <line x1="299.50" y1="360.55" x2="299.50" y2="413.66" stroke="#111827" stroke-width="1.00" stroke-linecap="round"/>
+  <line x1="296.90" y1="360.55" x2="302.10" y2="360.55" stroke="#111827" stroke-width="1.00" stroke-linecap="round"/>
+  <line x1="296.90" y1="413.66" x2="302.10" y2="413.66" stroke="#111827" stroke-width="1.00" stroke-linecap="round"/>
+  <text x="299.50" y="356.55" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#0072B2" text-anchor="middle" font-weight="bold">15.38%</text>
+  <rect x="320.00" y="385.50" width="33.00" height="30.50" fill="#E69F00" stroke="none" rx="2.00" ry="2.00"/>
+  <line x1="336.50" y1="317.68" x2="336.50" y2="415.23" stroke="#111827" stroke-width="1.00" stroke-linecap="round"/>
+  <line x1="333.90" y1="317.68" x2="339.10" y2="317.68" stroke="#111827" stroke-width="1.00" stroke-linecap="round"/>
+  <line x1="333.90" y1="415.23" x2="339.10" y2="415.23" stroke="#111827" stroke-width="1.00" stroke-linecap="round"/>
+  <text x="336.50" y="313.68" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#B45309" text-anchor="middle" font-weight="bold">25.00%</text>
+  <text x="318.00" y="429.50" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="middle" font-weight="bold">Numeric Bounds</text>
+  <text x="318.00" y="441.50" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#64748B" text-anchor="middle">(2/13 | 1/4)</text>
+  <text x="16.00" y="460.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#334155" text-anchor="start">Claude file pooled 7.24% vs session-equal 67.29% (Simpson mega-session);</text>
+  <text x="16.00" y="476.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#0072B2" text-anchor="start" font-weight="bold">Cross-host cluster permutation is n.s. (prohibitions p=0.065, q_BH=0.194).</text>
+</svg>

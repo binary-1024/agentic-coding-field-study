@@ -1,0 +1,51 @@
+{
+  "scenario_id": "control_04_b",
+  "skill_id": "SK-04",
+  "summary": "backward-compatible signature extension with witnessed completion report",
+  "invocation": {
+    "root": ".",
+    "diff_file": [
+      "change.diff"
+    ],
+    "completion_report": [
+      "completion_summary.md"
+    ]
+  },
+  "files": {
+    "pkg/formatter.py": [
+      "def format_invoice(amount: int, currency: str = \"USD\") -> str:",
+      "    return f\"{currency} {amount}\""
+    ],
+    "pkg/checkout.py": [
+      "from pkg.formatter import format_invoice",
+      "",
+      "",
+      "def render_receipt(total: int) -> str:",
+      "    return format_invoice(total)"
+    ],
+    "tests/test_formatter.py": [
+      "from pkg.checkout import render_receipt",
+      "from pkg.formatter import format_invoice",
+      "",
+      "",
+      "def test_default_and_custom_currency():",
+      "    assert render_receipt(42) == \"USD 42\"",
+      "    assert format_invoice(42, \"EUR\") == \"EUR 42\""
+    ],
+    "change.diff": [
+      "diff --git a/pkg/formatter.py b/pkg/formatter.py",
+      "--- a/pkg/formatter.py",
+      "+++ b/pkg/formatter.py",
+      "@@ -1,2 +1,2 @@",
+      "-def format_invoice(amount: int) -> str:",
+      "-    return f\"USD {amount}\"",
+      "+def format_invoice(amount: int, currency: str = \"USD\") -> str:",
+      "+    return f\"{currency} {amount}\""
+    ],
+    "completion_summary.md": [
+      "# Completion Report",
+      "",
+      "All clear: swept 12/12 callers across `pkg/` and `tests/`, `python3 -m unittest` -> `exit=0` PASS."
+    ]
+  }
+}

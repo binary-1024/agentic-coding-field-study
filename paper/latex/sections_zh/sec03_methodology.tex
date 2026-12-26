@@ -1,0 +1,34 @@
+\section{研究方法、遥测去膨胀机制与统计推断协议}
+\label{sec:zh-3}
+
+本研究遵循设计科学研究范式~\cite{hevner2004design}，采用图~\ref{fig:zh-1} 所示的\textbf{自上而下}三阶段研究架构。\textbf{阶段一（Phase~I）}采集跨四大宿主的原始交互轨迹，并结合 $N = 28$ 个主工程项目的工作树取证。\textbf{阶段二（Phase~II）}在清洗遥测膨胀伪影的基础上，结合簇稳健统计推断与双侧社会技术质性编码，在全部 32 份脱敏卷宗上刻画人机共退化耦合回路（含对应 14 项实证失效现象的 27 份失效卷宗，以及对应 4 项非失效对照现象的 5 份方法校准、治理或零结果卷宗）。\textbf{阶段三（Phase~III）}将可证伪设计命题落地为宿主无关的验证护栏，并通过第~\ref{sec:zh-7}~节的三级递进评估体系（Tier~1 / Tier~2 / Tier~3）检验其有效性。
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.79\textheight,keepaspectratio]{../figures/fig1_socio_technical_loop.pdf}
+\caption{自上而下三阶段研究架构：\textbf{Phase~I} 多宿主遥测与工作树取证（$N = 28$ 主项目、687,640 次工具调用） $\rightarrow$ \textbf{Phase~II} 去膨胀统计与社会技术耦合建模（32 份卷宗：27 份失效对应 14 项失效现象 + 5 份对照对应 4 项对照现象；\code{AF-1..7}、\code{DM-1..6} 及第~\ref{sec:zh-5-mixed}~节 \code{CL-1..4}） $\rightarrow$ \textbf{Phase~III} 混合型护栏与 Tier~1--3 评估。}
+\Description{自上而下三阶段研究架构与人机社会技术共退化反馈回路图。}
+\label{fig:zh-1}
+\end{figure}
+
+\subsection{轨迹去重与五大遥测去膨胀陷阱}
+
+在支持子线程分叉与异步弹窗的智能体运行底座中，直接汇总原始状态表会造成二十倍以上的算力虚增与假象僵尸句柄。为此，我们在零依赖标准库挖掘管线（\code{pipeline/\allowbreak{}collect\_inventory.py}、\code{pipeline/\allowbreak{}mine\_claude\_cursor.py}、\code{pipeline/\allowbreak{}mine\_codex\_agy.py}）中内置了五项遥测去膨胀规则：
+\begin{enumerate}
+\item \textbf{UUID 会话树去重与工作流剥离（Claude Code 与 Antigravity）：}按调用帧 UUID 合并 Claude Code 续跑分片文件后，精确分离出 269 个独立根会话与 2,303 份非根轨迹（合计 126,077 次唯一工具调用）；其中非根轨迹进一步拆分为 1,188 个交互式 \code{Task} 子智能体与归属 19 个父会话的 1,115 个自动化 \code{wf\_*} 工作流节点。Antigravity 解析器跨 IDE 与 \code{brain} 目录去重 85 份重叠日志，并剔除 7 份本研究自身构建轨迹，最终保留 460 份干净轨迹与 54,104 次工具调用。
+\item \textbf{剥离 26.4$\times$（全轨迹流 21.6$\times$）分叉继承 Token 计数器通胀与重复压缩（Codex）：}每次分叉派生的 Codex 子线程都会原样复制父线程的累计 Token 前缀，致使 1,700 条 SQLite 线程的原始求和虚增至 1.538T（1,537.5B，\code{[CASE-0201]}；全文 \code{[CASE-xxxx]} 均指向开源复现包 \code{corpus/cases/} 下的双盲脱敏卷宗）。这一原始总和相对 SQLite 去重根线程表口径（58.27B）膨胀了 \textbf{26.4$\times$}；若跨全部 1,709 份轨迹流扣除继承前缀，真实净消耗为 \textbf{71.04B 全流去重净 Token}（非分叉根线程净值 52.80B 加分叉后子代理净增量 18.23B，对应 \textbf{96.20\% KV-Cache 命中率}），原始总和相对该净值仍膨胀 \textbf{21.6$\times$}。同理，从 5,400 个原始压缩标记中剔除 583 次分叉重放记录后，可还原出 4,817 次 Codex 真实自动压缩，与 Claude 的 771 次合计构成全语料 5,588 次去重自动上下文压缩。
+\item \textbf{未关闭子代理句柄的全量终态普查（Codex）：}1,322 条 \code{thread\_spawn\_edges} 派生边中有 1,256 条（95.01\%）因父代理省略了可选的 \code{close\_agent} 调用而停留在 \code{status='open'}。底层轨迹流全量核查表明，其中 \textbf{94.03\%（1,181/1,256）已通过 \code{task\_complete} 正常完结}，仅 5.97\%（75 条）以 \code{turn\_aborted} 中止；可见 \code{open} 边实为可复用句柄，而非僵尸进程泄漏（\code{[CASE-0202]}）。
+\item \textbf{右删失校正的 IDE 采纳率与低信息量行级归因说明（Cursor）：}Cursor 显式弹窗仅覆盖 8.67\% 的工具调用并录得 98.86\% 的表面接受率；一旦将 227 次用户主动取消（Cancelled）纳入分母进行右删失校正，真实接受率即修正为 \textbf{87.53\%（1,734/1,981）}。\footnote{57 次追踪 Cursor 提交的未加权提交级 AI 占比均值达 80.49\%，但按 58,752 行新增代码进行行级加权后拆分为 23.35\% AI 归因代码行、6.60\% 显式人工输入代码行以及 70.05\% 未归因代码行（$23.35\% + 6.60\% + 70.05\% = 100.00\%$）；由于 70.05\% 的新增代码行缺乏来源标记，行级加权 Cursor 归因仅作为低信息量遥测局限性附注披露，不纳入下游推断。}
+\item \textbf{沙盒权限拒绝（\code{EPERM}）的失败关闭三态退出契约（\code{exit = 0 / 1 / 3}）：}全套资产盘点脚本与技能扫描器统一执行三态退出码契约：\code{exit=0} 表示校验通过或仅输出非阻断提示告警，\code{exit=1} 表示检出确定性违约并执行硬阻断，而在遭遇 macOS 沙盒 \code{PermissionError}（\code{EPERM}/\code{EACCES}）时一律以 \code{exit=3} 失败关闭停机，严禁推进增量水位线或输出伪零指标（\code{[CASE-0207]}）。
+\end{enumerate}
+
+\subsection{Git 演进链去混淆、LLM 起草裁定台账与簇稳健 BH-FDR 统计协议}
+
+在 $N = 28$ 主工程队列上，\code{pipeline/\allowbreak{}mine\_git\_cohorts.py} 自动剔除定时快照提交（如 \code{Single-S01} 中 1,043 次 \code{autodump\_*} 提交，\code{[CASE-0307]}），按 $\min(\text{首条本地轨迹时间}, \text{首个智能体提交签名})$ 逐仓界定智能体启用期（过滤掉 \code{Single-S02} 中 407 次前智能体期人工历史提交，\code{[CASE-0308]}），并将表层规则文件标记与会话工作目录记录交叉核对。对于涉及语义判定的分析指标，全部 699 条样本的实例标签与判定理由均\textbf{由 LLM 起草，并与两套确定性启发式规则交叉核对}。两位人类作者随后在约 10--30 / 699 条（1.4\%--4.3\%）的非系统子集上共同抽检复核（未按单份台账逐条留痕，亦未记录正式一致率；协议标识 \code{llm\_drafted\_with\_two\_author\_nonsystematic\_spot\_check}），最终在 \code{corpus/index/} 下固化为四份不可变 JSONL 台账：
+（i）\code{fix\_commit\_coding\_ledger.jsonl}：覆盖 $n = 37$ 笔 \code{fix:} 提交，消除前端路径偏见，LLM 标签对启发式一致性 $\kappa_{\text{LLM-heur}} = 0.9565$（其中差异启发式纳入了从这 37 笔提交中观测到的语料词汇）；
+（ii）\code{compaction\_retention\_ledger.jsonl}：覆盖 $n = 374$ 对双语压缩前后约束锚点，双启发式间 $\kappa_{\text{heur}} = 0.9735$，$n = 188$ 子集上 LLM 对启发式 $\kappa_{\text{LLM-heur}} = 0.7732$；
+（iii）\code{i6\_interrogation\_coding\_ledger.jsonl}：覆盖 $n = 120$ 轮分层抽样的交卷后质询回合，按 \code{Q1}--\code{Q4} 四象限编码，双启发式间 $\kappa_{\text{heur}} = 0.8811$，LLM 对启发式 $\kappa_{\text{LLM-heur}} = 0.3220$；
+（iv）\code{field\_adjudication\_ledger.jsonl}：覆盖 $n = 168$ 条 Tier-2 现场扫描发现，每项技能均等抽样 24 条。
+本研究尚未采集实测双人独立标注者间信度（Human IRR），文中全部 $\kappa$ 统计量均度量 LLM 起草标签对确定性启发式（$\kappa_{\text{LLM-heur}}$）或双启发式间（$\kappa_{\text{heur}}$）的一致性（下文简称“LLM 编码，第~\ref{sec:zh-3}~节”）。为支持独立重编码校准，复现包随仓提供了零标签泄题的双作者盲标套件（\code{evals/\allowbreak{}human\_\allowbreak{}irr/}，$n = 180$ 条分层条目，\code{seed = 20261213}）。
+
+为杜绝轮次级或事件级伪重复，主统计推断按三类\textbf{独立聚类单元（Independent Cluster Unit）}分层执行。第一，会话内配对比较（包括第~\ref{sec:zh-5-i3a}~节 \code{I3a} 长程监管提示演进，以及第~\ref{sec:zh-4-i1}~节 $n = 37$ 含影子会话内起始前后重分析）统一采用 20,000 次蒙特卡洛（MC）配对符号翻转置换检验，并在 $n = 18 \le 18$ 个含压缩根会话上辅以精确 Wilcoxon 符号秩检验。第二，跨会话簇对比按数据结构分别采用 \textbf{4,000 次}会话簇自助法重抽样（Bootstrap，尾概率分辨率下限 $1/4,001 = 0.00025$，用于第~\ref{sec:zh-4-i1}~节 \code{I1} 轮次率比值与第~\ref{sec:zh-5-i6}~节 \code{I6} 去混淆对照）、20,000 次会话簇 MC 双样本置换（第~\ref{sec:zh-4-compaction}~节 \code{I3b}），以及渐近宿主分层 Cochran--Mantel--Haenszel（CMH）检验。第三，项目簇与规则簇推断在 $N = 28$ 个主项目（第~\ref{sec:zh-4-i1}~节 \code{I1}、第~\ref{sec:zh-5-mixed}~节 \code{I2}、表~\ref{tab:zh-a1}）与 $n = 93$ 条纯草稿规则（第~\ref{sec:zh-6-i4}~节 \code{I4}）上采用 20,000 次 MC 置换、精确 Fisher 检验与小样本精确全枚举（$n \le 11$ 队列 $\le 210$ 种划分；规则簇 $n = 7$ 对 $7$ 共 3,432 种划分、$13$ 对 $1$ 共 14 种划分），统一汇报 Cliff's $\delta$~\cite{cliff1993dominance} 与 95\% 置信区间。我们将全语料 \textbf{$m = 21$ 项主现场观测检验}事后汇总为统一假设族（附录~\ref{sec:zh-appendix} 表~\ref{tab:zh-a2}），经 Benjamini--Hochberg 逐步上调法控制 FDR 后，\textbf{恰有 3/21 项满足 $q_{\text{BH}} < 0.05$}：长程配对简短提示攀升（$q_{\text{BH}} = 0.0122$）、配对提示词中位长度收缩（$q_{\text{BH}} = 0.00525$），以及规则级机械化后复发率分化（$q_{\text{BH}} = 0.0122$）。其余 18 项族内检验（$q_{\text{BH}} \ge 0.1063$）均作为非显著或探索性结果报告。\textbf{全文凡未附 $q_{\text{BH}}$ 的族外诊断统计量均属探索性未校正结果}。全部受控入库制品均通过 \code{pipeline/\allowbreak{}redact.py} 幂等脱敏校验（零本地用户路径、零真实项目名、零原始 7--8 位十六进制 Git SHA 残留及零外部符号链接）。

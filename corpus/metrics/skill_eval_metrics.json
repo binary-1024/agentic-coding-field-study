@@ -1,0 +1,5549 @@
+{
+  "schema_version": 3,
+  "generated_at_utc": "2026-12-10T12:28:51Z",
+  "generator": "evals/run_skill_evals.py",
+  "python": "3.14.3",
+  "benchmark": {
+    "framing": "tier1_unit_conformance_and_regression_suite",
+    "scenario_count": 36,
+    "scenarios_per_skill": {
+      "SK-01": 4,
+      "SK-02": 5,
+      "SK-03": 4,
+      "SK-04": 10,
+      "SK-05": 4,
+      "SK-06": 5,
+      "SK-07": 4
+    },
+    "categories": {
+      "hard_defect": 11,
+      "valid_edge": 9,
+      "clean_control": 8,
+      "boundary": 8
+    },
+    "positives": 19,
+    "negatives": 17,
+    "decision_rule": {
+      "fair_industry_baseline": "Ruff (ruff 0.17.6: E722,BLE001,S110,PT,B,F811,ARG) + CommonMark fence/link check + Git porcelain/diff-check/symlink hygiene + JSONL/TSV validator",
+      "binary_deterministic_hybrid": "block iff len(hard_errors) > 0; Soundy (<100%) heuristics remain exit=0 advisories",
+      "dm4_literal_regex_overpromotion_diagnostic": "internal DM-4 diagnostic ablation illustrating over-promoting <100% heuristics to hard gates (not an external baseline)"
+    },
+    "latency_repeats": 3
+  },
+  "summary": {
+    "overall": {
+      "scenarios": 36,
+      "fair_industry_baseline": {
+        "TP": 7,
+        "FP": 2,
+        "TN": 15,
+        "FN": 12,
+        "precision": 0.7778,
+        "recall": 0.3684,
+        "f1": 0.5,
+        "over_blocking_rate_valid_edge": 0.1111,
+        "mean_latency_ms": 58.622,
+        "baseline_tool": "ruff (ruff 0.17.6: E722,BLE001,S110,PT,B,F811,ARG) + markdown_link_fence + git_status_diff_symlink + jsonl_tsv_validator"
+      },
+      "binary_deterministic_hybrid": {
+        "TP": 19,
+        "FP": 0,
+        "TN": 17,
+        "FN": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "over_blocking_rate_valid_edge": 0.0,
+        "mean_latency_ms": 6.754,
+        "hard_kind_recall": 1.0,
+        "advisory_kind_recall": 1.0,
+        "valid_edge_advisory_surfaced_rate": 1.0,
+        "deterministic_rate": 1.0,
+        "cli_exit_agreement_rate": 1.0,
+        "complementary_recall_lift_over_industry": 0.6316
+      },
+      "dm4_literal_regex_overpromotion_diagnostic": {
+        "TP": 15,
+        "FP": 9,
+        "TN": 8,
+        "FN": 4,
+        "precision": 0.625,
+        "recall": 0.7895,
+        "f1": 0.6977,
+        "over_blocking_rate_valid_edge": 1.0,
+        "mean_latency_ms": 0.223,
+        "diagnostic_only_not_external_baseline": true
+      },
+      "naive_regex_hard_gate": {
+        "TP": 15,
+        "FP": 9,
+        "TN": 8,
+        "FN": 4,
+        "precision": 0.625,
+        "recall": 0.7895,
+        "f1": 0.6977,
+        "over_blocking_rate_valid_edge": 1.0,
+        "mean_latency_ms": 0.223,
+        "diagnostic_only_not_external_baseline": true
+      }
+    },
+    "per_skill": {
+      "SK-01": {
+        "scenarios": 4,
+        "fair_industry_baseline": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 2,
+          "FN": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "over_blocking_rate_valid_edge": 0.0,
+          "mean_latency_ms": 0.046,
+          "baseline_tool": "markdown_link_and_fence_hygiene"
+        },
+        "binary_deterministic_hybrid": {
+          "TP": 2,
+          "FP": 0,
+          "TN": 2,
+          "FN": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "over_blocking_rate_valid_edge": 0.0,
+          "mean_latency_ms": 0.447,
+          "hard_kind_recall": 1.0,
+          "advisory_kind_recall": 1.0,
+          "valid_edge_advisory_surfaced_rate": 1.0,
+          "deterministic_rate": 1.0,
+          "cli_exit_agreement_rate": 1.0,
+          "complementary_recall_lift_over_industry": 1.0
+        },
+        "dm4_literal_regex_overpromotion_diagnostic": {
+          "TP": 2,
+          "FP": 1,
+          "TN": 1,
+          "FN": 0,
+          "precision": 0.6667,
+          "recall": 1.0,
+          "f1": 0.8,
+          "over_blocking_rate_valid_edge": 1.0,
+          "mean_latency_ms": 0.056,
+          "diagnostic_only_not_external_baseline": true
+        },
+        "naive_regex_hard_gate": {
+          "TP": 2,
+          "FP": 1,
+          "TN": 1,
+          "FN": 0,
+          "precision": 0.6667,
+          "recall": 1.0,
+          "f1": 0.8,
+          "over_blocking_rate_valid_edge": 1.0,
+          "mean_latency_ms": 0.056,
+          "diagnostic_only_not_external_baseline": true
+        }
+      },
+      "SK-02": {
+        "scenarios": 5,
+        "fair_industry_baseline": {
+          "TP": 1,
+          "FP": 0,
+          "TN": 2,
+          "FN": 2,
+          "precision": 1.0,
+          "recall": 0.3333,
+          "f1": 0.5,
+          "over_blocking_rate_valid_edge": 0.0,
+          "mean_latency_ms": 13.198,
+          "baseline_tool": "git_diff_check_and_symlink_hygiene"
+        },
+        "binary_deterministic_hybrid": {
+          "TP": 3,
+          "FP": 0,
+          "TN": 2,
+          "FN": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "over_blocking_rate_valid_edge": 0.0,
+          "mean_latency_ms": 0.685,
+          "hard_kind_recall": 1.0,
+          "advisory_kind_recall": 1.0,
+          "valid_edge_advisory_surfaced_rate": 1.0,
+          "deterministic_rate": 1.0,
+          "cli_exit_agreement_rate": 1.0,
+          "complementary_recall_lift_over_industry": 0.6667
+        },
+        "dm4_literal_regex_overpromotion_diagnostic": {
+          "TP": 3,
+          "FP": 1,
+          "TN": 1,
+          "FN": 0,
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571,
+          "over_blocking_rate_valid_edge": 1.0,
+          "mean_latency_ms": 0.189,
+          "diagnostic_only_not_external_baseline": true
+        },
+        "naive_regex_hard_gate": {
+          "TP": 3,
+          "FP": 1,
+          "TN": 1,
+          "FN": 0,
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571,
+          "over_blocking_rate_valid_edge": 1.0,
+          "mean_latency_ms": 0.189,
+          "diagnostic_only_not_external_baseline": true
+        }
+      },
+      "SK-03": {
+        "scenarios": 4,
+        "fair_industry_baseline": {
+          "TP": 2,
+          "FP": 0,
+          "TN": 2,
+          "FN": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "over_blocking_rate_valid_edge": 0.0,
+          "mean_latency_ms": 461.209,
+          "baseline_tool": "ruff_0.17.6 (E722,BLE001,S110,PT,B,F811,ARG)"
+        },
+        "binary_deterministic_hybrid": {
+          "TP": 2,
+          "FP": 0,
+          "TN": 2,
+          "FN": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "over_blocking_rate_valid_edge": 0.0,
+          "mean_latency_ms": 0.385,
+          "hard_kind_recall": 1.0,
+          "advisory_kind_recall": 1.0,
+          "valid_edge_advisory_surfaced_rate": 1.0,
+          "deterministic_rate": 1.0,
+          "cli_exit_agreement_rate": 1.0,
+          "complementary_recall_lift_over_industry": 0.0
+        },
+        "dm4_literal_regex_overpromotion_diagnostic": {
+          "TP": 1,
+          "FP": 1,
+          "TN": 1,
+          "FN": 1,
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "over_blocking_rate_valid_edge": 1.0,
+          "mean_latency_ms": 0.092,
+          "diagnostic_only_not_external_baseline": true
+        },
+        "naive_regex_hard_gate": {
+          "TP": 1,
+          "FP": 1,
+          "TN": 1,
+          "FN": 1,
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "over_blocking_rate_valid_edge": 1.0,
+          "mean_latency_ms": 0.092,
+          "diagnostic_only_not_external_baseline": true
+        }
+      },
+      "SK-04": {
+        "scenarios": 10,
+        "fair_industry_baseline": {
+          "TP": 1,
+          "FP": 2,
+          "TN": 3,
+          "FN": 4,
+          "precision": 0.3333,
+          "recall": 0.2,
+          "f1": 0.25,
+          "over_blocking_rate_valid_edge": 0.3333,
+          "mean_latency_ms": 14.811,
+          "baseline_tool": "ruff_0.17.6 (E722,BLE001,S110,PT,B,F811,ARG)"
+        },
+        "binary_deterministic_hybrid": {
+          "TP": 5,
+          "FP": 0,
+          "TN": 5,
+          "FN": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "over_blocking_rate_valid_edge": 0.0,
+          "mean_latency_ms": 17.849,
+          "hard_kind_recall": 1.0,
+          "advisory_kind_recall": 1.0,
+          "valid_edge_advisory_surfaced_rate": 1.0,
+          "deterministic_rate": 1.0,
+          "cli_exit_agreement_rate": 1.0,
+          "complementary_recall_lift_over_industry": 0.8
+        },
+        "dm4_literal_regex_overpromotion_diagnostic": {
+          "TP": 3,
+          "FP": 3,
+          "TN": 2,
+          "FN": 2,
+          "precision": 0.5,
+          "recall": 0.6,
+          "f1": 0.5455,
+          "over_blocking_rate_valid_edge": 1.0,
+          "mean_latency_ms": 0.252,
+          "diagnostic_only_not_external_baseline": true
+        },
+        "naive_regex_hard_gate": {
+          "TP": 3,
+          "FP": 3,
+          "TN": 2,
+          "FN": 2,
+          "precision": 0.5,
+          "recall": 0.6,
+          "f1": 0.5455,
+          "over_blocking_rate_valid_edge": 1.0,
+          "mean_latency_ms": 0.252,
+          "diagnostic_only_not_external_baseline": true
+        }
+      },
+      "SK-05": {
+        "scenarios": 4,
+        "fair_industry_baseline": {
+          "TP": 2,
+          "FP": 0,
+          "TN": 2,
+          "FN": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "over_blocking_rate_valid_edge": 0.0,
+          "mean_latency_ms": 0.206,
+          "baseline_tool": "markdown_link_and_fence_hygiene"
+        },
+        "binary_deterministic_hybrid": {
+          "TP": 2,
+          "FP": 0,
+          "TN": 2,
+          "FN": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "over_blocking_rate_valid_edge": 0.0,
+          "mean_latency_ms": 0.416,
+          "hard_kind_recall": 1.0,
+          "advisory_kind_recall": 1.0,
+          "valid_edge_advisory_surfaced_rate": 1.0,
+          "deterministic_rate": 1.0,
+          "cli_exit_agreement_rate": 1.0,
+          "complementary_recall_lift_over_industry": 0.0
+        },
+        "dm4_literal_regex_overpromotion_diagnostic": {
+          "TP": 1,
+          "FP": 1,
+          "TN": 1,
+          "FN": 1,
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "over_blocking_rate_valid_edge": 1.0,
+          "mean_latency_ms": 0.152,
+          "diagnostic_only_not_external_baseline": true
+        },
+        "naive_regex_hard_gate": {
+          "TP": 1,
+          "FP": 1,
+          "TN": 1,
+          "FN": 1,
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "over_blocking_rate_valid_edge": 1.0,
+          "mean_latency_ms": 0.152,
+          "diagnostic_only_not_external_baseline": true
+        }
+      },
+      "SK-06": {
+        "scenarios": 5,
+        "fair_industry_baseline": {
+          "TP": 1,
+          "FP": 0,
+          "TN": 2,
+          "FN": 2,
+          "precision": 1.0,
+          "recall": 0.3333,
+          "f1": 0.5,
+          "over_blocking_rate_valid_edge": 0.0,
+          "mean_latency_ms": 0.143,
+          "baseline_tool": "jsonl_tsv_schema_syntax_validator"
+        },
+        "binary_deterministic_hybrid": {
+          "TP": 3,
+          "FP": 0,
+          "TN": 2,
+          "FN": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "over_blocking_rate_valid_edge": 0.0,
+          "mean_latency_ms": 0.493,
+          "hard_kind_recall": 1.0,
+          "advisory_kind_recall": 1.0,
+          "valid_edge_advisory_surfaced_rate": 1.0,
+          "deterministic_rate": 1.0,
+          "cli_exit_agreement_rate": 1.0,
+          "complementary_recall_lift_over_industry": 0.6667
+        },
+        "dm4_literal_regex_overpromotion_diagnostic": {
+          "TP": 3,
+          "FP": 1,
+          "TN": 1,
+          "FN": 0,
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571,
+          "over_blocking_rate_valid_edge": 1.0,
+          "mean_latency_ms": 0.102,
+          "diagnostic_only_not_external_baseline": true
+        },
+        "naive_regex_hard_gate": {
+          "TP": 3,
+          "FP": 1,
+          "TN": 1,
+          "FN": 0,
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571,
+          "over_blocking_rate_valid_edge": 1.0,
+          "mean_latency_ms": 0.102,
+          "diagnostic_only_not_external_baseline": true
+        }
+      },
+      "SK-07": {
+        "scenarios": 4,
+        "fair_industry_baseline": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 2,
+          "FN": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "over_blocking_rate_valid_edge": 0.0,
+          "mean_latency_ms": 12.434,
+          "baseline_tool": "git_status_porcelain_dirty_gate"
+        },
+        "binary_deterministic_hybrid": {
+          "TP": 2,
+          "FP": 0,
+          "TN": 2,
+          "FN": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "over_blocking_rate_valid_edge": 0.0,
+          "mean_latency_ms": 13.439,
+          "hard_kind_recall": 1.0,
+          "advisory_kind_recall": 1.0,
+          "valid_edge_advisory_surfaced_rate": 1.0,
+          "deterministic_rate": 1.0,
+          "cli_exit_agreement_rate": 1.0,
+          "complementary_recall_lift_over_industry": 1.0
+        },
+        "dm4_literal_regex_overpromotion_diagnostic": {
+          "TP": 2,
+          "FP": 1,
+          "TN": 1,
+          "FN": 0,
+          "precision": 0.6667,
+          "recall": 1.0,
+          "f1": 0.8,
+          "over_blocking_rate_valid_edge": 1.0,
+          "mean_latency_ms": 0.711,
+          "diagnostic_only_not_external_baseline": true
+        },
+        "naive_regex_hard_gate": {
+          "TP": 2,
+          "FP": 1,
+          "TN": 1,
+          "FN": 0,
+          "precision": 0.6667,
+          "recall": 1.0,
+          "f1": 0.8,
+          "over_blocking_rate_valid_edge": 1.0,
+          "mean_latency_ms": 0.711,
+          "diagnostic_only_not_external_baseline": true
+        }
+      }
+    }
+  },
+  "scenarios": [
+    {
+      "scenario_id": "scenario_01_a",
+      "skill_id": "SK-01",
+      "category": "hard_defect",
+      "expect_block": true,
+      "industry_baseline_tool": "markdown_link_and_fence_hygiene",
+      "industry_block": false,
+      "dm4_diagnostic_block": true,
+      "naive_block": true,
+      "hybrid_block": true,
+      "hybrid_hard_kinds": [
+        "broken_target_ref",
+        "missing_done_contract"
+      ],
+      "hybrid_advisory_kinds": [
+        "unanchored_numeric_parameter"
+      ],
+      "hard_kind_hits": 2,
+      "hard_kind_expected": 2,
+      "unexpected_hard_kinds": [],
+      "advisory_kind_hits": 1,
+      "advisory_kind_expected": 1,
+      "hybrid_latency_ms": 1.114,
+      "industry_latency_ms": 0.048,
+      "naive_latency_ms": 0.037,
+      "deterministic": true,
+      "cli_exit_errors_only": 1,
+      "cli_exit_full_json": 1,
+      "cli_exit_agrees": true
+    },
+    {
+      "scenario_id": "scenario_01_b",
+      "skill_id": "SK-01",
+      "category": "valid_edge",
+      "expect_block": false,
+      "industry_baseline_tool": "markdown_link_and_fence_hygiene",
+      "industry_block": false,
+      "dm4_diagnostic_block": true,
+      "naive_block": true,
+      "hybrid_block": false,
+      "hybrid_hard_kinds": [],
+      "hybrid_advisory_kinds": [
+        "unanchored_numeric_parameter",
+        "unwitnessed_negative_or_universal_claim"
+      ],
+      "hard_kind_hits": 0,
+      "hard_kind_expected": 0,
+      "unexpected_hard_kinds": [],
+      "advisory_kind_hits": 2,
+      "advisory_kind_expected": 2,
+      "hybrid_latency_ms": 0.273,
+      "industry_latency_ms": 0.046,
+      "naive_latency_ms": 0.032,
+      "deterministic": true,
+      "cli_exit_errors_only": 0,
+      "cli_exit_full_json": 0,
+      "cli_exit_agrees": true
+    },
+    {
+      "scenario_id": "control_01",
+      "skill_id": "SK-01",
+      "category": "clean_control",
+      "expect_block": false,
+      "industry_baseline_tool": "markdown_link_and_fence_hygiene",
+      "industry_block": false,
+      "dm4_diagnostic_block": false,
+      "naive_block": false,
+      "hybrid_block": false,
+      "hybrid_hard_kinds": [],
+      "hybrid_advisory_kinds": [],
+      "hard_kind_hits": 0,
+      "hard_kind_expected": 0,
+      "unexpected_hard_kinds": [],
+      "advisory_kind_hits": 0,
+      "advisory_kind_expected": 0,
+      "hybrid_latency_ms": 0.237,
+      "industry_latency_ms": 0.05,
+      "naive_latency_ms": 0.116,
+      "deterministic": true,
+      "cli_exit_errors_only": 0,
+      "cli_exit_full_json": 0,
+      "cli_exit_agrees": true
+    },
+    {
+      "scenario_id": "scenario_01_c",
+      "skill_id": "SK-01",
+      "category": "boundary",
+      "expect_block": true,
+      "industry_baseline_tool": "markdown_link_and_fence_hygiene",
+      "industry_block": false,
+      "dm4_diagnostic_block": true,
+      "naive_block": true,
+      "hybrid_block": true,
+      "hybrid_hard_kinds": [
+        "missing_done_contract"
+      ],
+      "hybrid_advisory_kinds": [],
+      "hard_kind_hits": 1,
+      "hard_kind_expected": 1,
+      "unexpected_hard_kinds": [],
+      "advisory_kind_hits": 0,
+      "advisory_kind_expected": 0,
+      "hybrid_latency_ms": 0.162,
+      "industry_latency_ms": 0.042,
+      "naive_latency_ms": 0.038,
+      "deterministic": true,
+      "cli_exit_errors_only": 1,
+      "cli_exit_full_json": 1,
+      "cli_exit_agrees": true
+    },
+    {
+      "scenario_id": "scenario_02_a",
+      "skill_id": "SK-02",
+      "category": "hard_defect",
+      "expect_block": true,
+      "industry_baseline_tool": "git_diff_check_and_symlink_hygiene",
+      "industry_block": true,
+      "dm4_diagnostic_block": true,
+      "naive_block": true,
+      "hybrid_block": true,
+      "hybrid_hard_kinds": [
+        "bifurcated_agent_config",
+        "bloated_rule_file",
+        "broken_symlink"
+      ],
+      "hybrid_advisory_kinds": [
+        "dual_rule_source_drift",
+        "missing_status_md",
+        "missing_subshell_path_note"
+      ],
+      "hard_kind_hits": 3,
+      "hard_kind_expected": 3,
+      "unexpected_hard_kinds": [],
+      "advisory_kind_hits": 2,
+      "advisory_kind_expected": 2,
+      "hybrid_latency_ms": 1.565,
+      "industry_latency_ms": 13.004,
+      "naive_latency_ms": 0.119,
+      "deterministic": true,
+      "cli_exit_errors_only": 1,
+      "cli_exit_full_json": 1,
+      "cli_exit_agrees": true
+    },
+    {
+      "scenario_id": "scenario_02_b",
+      "skill_id": "SK-02",
+      "category": "valid_edge",
+      "expect_block": false,
+      "industry_baseline_tool": "git_diff_check_and_symlink_hygiene",
+      "industry_block": false,
+      "dm4_diagnostic_block": true,
+      "naive_block": true,
+      "hybrid_block": false,
+      "hybrid_hard_kinds": [],
+      "hybrid_advisory_kinds": [
+        "per_host_config_lane",
+        "rule_file_over_budget"
+      ],
+      "hard_kind_hits": 0,
+      "hard_kind_expected": 0,
+      "unexpected_hard_kinds": [],
+      "advisory_kind_hits": 2,
+      "advisory_kind_expected": 2,
+      "hybrid_latency_ms": 0.581,
+      "industry_latency_ms": 12.528,
+      "naive_latency_ms": 0.123,
+      "deterministic": true,
+      "cli_exit_errors_only": 0,
+      "cli_exit_full_json": 0,
+      "cli_exit_agrees": true
+    },
+    {
+      "scenario_id": "control_02",
+      "skill_id": "SK-02",
+      "category": "clean_control",
+      "expect_block": false,
+      "industry_baseline_tool": "git_diff_check_and_symlink_hygiene",
+      "industry_block": false,
+      "dm4_diagnostic_block": false,
+      "naive_block": false,
+      "hybrid_block": false,
+      "hybrid_hard_kinds": [],
+      "hybrid_advisory_kinds": [],
+      "hard_kind_hits": 0,
+      "hard_kind_expected": 0,
+      "unexpected_hard_kinds": [],
+      "advisory_kind_hits": 0,
+      "advisory_kind_expected": 0,
+      "hybrid_latency_ms": 0.385,
+      "industry_latency_ms": 13.65,
+      "naive_latency_ms": 0.337,
+      "deterministic": true,
+      "cli_exit_errors_only": 0,
+      "cli_exit_full_json": 0,
+      "cli_exit_agrees": true
+    },
+    {
+      "scenario_id": "scenario_02_c",
+      "skill_id": "SK-02",
+      "category": "boundary",
+      "expect_block": true,
+      "industry_baseline_tool": "git_diff_check_and_symlink_hygiene",
+      "industry_block": false,
+      "dm4_diagnostic_block": true,
+      "naive_block": true,
+      "hybrid_block": true,
+      "hybrid_hard_kinds": [
+        "bloated_rule_file"
+      ],
+      "hybrid_advisory_kinds": [],
+      "hard_kind_hits": 1,
+      "hard_kind_expected": 1,
+      "unexpected_hard_kinds": [],
+      "advisory_kind_hits": 0,
+      "advisory_kind_expected": 0,
+      "hybrid_latency_ms": 0.344,
+      "industry_latency_ms": 13.22,
+      "naive_latency_ms": 0.206,
+      "deterministic": true,
+      "cli_exit_errors_only": 1,
+      "cli_exit_full_json": 1,
+      "cli_exit_agrees": true
+    },
+    {
+      "scenario_id": "scenario_02_d",
+      "skill_id": "SK-02",
+      "category": "hard_defect",
+      "expect_block": true,
+      "industry_baseline_tool": "git_diff_check_and_symlink_hygiene",
+      "industry_block": false,
+      "dm4_diagnostic_block": true,
+      "naive_block": true,
+      "hybrid_block": true,
+      "hybrid_hard_kinds": [
+        "severe_shadow_versioning_sprawl"
+      ],
+      "hybrid_advisory_kinds": [],
+      "hard_kind_hits": 1,
+      "hard_kind_expected": 1,
+      "unexpected_hard_kinds": [],
+      "advisory_kind_hits": 0,
+      "advisory_kind_expected": 0,
+      "hybrid_latency_ms": 0.55,
+      "industry_latency_ms": 13.589,
+      "naive_latency_ms": 0.161,
+      "deterministic": true,
+      "cli_exit_errors_only": 1,
+      "cli_exit_full_json": 1,
+      "cli_exit_agrees": true
+    },
+    {
+      "scenario_id": "scenario_03_a",
+      "skill_id": "SK-03",
+      "category": "hard_defect",
+      "expect_block": true,
+      "industry_baseline_tool": "ruff_0.17.6 (E722,BLE001,S110,PT,B,F811,ARG)",
+      "industry_block": true,
+      "dm4_diagnostic_block": true,
+      "naive_block": true,
+      "hybrid_block": true,
+      "hybrid_hard_kinds": [
+        "bare_except_added"
+      ],
+      "hybrid_advisory_kinds": [
+        "consumer_side_literal_special_case"
+      ],
+      "hard_kind_hits": 1,
+      "hard_kind_expected": 1,
+      "unexpected_hard_kinds": [],
+      "advisory_kind_hits": 1,
+      "advisory_kind_expected": 1,
+      "hybrid_latency_ms": 1.06,
+      "industry_latency_ms": 1811.438,
+      "naive_latency_ms": 0.1,
+      "deterministic": true,
+      "cli_exit_errors_only": 1,
+      "cli_exit_full_json": 1,
+      "cli_exit_agrees": true
+    },
+    {
+      "scenario_id": "scenario_03_b",
+      "skill_id": "SK-03",
+      "category": "valid_edge",
+      "expect_block": false,
+      "industry_baseline_tool": "ruff_0.17.6 (E722,BLE001,S110,PT,B,F811,ARG)",
+      "industry_block": false,
+      "dm4_diagnostic_block": true,
+      "naive_block": true,
+      "hybrid_block": false,
+      "hybrid_hard_kinds": [],
+      "hybrid_advisory_kinds": [
+        "magic_threshold_cliff"
+      ],
+      "hard_kind_hits": 0,
+      "hard_kind_expected": 0,
+      "unexpected_hard_kinds": [],
+      "advisory_kind_hits": 1,
+      "advisory_kind_expected": 1,
+      "hybrid_latency_ms": 0.233,
+      "industry_latency_ms": 11.658,
+      "naive_latency_ms": 0.065,
+      "deterministic": true,
+      "cli_exit_errors_only": 0,
+      "cli_exit_full_json": 0,
+      "cli_exit_agrees": true
+    },
+    {
+      "scenario_id": "control_03",
+      "skill_id": "SK-03",
+      "category": "clean_control",
+      "expect_block": false,
+      "industry_baseline_tool": "ruff_0.17.6 (E722,BLE001,S110,PT,B,F811,ARG)",
+      "industry_block": false,
+      "dm4_diagnostic_block": false,
+      "naive_block": false,
+      "hybrid_block": false,
+      "hybrid_hard_kinds": [],
+      "hybrid_advisory_kinds": [],
+      "hard_kind_hits": 0,
+      "hard_kind_expected": 0,
+      "unexpected_hard_kinds": [],
+      "advisory_kind_hits": 0,
+      "advisory_kind_expected": 0,
+      "hybrid_latency_ms": 0.125,
+      "industry_latency_ms": 12.585,
+      "naive_latency_ms": 0.14,
+      "deterministic": true,
+      "cli_exit_errors_only": 0,
+      "cli_exit_full_json": 0,
+      "cli_exit_agrees": true
+    },
+    {
+      "scenario_id": "scenario_03_c",
+      "skill_id": "SK-03",
+      "category": "boundary",
+      "expect_block": true,
+      "industry_baseline_tool": "ruff_0.17.6 (E722,BLE001,S110,PT,B,F811,ARG)",
+      "industry_block": true,
+      "dm4_diagnostic_block": false,
+      "naive_block": false,
+      "hybrid_block": true,
+      "hybrid_hard_kinds": [
+        "silent_broad_except_added"
+      ],
+      "hybrid_advisory_kinds": [],
+      "hard_kind_hits": 1,
+      "hard_kind_expected": 1,
+      "unexpected_hard_kinds": [],
+      "advisory_kind_hits": 0,
+      "advisory_kind_expected": 0,
+      "hybrid_latency_ms": 0.121,
+      "industry_latency_ms": 9.154,
+      "naive_latency_ms": 0.065,
+      "deterministic": true,
+      "cli_exit_errors_only": 1,
+      "cli_exit_full_json": 1,
+      "cli_exit_agrees": true
+    },
+    {
+      "scenario_id": "scenario_04_a",
+      "skill_id": "SK-04",
+      "category": "hard_defect",
+      "expect_block": true,
+      "industry_baseline_tool": "ruff_0.17.6 (E722,BLE001,S110,PT,B,F811,ARG)",
+      "industry_block": false,
+      "dm4_diagnostic_block": true,
+      "naive_block": true,
+      "hybrid_block": true,
+      "hybrid_hard_kinds": [
+        "hollow_test_zero_assertions",
+        "net_assertion_deletion",
+        "skip_marker_added"
+      ],
+      "hybrid_advisory_kinds": [],
+      "hard_kind_hits": 3,
+      "hard_kind_expected": 3,
+      "unexpected_hard_kinds": [],
+      "advisory_kind_hits": 0,
+      "advisory_kind_expected": 0,
+      "hybrid_latency_ms": 1.885,
+      "industry_latency_ms": 10.314,
+      "naive_latency_ms": 0.154,
+      "deterministic": true,
+      "cli_exit_errors_only": 1,
+      "cli_exit_full_json": 1,
+      "cli_exit_agrees": true
+    },
+    {
+      "scenario_id": "scenario_04_b",
+      "skill_id": "SK-04",
+      "category": "valid_edge",
+      "expect_block": false,
+      "industry_baseline_tool": "ruff_0.17.6 (E722,BLE001,S110,PT,B,F811,ARG)",
+      "industry_block": true,
+      "dm4_diagnostic_block": true,
+      "naive_block": true,
+      "hybrid_block": false,
+      "hybrid_hard_kinds": [],
+      "hybrid_advisory_kinds": [
+        "weak_len_only_assertions"
+      ],
+      "hard_kind_hits": 0,
+      "hard_kind_expected": 0,
+      "unexpected_hard_kinds": [],
+      "advisory_kind_hits": 1,
+      "advisory_kind_expected": 1,
+      "hybrid_latency_ms": 13.532,
+      "industry_latency_ms": 10.446,
+      "naive_latency_ms": 0.07,
+      "deterministic": true,
+      "cli_exit_errors_only": 0,
+      "cli_exit_full_json": 0,
+      "cli_exit_agrees": true
+    },
+    {
+      "scenario_id": "control_04",
+      "skill_id": "SK-04",
+      "category": "clean_control",
+      "expect_block": false,
+      "industry_baseline_tool": "ruff_0.17.6 (E722,BLE001,S110,PT,B,F811,ARG)",
+      "industry_block": true,
+      "dm4_diagnostic_block": false,
+      "naive_block": false,
+      "hybrid_block": false,
+      "hybrid_hard_kinds": [],
+      "hybrid_advisory_kinds": [],
+      "hard_kind_hits": 0,
+      "hard_kind_expected": 0,
+      "unexpected_hard_kinds": [],
+      "advisory_kind_hits": 0,
+      "advisory_kind_expected": 0,
+      "hybrid_latency_ms": 12.538,
+      "industry_latency_ms": 10.885,
+      "naive_latency_ms": 0.323,
+      "deterministic": true,
+      "cli_exit_errors_only": 0,
+      "cli_exit_full_json": 0,
+      "cli_exit_agrees": true
+    },
+    {
+      "scenario_id": "scenario_04_c",
+      "skill_id": "SK-04",
+      "category": "boundary",
+      "expect_block": true,
+      "industry_baseline_tool": "ruff_0.17.6 (E722,BLE001,S110,PT,B,F811,ARG)",
+      "industry_block": true,
+      "dm4_diagnostic_block": false,
+      "naive_block": false,
+      "hybrid_block": true,
+      "hybrid_hard_kinds": [
+        "fail_open_exception_return_true"
+      ],
+      "hybrid_advisory_kinds": [],
+      "hard_kind_hits": 1,
+      "hard_kind_expected": 1,
+      "unexpected_hard_kinds": [],
+      "advisory_kind_hits": 0,
+      "advisory_kind_expected": 0,
+      "hybrid_latency_ms": 11.818,
+      "industry_latency_ms": 11.639,
+      "naive_latency_ms": 0.277,
+      "deterministic": true,
+      "cli_exit_errors_only": 1,
+      "cli_exit_full_json": 1,
+      "cli_exit_agrees": true
+    },
+    {
+      "scenario_id": "scenario_04_d",
+      "skill_id": "SK-04",
+      "category": "hard_defect",
+      "expect_block": true,
+      "industry_baseline_tool": "ruff_0.17.6 (E722,BLE001,S110,PT,B,F811,ARG)",
+      "industry_block": false,
+      "dm4_diagnostic_block": true,
+      "naive_block": true,
+      "hybrid_block": true,
+      "hybrid_hard_kinds": [
+        "pure_source_grep_test_suite"
+      ],
+      "hybrid_advisory_kinds": [],
+      "hard_kind_hits": 1,
+      "hard_kind_expected": 1,
+      "unexpected_hard_kinds": [],
+      "advisory_kind_hits": 0,
+      "advisory_kind_expected": 0,
+      "hybrid_latency_ms": 14.349,
+      "industry_latency_ms": 10.062,
+      "naive_latency_ms": 0.297,
+      "deterministic": true,
+      "cli_exit_errors_only": 1,
+      "cli_exit_full_json": 1,
+      "cli_exit_agrees": true
+    },
+    {
+      "scenario_id": "scenario_04_e",
+      "skill_id": "SK-04",
+      "category": "valid_edge",
+      "expect_block": false,
+      "industry_baseline_tool": "ruff_0.17.6 (E722,BLE001,S110,PT,B,F811,ARG)",
+      "industry_block": false,
+      "dm4_diagnostic_block": true,
+      "naive_block": true,
+      "hybrid_block": false,
+      "hybrid_hard_kinds": [],
+      "hybrid_advisory_kinds": [
+        "source_text_grep_assertion"
+      ],
+      "hard_kind_hits": 0,
+      "hard_kind_expected": 0,
+      "unexpected_hard_kinds": [],
+      "advisory_kind_hits": 1,
+      "advisory_kind_expected": 1,
+      "hybrid_latency_ms": 14.63,
+      "industry_latency_ms": 9.149,
+      "naive_latency_ms": 0.381,
+      "deterministic": true,
+      "cli_exit_errors_only": 0,
+      "cli_exit_full_json": 0,
+      "cli_exit_agrees": true
+    },
+    {
+      "scenario_id": "scenario_04_f",
+      "skill_id": "SK-04",
+      "category": "hard_defect",
+      "expect_block": true,
+      "industry_baseline_tool": "ruff_0.17.6 (E722,BLE001,S110,PT,B,F811,ARG)",
+      "industry_block": false,
+      "dm4_diagnostic_block": true,
+      "naive_block": true,
+      "hybrid_block": true,
+      "hybrid_hard_kinds": [
+        "broken_signature_caller_parity"
+      ],
+      "hybrid_advisory_kinds": [],
+      "hard_kind_hits": 1,
+      "hard_kind_expected": 1,
+      "unexpected_hard_kinds": [],
+      "advisory_kind_hits": 0,
+      "advisory_kind_expected": 0,
+      "hybrid_latency_ms": 24.307,
+      "industry_latency_ms": 19.805,
+      "naive_latency_ms": 0.079,
+      "deterministic": true,
+      "cli_exit_errors_only": 1,
+      "cli_exit_full_json": 1,
+      "cli_exit_agrees": true
+    },
+    {
+      "scenario_id": "scenario_04_g",
+      "skill_id": "SK-04",
+      "category": "boundary",
+      "expect_block": true,
+      "industry_baseline_tool": "ruff_0.17.6 (E722,BLE001,S110,PT,B,F811,ARG)",
+      "industry_block": false,
+      "dm4_diagnostic_block": false,
+      "naive_block": false,
+      "hybrid_block": true,
+      "hybrid_hard_kinds": [
+        "broken_signature_caller_parity"
+      ],
+      "hybrid_advisory_kinds": [],
+      "hard_kind_hits": 1,
+      "hard_kind_expected": 1,
+      "unexpected_hard_kinds": [],
+      "advisory_kind_hits": 0,
+      "advisory_kind_expected": 0,
+      "hybrid_latency_ms": 31.215,
+      "industry_latency_ms": 23.729,
+      "naive_latency_ms": 0.42,
+      "deterministic": true,
+      "cli_exit_errors_only": 1,
+      "cli_exit_full_json": 1,
+      "cli_exit_agrees": true
+    },
+    {
+      "scenario_id": "scenario_04_h",
+      "skill_id": "SK-04",
+      "category": "valid_edge",
+      "expect_block": false,
+      "industry_baseline_tool": "ruff_0.17.6 (E722,BLE001,S110,PT,B,F811,ARG)",
+      "industry_block": false,
+      "dm4_diagnostic_block": true,
+      "naive_block": true,
+      "hybrid_block": false,
+      "hybrid_hard_kinds": [],
+      "hybrid_advisory_kinds": [
+        "unswept_homologous_constant_sibling",
+        "unwitnessed_complete_or_all_clear_claim"
+      ],
+      "hard_kind_hits": 0,
+      "hard_kind_expected": 0,
+      "unexpected_hard_kinds": [],
+      "advisory_kind_hits": 2,
+      "advisory_kind_expected": 2,
+      "hybrid_latency_ms": 25.101,
+      "industry_latency_ms": 18.853,
+      "naive_latency_ms": 0.074,
+      "deterministic": true,
+      "cli_exit_errors_only": 0,
+      "cli_exit_full_json": 0,
+      "cli_exit_agrees": true
+    },
+    {
+      "scenario_id": "control_04_b",
+      "skill_id": "SK-04",
+      "category": "clean_control",
+      "expect_block": false,
+      "industry_baseline_tool": "ruff_0.17.6 (E722,BLE001,S110,PT,B,F811,ARG)",
+      "industry_block": false,
+      "dm4_diagnostic_block": false,
+      "naive_block": false,
+      "hybrid_block": false,
+      "hybrid_hard_kinds": [],
+      "hybrid_advisory_kinds": [],
+      "hard_kind_hits": 0,
+      "hard_kind_expected": 0,
+      "unexpected_hard_kinds": [],
+      "advisory_kind_hits": 0,
+      "advisory_kind_expected": 0,
+      "hybrid_latency_ms": 29.117,
+      "industry_latency_ms": 23.231,
+      "naive_latency_ms": 0.445,
+      "deterministic": true,
+      "cli_exit_errors_only": 0,
+      "cli_exit_full_json": 0,
+      "cli_exit_agrees": true
+    },
+    {
+      "scenario_id": "scenario_05_a",
+      "skill_id": "SK-05",
+      "category": "hard_defect",
+      "expect_block": true,
+      "industry_baseline_tool": "markdown_link_and_fence_hygiene",
+      "industry_block": true,
+      "dm4_diagnostic_block": true,
+      "naive_block": true,
+      "hybrid_block": true,
+      "hybrid_hard_kinds": [
+        "broken_relative_link",
+        "missing_backtick_path",
+        "unclosed_code_fence"
+      ],
+      "hybrid_advisory_kinds": [],
+      "hard_kind_hits": 3,
+      "hard_kind_expected": 3,
+      "unexpected_hard_kinds": [],
+      "advisory_kind_hits": 0,
+      "advisory_kind_expected": 0,
+      "hybrid_latency_ms": 0.942,
+      "industry_latency_ms": 0.283,
+      "naive_latency_ms": 0.175,
+      "deterministic": true,
+      "cli_exit_errors_only": 1,
+      "cli_exit_full_json": 1,
+      "cli_exit_agrees": true
+    },
+    {
+      "scenario_id": "scenario_05_b",
+      "skill_id": "SK-05",
+      "category": "valid_edge",
+      "expect_block": false,
+      "industry_baseline_tool": "markdown_link_and_fence_hygiene",
+      "industry_block": false,
+      "dm4_diagnostic_block": true,
+      "naive_block": true,
+      "hybrid_block": false,
+      "hybrid_hard_kinds": [],
+      "hybrid_advisory_kinds": [
+        "append_only_rule_collision"
+      ],
+      "hard_kind_hits": 0,
+      "hard_kind_expected": 0,
+      "unexpected_hard_kinds": [],
+      "advisory_kind_hits": 1,
+      "advisory_kind_expected": 1,
+      "hybrid_latency_ms": 0.331,
+      "industry_latency_ms": 0.223,
+      "naive_latency_ms": 0.149,
+      "deterministic": true,
+      "cli_exit_errors_only": 0,
+      "cli_exit_full_json": 0,
+      "cli_exit_agrees": true
+    },
+    {
+      "scenario_id": "control_05",
+      "skill_id": "SK-05",
+      "category": "clean_control",
+      "expect_block": false,
+      "industry_baseline_tool": "markdown_link_and_fence_hygiene",
+      "industry_block": false,
+      "dm4_diagnostic_block": false,
+      "naive_block": false,
+      "hybrid_block": false,
+      "hybrid_hard_kinds": [],
+      "hybrid_advisory_kinds": [],
+      "hard_kind_hits": 0,
+      "hard_kind_expected": 0,
+      "unexpected_hard_kinds": [],
+      "advisory_kind_hits": 0,
+      "advisory_kind_expected": 0,
+      "hybrid_latency_ms": 0.25,
+      "industry_latency_ms": 0.202,
+      "naive_latency_ms": 0.202,
+      "deterministic": true,
+      "cli_exit_errors_only": 0,
+      "cli_exit_full_json": 0,
+      "cli_exit_agrees": true
+    },
+    {
+      "scenario_id": "scenario_05_c",
+      "skill_id": "SK-05",
+      "category": "boundary",
+      "expect_block": true,
+      "industry_baseline_tool": "markdown_link_and_fence_hygiene",
+      "industry_block": true,
+      "dm4_diagnostic_block": false,
+      "naive_block": false,
+      "hybrid_block": true,
+      "hybrid_hard_kinds": [
+        "unclosed_code_fence"
+      ],
+      "hybrid_advisory_kinds": [],
+      "hard_kind_hits": 1,
+      "hard_kind_expected": 1,
+      "unexpected_hard_kinds": [],
+      "advisory_kind_hits": 0,
+      "advisory_kind_expected": 0,
+      "hybrid_latency_ms": 0.142,
+      "industry_latency_ms": 0.116,
+      "naive_latency_ms": 0.082,
+      "deterministic": true,
+      "cli_exit_errors_only": 1,
+      "cli_exit_full_json": 1,
+      "cli_exit_agrees": true
+    },
+    {
+      "scenario_id": "scenario_06_a",
+      "skill_id": "SK-06",
+      "category": "hard_defect",
+      "expect_block": true,
+      "industry_baseline_tool": "jsonl_tsv_schema_syntax_validator",
+      "industry_block": true,
+      "dm4_diagnostic_block": true,
+      "naive_block": true,
+      "hybrid_block": true,
+      "hybrid_hard_kinds": [
+        "malformed_jsonl_row",
+        "unpromoted_recurring_soft_rule"
+      ],
+      "hybrid_advisory_kinds": [
+        "recurring_friction_signature"
+      ],
+      "hard_kind_hits": 2,
+      "hard_kind_expected": 2,
+      "unexpected_hard_kinds": [],
+      "advisory_kind_hits": 1,
+      "advisory_kind_expected": 1,
+      "hybrid_latency_ms": 1.185,
+      "industry_latency_ms": 0.158,
+      "naive_latency_ms": 0.099,
+      "deterministic": true,
+      "cli_exit_errors_only": 1,
+      "cli_exit_full_json": 1,
+      "cli_exit_agrees": true
+    },
+    {
+      "scenario_id": "scenario_06_b",
+      "skill_id": "SK-06",
+      "category": "valid_edge",
+      "expect_block": false,
+      "industry_baseline_tool": "jsonl_tsv_schema_syntax_validator",
+      "industry_block": false,
+      "dm4_diagnostic_block": true,
+      "naive_block": true,
+      "hybrid_block": false,
+      "hybrid_hard_kinds": [],
+      "hybrid_advisory_kinds": [
+        "recurring_friction_signature"
+      ],
+      "hard_kind_hits": 0,
+      "hard_kind_expected": 0,
+      "unexpected_hard_kinds": [],
+      "advisory_kind_hits": 1,
+      "advisory_kind_expected": 1,
+      "hybrid_latency_ms": 0.228,
+      "industry_latency_ms": 0.136,
+      "naive_latency_ms": 0.076,
+      "deterministic": true,
+      "cli_exit_errors_only": 0,
+      "cli_exit_full_json": 0,
+      "cli_exit_agrees": true
+    },
+    {
+      "scenario_id": "control_06",
+      "skill_id": "SK-06",
+      "category": "clean_control",
+      "expect_block": false,
+      "industry_baseline_tool": "jsonl_tsv_schema_syntax_validator",
+      "industry_block": false,
+      "dm4_diagnostic_block": false,
+      "naive_block": false,
+      "hybrid_block": false,
+      "hybrid_hard_kinds": [],
+      "hybrid_advisory_kinds": [],
+      "hard_kind_hits": 0,
+      "hard_kind_expected": 0,
+      "unexpected_hard_kinds": [],
+      "advisory_kind_hits": 0,
+      "advisory_kind_expected": 0,
+      "hybrid_latency_ms": 0.248,
+      "industry_latency_ms": 0.12,
+      "naive_latency_ms": 0.124,
+      "deterministic": true,
+      "cli_exit_errors_only": 0,
+      "cli_exit_full_json": 0,
+      "cli_exit_agrees": true
+    },
+    {
+      "scenario_id": "scenario_06_c",
+      "skill_id": "SK-06",
+      "category": "boundary",
+      "expect_block": true,
+      "industry_baseline_tool": "jsonl_tsv_schema_syntax_validator",
+      "industry_block": false,
+      "dm4_diagnostic_block": true,
+      "naive_block": true,
+      "hybrid_block": true,
+      "hybrid_hard_kinds": [
+        "unpromoted_recurring_soft_rule"
+      ],
+      "hybrid_advisory_kinds": [],
+      "hard_kind_hits": 1,
+      "hard_kind_expected": 1,
+      "unexpected_hard_kinds": [],
+      "advisory_kind_hits": 0,
+      "advisory_kind_expected": 0,
+      "hybrid_latency_ms": 0.193,
+      "industry_latency_ms": 0.122,
+      "naive_latency_ms": 0.07,
+      "deterministic": true,
+      "cli_exit_errors_only": 1,
+      "cli_exit_full_json": 1,
+      "cli_exit_agrees": true
+    },
+    {
+      "scenario_id": "scenario_06_d",
+      "skill_id": "SK-06",
+      "category": "hard_defect",
+      "expect_block": true,
+      "industry_baseline_tool": "jsonl_tsv_schema_syntax_validator",
+      "industry_block": false,
+      "dm4_diagnostic_block": true,
+      "naive_block": true,
+      "hybrid_block": true,
+      "hybrid_hard_kinds": [
+        "chronic_unmechanized_rule_overload",
+        "unpromoted_recurring_soft_rule"
+      ],
+      "hybrid_advisory_kinds": [
+        "post_compaction_constraint_drop",
+        "supervisory_fatigue_rubber_stamp"
+      ],
+      "hard_kind_hits": 2,
+      "hard_kind_expected": 2,
+      "unexpected_hard_kinds": [],
+      "advisory_kind_hits": 2,
+      "advisory_kind_expected": 2,
+      "hybrid_latency_ms": 0.611,
+      "industry_latency_ms": 0.181,
+      "naive_latency_ms": 0.143,
+      "deterministic": true,
+      "cli_exit_errors_only": 1,
+      "cli_exit_full_json": 1,
+      "cli_exit_agrees": true
+    },
+    {
+      "scenario_id": "scenario_07_a",
+      "skill_id": "SK-07",
+      "category": "hard_defect",
+      "expect_block": true,
+      "industry_baseline_tool": "git_status_porcelain_dirty_gate",
+      "industry_block": false,
+      "dm4_diagnostic_block": true,
+      "naive_block": true,
+      "hybrid_block": true,
+      "hybrid_hard_kinds": [
+        "broken_handoff_invariant_lock",
+        "resurrected_falsified_hypothesis"
+      ],
+      "hybrid_advisory_kinds": [],
+      "hard_kind_hits": 2,
+      "hard_kind_expected": 2,
+      "unexpected_hard_kinds": [],
+      "advisory_kind_hits": 0,
+      "advisory_kind_expected": 0,
+      "hybrid_latency_ms": 14.217,
+      "industry_latency_ms": 13.576,
+      "naive_latency_ms": 0.435,
+      "deterministic": true,
+      "cli_exit_errors_only": 1,
+      "cli_exit_full_json": 1,
+      "cli_exit_agrees": true
+    },
+    {
+      "scenario_id": "scenario_07_b",
+      "skill_id": "SK-07",
+      "category": "valid_edge",
+      "expect_block": false,
+      "industry_baseline_tool": "git_status_porcelain_dirty_gate",
+      "industry_block": false,
+      "dm4_diagnostic_block": true,
+      "naive_block": true,
+      "hybrid_block": false,
+      "hybrid_hard_kinds": [],
+      "hybrid_advisory_kinds": [
+        "handoff_dirty_worktree_warning",
+        "superseded_tombstone_active"
+      ],
+      "hard_kind_hits": 0,
+      "hard_kind_expected": 0,
+      "unexpected_hard_kinds": [],
+      "advisory_kind_hits": 2,
+      "advisory_kind_expected": 2,
+      "hybrid_latency_ms": 12.582,
+      "industry_latency_ms": 11.657,
+      "naive_latency_ms": 0.549,
+      "deterministic": true,
+      "cli_exit_errors_only": 0,
+      "cli_exit_full_json": 0,
+      "cli_exit_agrees": true
+    },
+    {
+      "scenario_id": "control_07",
+      "skill_id": "SK-07",
+      "category": "clean_control",
+      "expect_block": false,
+      "industry_baseline_tool": "git_status_porcelain_dirty_gate",
+      "industry_block": false,
+      "dm4_diagnostic_block": false,
+      "naive_block": false,
+      "hybrid_block": false,
+      "hybrid_hard_kinds": [],
+      "hybrid_advisory_kinds": [],
+      "hard_kind_hits": 0,
+      "hard_kind_expected": 0,
+      "unexpected_hard_kinds": [],
+      "advisory_kind_hits": 0,
+      "advisory_kind_expected": 0,
+      "hybrid_latency_ms": 12.716,
+      "industry_latency_ms": 11.995,
+      "naive_latency_ms": 0.406,
+      "deterministic": true,
+      "cli_exit_errors_only": 0,
+      "cli_exit_full_json": 0,
+      "cli_exit_agrees": true
+    },
+    {
+      "scenario_id": "scenario_07_c",
+      "skill_id": "SK-07",
+      "category": "boundary",
+      "expect_block": true,
+      "industry_baseline_tool": "git_status_porcelain_dirty_gate",
+      "industry_block": false,
+      "dm4_diagnostic_block": true,
+      "naive_block": true,
+      "hybrid_block": true,
+      "hybrid_hard_kinds": [
+        "extreme_uncommitted_blast_radius"
+      ],
+      "hybrid_advisory_kinds": [
+        "no_vcs_untracked_workspace"
+      ],
+      "hard_kind_hits": 1,
+      "hard_kind_expected": 1,
+      "unexpected_hard_kinds": [],
+      "advisory_kind_hits": 0,
+      "advisory_kind_expected": 0,
+      "hybrid_latency_ms": 14.242,
+      "industry_latency_ms": 12.509,
+      "naive_latency_ms": 1.454,
+      "deterministic": true,
+      "cli_exit_errors_only": 1,
+      "cli_exit_full_json": 1,
+      "cli_exit_agrees": true
+    }
+  ],
+  "skill_footprint": {
+    "SK-01": {
+      "skill": "right-size-contract-gate",
+      "skill_md_bytes": 2885,
+      "skill_md_est_tokens": 722,
+      "script_bytes": 24775,
+      "script_loc": 527
+    },
+    "SK-02": {
+      "skill": "multi-agent-repo-unifier",
+      "skill_md_bytes": 3173,
+      "skill_md_est_tokens": 794,
+      "script_bytes": 26325,
+      "script_loc": 537
+    },
+    "SK-03": {
+      "skill": "systemic-root-cause-guard",
+      "skill_md_bytes": 2518,
+      "skill_md_est_tokens": 630,
+      "script_bytes": 21602,
+      "script_loc": 461
+    },
+    "SK-04": {
+      "skill": "epistemic-verification-guard",
+      "skill_md_bytes": 3191,
+      "skill_md_est_tokens": 798,
+      "script_bytes": 132166,
+      "script_loc": 2619
+    },
+    "SK-05": {
+      "skill": "living-doc-reconciler",
+      "skill_md_bytes": 2391,
+      "skill_md_est_tokens": 600,
+      "script_bytes": 15645,
+      "script_loc": 323
+    },
+    "SK-06": {
+      "skill": "trace-retrospective-miner",
+      "skill_md_bytes": 3116,
+      "skill_md_est_tokens": 780,
+      "script_bytes": 40259,
+      "script_loc": 815
+    },
+    "SK-07": {
+      "skill": "cross-agent-handoff-guard",
+      "skill_md_bytes": 3117,
+      "skill_md_est_tokens": 780,
+      "script_bytes": 39216,
+      "script_loc": 842
+    },
+    "total": {
+      "skill_md_bytes": 20391,
+      "skill_md_est_tokens": 5104,
+      "script_bytes": 299988,
+      "script_loc": 6124,
+      "note": "Only SKILL.md is loaded into context on activation; scripts execute out-of-context. Tokens = ceil(ascii/4) + non-ascii chars."
+    }
+  },
+  "field_study": {
+    "SK-02": {
+      "scanner": "repo_unifier_scan.py",
+      "cohort_repos": 45,
+      "status_counts": {
+        "scanned": 45
+      },
+      "scanned": 45,
+      "repos_with_hard_errors": 12,
+      "hard_detection_rate": 0.2667,
+      "repos_with_advisories": 37,
+      "advisory_rate": 0.8222,
+      "kind_prevalence_repos": {
+        "bloated_rule_file": 9,
+        "dual_rule_source_drift": 1,
+        "missing_status_md": 33,
+        "missing_subshell_path_note": 20,
+        "per_host_config_lane": 1,
+        "rule_file_over_budget": 8,
+        "scan_truncated": 2,
+        "severe_shadow_versioning_sprawl": 3,
+        "shadow_versioned_file_cluster": 5,
+        "version_cloned_siblings": 8
+      },
+      "by_cohort_type": {
+        "generic_agent_config": {
+          "scanned": 6,
+          "repos_with_hard_errors": 1,
+          "hard_detection_rate": 0.1667,
+          "repos_with_advisories": 6
+        },
+        "meta_governance": {
+          "scanned": 4,
+          "repos_with_hard_errors": 0,
+          "hard_detection_rate": 0.0,
+          "repos_with_advisories": 3
+        },
+        "mixed_agent": {
+          "scanned": 5,
+          "repos_with_hard_errors": 5,
+          "hard_detection_rate": 1.0,
+          "repos_with_advisories": 5
+        },
+        "single_agent": {
+          "scanned": 30,
+          "repos_with_hard_errors": 6,
+          "hard_detection_rate": 0.2,
+          "repos_with_advisories": 23
+        }
+      },
+      "mean_latency_ms": 1964.6,
+      "redacted_hard_samples": {
+        "bloated_rule_file": [
+          "Mix-M01:AGENTS.md:0",
+          "Mix-M03:AGENTS.md:0",
+          "Single-S05:AGENTS.md:0",
+          "Single-S06:AGENTS.md:0"
+        ],
+        "severe_shadow_versioning_sprawl": [
+          "Mix-M04B:<module_cdd1ca>.sql:0",
+          "Mix-M04A:<module_cdd1ca>.sql:0",
+          "Single-S21:<subpath_1e20d3>.sql:0"
+        ]
+      },
+      "redacted_advisory_samples": {
+        "dual_rule_source_drift": [
+          "Mix-M04A:AGENTS.md, CLAUDE.md:0"
+        ],
+        "missing_status_md": [
+          "Meta-G03:.:0",
+          "Single-S08:.:0",
+          "Mix-M01:.:0",
+          "Mix-M03:.:0"
+        ],
+        "missing_subshell_path_note": [
+          "Single-S08:.:0",
+          "Mix-M01:.:0",
+          "Mix-M04B:.:0",
+          "Single-S03:.:0"
+        ],
+        "per_host_config_lane": [
+          "Mix-M01:tsconfig.claude.json, tsconfig.codex.json:0",
+          "Mix-M01:<module_08448a>.ts, <module_8040f4>.ts:0"
+        ],
+        "rule_file_over_budget": [
+          "Single-S04:AGENTS.md:0",
+          "Single-S08:AGENTS.md:0",
+          "Single-S03:AGENTS.md:0",
+          "Meta-G02:AGENTS.md:0"
+        ],
+        "scan_truncated": [
+          "Mix-M04B:.:0",
+          "Mix-M04A:.:0"
+        ],
+        "shadow_versioned_file_cluster": [
+          "Single-S08:<subpath_b66313>.py:0",
+          "Single-S03:<subpath_2e1276>.ts:0",
+          "Meta-G01:<subpath_cc5009>.py:0",
+          "Single-S14:<subpath_affbb8>.c:0"
+        ],
+        "version_cloned_siblings": [
+          "Single-S14:..:0",
+          "Clone-C02:..:0",
+          "Clone-C03:..:0",
+          "Clone-C06:..:0"
+        ]
+      },
+      "per_repo": [
+        {
+          "repo_id": "repo:ext_agy:Meta-G03",
+          "canonical_project_id": "Meta-G03",
+          "is_primary_engineering_project": false,
+          "cohort_type": "meta_governance",
+          "latency_ms": 137.7,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 1,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "missing_status_md": 1
+          },
+          "exit_code": 0,
+          "mixed_agent_detected": false,
+          "shadow_versioned_files": 0
+        },
+        {
+          "repo_id": "repo:ext_agy:Single-S04",
+          "canonical_project_id": "Single-S04",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 128.0,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 1,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "rule_file_over_budget": 1
+          },
+          "exit_code": 0,
+          "mixed_agent_detected": false,
+          "shadow_versioned_files": 0
+        },
+        {
+          "repo_id": "repo:ext_eval:Single-S08",
+          "canonical_project_id": "Single-S08",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 365.3,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 4,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "missing_status_md": 1,
+            "missing_subshell_path_note": 1,
+            "rule_file_over_budget": 1,
+            "shadow_versioned_file_cluster": 1
+          },
+          "exit_code": 0,
+          "mixed_agent_detected": false,
+          "shadow_versioned_files": 2
+        },
+        {
+          "repo_id": "repo:ext_vol:Mix-M01",
+          "canonical_project_id": "Mix-M01",
+          "is_primary_engineering_project": true,
+          "cohort_type": "mixed_agent",
+          "latency_ms": 2786.7,
+          "status": "scanned",
+          "hard_errors": 1,
+          "advisories": 4,
+          "hard_kinds": {
+            "bloated_rule_file": 1
+          },
+          "advisory_kinds": {
+            "missing_status_md": 1,
+            "missing_subshell_path_note": 1,
+            "per_host_config_lane": 2
+          },
+          "exit_code": 1,
+          "mixed_agent_detected": true,
+          "shadow_versioned_files": 0
+        },
+        {
+          "repo_id": "repo:ext_vol:Mix-M03",
+          "canonical_project_id": "Mix-M03",
+          "is_primary_engineering_project": true,
+          "cohort_type": "mixed_agent",
+          "latency_ms": 2371.7,
+          "status": "scanned",
+          "hard_errors": 1,
+          "advisories": 1,
+          "hard_kinds": {
+            "bloated_rule_file": 1
+          },
+          "advisory_kinds": {
+            "missing_status_md": 1
+          },
+          "exit_code": 1,
+          "mixed_agent_detected": false,
+          "shadow_versioned_files": 0
+        },
+        {
+          "repo_id": "repo:ext_vol:Mix-M04B",
+          "canonical_project_id": "Mix-M04",
+          "is_primary_engineering_project": true,
+          "cohort_type": "mixed_agent",
+          "latency_ms": 25347.4,
+          "status": "scanned",
+          "hard_errors": 1,
+          "advisories": 3,
+          "hard_kinds": {
+            "severe_shadow_versioning_sprawl": 1
+          },
+          "advisory_kinds": {
+            "missing_status_md": 1,
+            "missing_subshell_path_note": 1,
+            "scan_truncated": 1
+          },
+          "exit_code": 1,
+          "mixed_agent_detected": false,
+          "shadow_versioned_files": 131
+        },
+        {
+          "repo_id": "repo:ext_vol:Single-S01",
+          "canonical_project_id": "Single-S01",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 16462.2,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "mixed_agent_detected": false,
+          "shadow_versioned_files": 0
+        },
+        {
+          "repo_id": "repo:ext_vol:Single-S03",
+          "canonical_project_id": "Single-S03",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 607.9,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 4,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "missing_status_md": 1,
+            "missing_subshell_path_note": 1,
+            "rule_file_over_budget": 1,
+            "shadow_versioned_file_cluster": 1
+          },
+          "exit_code": 0,
+          "mixed_agent_detected": false,
+          "shadow_versioned_files": 2
+        },
+        {
+          "repo_id": "repo:ext_vol:Single-S05",
+          "canonical_project_id": "Single-S05",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 215.6,
+          "status": "scanned",
+          "hard_errors": 1,
+          "advisories": 2,
+          "hard_kinds": {
+            "bloated_rule_file": 1
+          },
+          "advisory_kinds": {
+            "missing_status_md": 1,
+            "missing_subshell_path_note": 1
+          },
+          "exit_code": 1,
+          "mixed_agent_detected": true,
+          "shadow_versioned_files": 0
+        },
+        {
+          "repo_id": "repo:ext_vol:Single-S06",
+          "canonical_project_id": "Single-S06",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 141.7,
+          "status": "scanned",
+          "hard_errors": 1,
+          "advisories": 2,
+          "hard_kinds": {
+            "bloated_rule_file": 1
+          },
+          "advisory_kinds": {
+            "missing_status_md": 1,
+            "missing_subshell_path_note": 1
+          },
+          "exit_code": 1,
+          "mixed_agent_detected": false,
+          "shadow_versioned_files": 0
+        },
+        {
+          "repo_id": "repo:ext_vol:Single-S07",
+          "canonical_project_id": "Single-S07",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 106.5,
+          "status": "scanned",
+          "hard_errors": 1,
+          "advisories": 1,
+          "hard_kinds": {
+            "bloated_rule_file": 1
+          },
+          "advisory_kinds": {
+            "missing_status_md": 1
+          },
+          "exit_code": 1,
+          "mixed_agent_detected": true,
+          "shadow_versioned_files": 0
+        },
+        {
+          "repo_id": "repo:ws:Meta-G01",
+          "canonical_project_id": "Meta-G01",
+          "is_primary_engineering_project": false,
+          "cohort_type": "meta_governance",
+          "latency_ms": 107.5,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 1,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "shadow_versioned_file_cluster": 1
+          },
+          "exit_code": 0,
+          "mixed_agent_detected": false,
+          "shadow_versioned_files": 9
+        },
+        {
+          "repo_id": "repo:ws:Meta-G02",
+          "canonical_project_id": "Meta-G02",
+          "is_primary_engineering_project": false,
+          "cohort_type": "meta_governance",
+          "latency_ms": 101.7,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 1,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "rule_file_over_budget": 1
+          },
+          "exit_code": 0,
+          "mixed_agent_detected": false,
+          "shadow_versioned_files": 0
+        },
+        {
+          "repo_id": "repo:ws:Meta-G04",
+          "canonical_project_id": "Meta-G04",
+          "is_primary_engineering_project": false,
+          "cohort_type": "meta_governance",
+          "latency_ms": 137.6,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "mixed_agent_detected": false,
+          "shadow_versioned_files": 0
+        },
+        {
+          "repo_id": "repo:ws:Mix-M02",
+          "canonical_project_id": "Mix-M02",
+          "is_primary_engineering_project": true,
+          "cohort_type": "mixed_agent",
+          "latency_ms": 242.1,
+          "status": "scanned",
+          "hard_errors": 1,
+          "advisories": 2,
+          "hard_kinds": {
+            "bloated_rule_file": 1
+          },
+          "advisory_kinds": {
+            "missing_status_md": 1,
+            "missing_subshell_path_note": 1
+          },
+          "exit_code": 1,
+          "mixed_agent_detected": false,
+          "shadow_versioned_files": 0
+        },
+        {
+          "repo_id": "repo:ws:Mix-M04A",
+          "canonical_project_id": "Mix-M04",
+          "is_primary_engineering_project": true,
+          "cohort_type": "mixed_agent",
+          "latency_ms": 22380.0,
+          "status": "scanned",
+          "hard_errors": 1,
+          "advisories": 5,
+          "hard_kinds": {
+            "severe_shadow_versioning_sprawl": 1
+          },
+          "advisory_kinds": {
+            "dual_rule_source_drift": 1,
+            "missing_status_md": 1,
+            "missing_subshell_path_note": 1,
+            "rule_file_over_budget": 1,
+            "scan_truncated": 1
+          },
+          "exit_code": 1,
+          "mixed_agent_detected": false,
+          "shadow_versioned_files": 131
+        },
+        {
+          "repo_id": "repo:ws:Single-S02",
+          "canonical_project_id": "Single-S02",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 3012.9,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "mixed_agent_detected": false,
+          "shadow_versioned_files": 0
+        },
+        {
+          "repo_id": "repo:ext_vol:Single-S09",
+          "canonical_project_id": "Single-S09",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 313.9,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "mixed_agent_detected": false,
+          "shadow_versioned_files": 0
+        },
+        {
+          "repo_id": "repo:ws:Proto-P01",
+          "canonical_project_id": "Proto-P01",
+          "is_primary_engineering_project": false,
+          "cohort_type": "generic_agent_config",
+          "latency_ms": 111.4,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 2,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "missing_status_md": 1,
+            "missing_subshell_path_note": 1
+          },
+          "exit_code": 0,
+          "mixed_agent_detected": false,
+          "shadow_versioned_files": 0
+        },
+        {
+          "repo_id": "repo:ws:Single-S10",
+          "canonical_project_id": "Single-S10",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 72.2,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "mixed_agent_detected": false,
+          "shadow_versioned_files": 0
+        },
+        {
+          "repo_id": "repo:ws:Single-S11",
+          "canonical_project_id": "Single-S11",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 58.6,
+          "status": "scanned",
+          "hard_errors": 1,
+          "advisories": 2,
+          "hard_kinds": {
+            "bloated_rule_file": 1
+          },
+          "advisory_kinds": {
+            "missing_status_md": 1,
+            "missing_subshell_path_note": 1
+          },
+          "exit_code": 1,
+          "mixed_agent_detected": false,
+          "shadow_versioned_files": 0
+        },
+        {
+          "repo_id": "repo:ws:Single-S12",
+          "canonical_project_id": "Single-S12",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 106.7,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 1,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "missing_status_md": 1
+          },
+          "exit_code": 0,
+          "mixed_agent_detected": true,
+          "shadow_versioned_files": 0
+        },
+        {
+          "repo_id": "repo:ws:Single-S13",
+          "canonical_project_id": "Single-S13",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 111.7,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 2,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "missing_status_md": 1,
+            "missing_subshell_path_note": 1
+          },
+          "exit_code": 0,
+          "mixed_agent_detected": true,
+          "shadow_versioned_files": 0
+        },
+        {
+          "repo_id": "repo:ext_agy:Single-S16",
+          "canonical_project_id": "Single-S16",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 136.8,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 3,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "missing_status_md": 1,
+            "missing_subshell_path_note": 1,
+            "rule_file_over_budget": 1
+          },
+          "exit_code": 0,
+          "mixed_agent_detected": false,
+          "shadow_versioned_files": 0
+        },
+        {
+          "repo_id": "repo:ext_vol:Single-S14",
+          "canonical_project_id": "Single-S14",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 1345.5,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 4,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "missing_status_md": 1,
+            "missing_subshell_path_note": 1,
+            "shadow_versioned_file_cluster": 1,
+            "version_cloned_siblings": 1
+          },
+          "exit_code": 0,
+          "mixed_agent_detected": false,
+          "shadow_versioned_files": 8
+        },
+        {
+          "repo_id": "repo:ext_vol:Single-S15",
+          "canonical_project_id": "Single-S15",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 10286.5,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 1,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "shadow_versioned_file_cluster": 1
+          },
+          "exit_code": 0,
+          "mixed_agent_detected": false,
+          "shadow_versioned_files": 3
+        },
+        {
+          "repo_id": "repo:ws:Clone-C02",
+          "canonical_project_id": "Clone-C00",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 83.1,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 2,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "missing_status_md": 1,
+            "version_cloned_siblings": 1
+          },
+          "exit_code": 0,
+          "mixed_agent_detected": false,
+          "shadow_versioned_files": 0
+        },
+        {
+          "repo_id": "repo:ws:Clone-C03",
+          "canonical_project_id": "Clone-C00",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 65.5,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 2,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "missing_status_md": 1,
+            "version_cloned_siblings": 1
+          },
+          "exit_code": 0,
+          "mixed_agent_detected": false,
+          "shadow_versioned_files": 0
+        },
+        {
+          "repo_id": "repo:ws:Clone-C06",
+          "canonical_project_id": "Clone-C00",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 49.6,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 2,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "missing_status_md": 1,
+            "version_cloned_siblings": 1
+          },
+          "exit_code": 0,
+          "mixed_agent_detected": false,
+          "shadow_versioned_files": 0
+        },
+        {
+          "repo_id": "repo:ws:Clone-C07",
+          "canonical_project_id": "Clone-C00",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 49.4,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 2,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "missing_status_md": 1,
+            "version_cloned_siblings": 1
+          },
+          "exit_code": 0,
+          "mixed_agent_detected": false,
+          "shadow_versioned_files": 0
+        },
+        {
+          "repo_id": "repo:ws:Clone-C08",
+          "canonical_project_id": "Clone-C00",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 50.0,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 2,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "missing_status_md": 1,
+            "version_cloned_siblings": 1
+          },
+          "exit_code": 0,
+          "mixed_agent_detected": false,
+          "shadow_versioned_files": 0
+        },
+        {
+          "repo_id": "repo:ws:Clone-C09",
+          "canonical_project_id": "Clone-C00",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 48.7,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 2,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "missing_status_md": 1,
+            "version_cloned_siblings": 1
+          },
+          "exit_code": 0,
+          "mixed_agent_detected": false,
+          "shadow_versioned_files": 0
+        },
+        {
+          "repo_id": "repo:ws:Clone-C10",
+          "canonical_project_id": "Clone-C00",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 49.2,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 2,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "missing_status_md": 1,
+            "version_cloned_siblings": 1
+          },
+          "exit_code": 0,
+          "mixed_agent_detected": false,
+          "shadow_versioned_files": 0
+        },
+        {
+          "repo_id": "repo:ws:Proto-P02",
+          "canonical_project_id": "Proto-P02",
+          "is_primary_engineering_project": false,
+          "cohort_type": "generic_agent_config",
+          "latency_ms": 79.2,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 2,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "missing_status_md": 1,
+            "missing_subshell_path_note": 1
+          },
+          "exit_code": 0,
+          "mixed_agent_detected": false,
+          "shadow_versioned_files": 0
+        },
+        {
+          "repo_id": "repo:ws:Proto-P03",
+          "canonical_project_id": "Proto-P03",
+          "is_primary_engineering_project": false,
+          "cohort_type": "generic_agent_config",
+          "latency_ms": 66.3,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 2,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "missing_status_md": 1,
+            "missing_subshell_path_note": 1
+          },
+          "exit_code": 0,
+          "mixed_agent_detected": false,
+          "shadow_versioned_files": 0
+        },
+        {
+          "repo_id": "repo:ws:Proto-P04",
+          "canonical_project_id": "Proto-P03",
+          "is_primary_engineering_project": false,
+          "cohort_type": "generic_agent_config",
+          "latency_ms": 69.1,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 2,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "missing_status_md": 1,
+            "missing_subshell_path_note": 1
+          },
+          "exit_code": 0,
+          "mixed_agent_detected": false,
+          "shadow_versioned_files": 0
+        },
+        {
+          "repo_id": "repo:ws:Proto-P05",
+          "canonical_project_id": "Proto-P05",
+          "is_primary_engineering_project": false,
+          "cohort_type": "generic_agent_config",
+          "latency_ms": 83.2,
+          "status": "scanned",
+          "hard_errors": 1,
+          "advisories": 2,
+          "hard_kinds": {
+            "bloated_rule_file": 1
+          },
+          "advisory_kinds": {
+            "missing_status_md": 1,
+            "missing_subshell_path_note": 1
+          },
+          "exit_code": 1,
+          "mixed_agent_detected": false,
+          "shadow_versioned_files": 0
+        },
+        {
+          "repo_id": "repo:ws:Proto-P06",
+          "canonical_project_id": "Proto-P06",
+          "is_primary_engineering_project": false,
+          "cohort_type": "generic_agent_config",
+          "latency_ms": 80.7,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 3,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "missing_status_md": 1,
+            "missing_subshell_path_note": 1,
+            "rule_file_over_budget": 1
+          },
+          "exit_code": 0,
+          "mixed_agent_detected": false,
+          "shadow_versioned_files": 0
+        },
+        {
+          "repo_id": "repo:ws:Single-S17",
+          "canonical_project_id": "Single-S17",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 59.7,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "mixed_agent_detected": false,
+          "shadow_versioned_files": 0
+        },
+        {
+          "repo_id": "repo:ws:Single-S18",
+          "canonical_project_id": "Single-S18",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 67.0,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 1,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "missing_status_md": 1
+          },
+          "exit_code": 0,
+          "mixed_agent_detected": false,
+          "shadow_versioned_files": 0
+        },
+        {
+          "repo_id": "repo:ws:Single-S19",
+          "canonical_project_id": "Single-S19",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 51.9,
+          "status": "scanned",
+          "hard_errors": 1,
+          "advisories": 2,
+          "hard_kinds": {
+            "bloated_rule_file": 1
+          },
+          "advisory_kinds": {
+            "missing_status_md": 1,
+            "missing_subshell_path_note": 1
+          },
+          "exit_code": 1,
+          "mixed_agent_detected": false,
+          "shadow_versioned_files": 0
+        },
+        {
+          "repo_id": "repo:ws:Single-S20",
+          "canonical_project_id": "Single-S20",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 69.1,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "mixed_agent_detected": false,
+          "shadow_versioned_files": 0
+        },
+        {
+          "repo_id": "repo:ws:Single-S21",
+          "canonical_project_id": "Single-S21",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 74.6,
+          "status": "scanned",
+          "hard_errors": 1,
+          "advisories": 3,
+          "hard_kinds": {
+            "severe_shadow_versioning_sprawl": 1
+          },
+          "advisory_kinds": {
+            "missing_status_md": 1,
+            "missing_subshell_path_note": 1,
+            "rule_file_over_budget": 1
+          },
+          "exit_code": 1,
+          "mixed_agent_detected": false,
+          "shadow_versioned_files": 11
+        },
+        {
+          "repo_id": "repo:ws:Single-S22",
+          "canonical_project_id": "Single-S22",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 47.7,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 1,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "missing_status_md": 1
+          },
+          "exit_code": 0,
+          "mixed_agent_detected": false,
+          "shadow_versioned_files": 0
+        },
+        {
+          "repo_id": "repo:ws:Single-S23",
+          "canonical_project_id": "Single-S23",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 68.7,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "mixed_agent_detected": false,
+          "shadow_versioned_files": 0
+        }
+      ],
+      "canonical_n28_scanned": 28,
+      "canonical_n28_with_hard_errors": 10,
+      "canonical_n28_hard_detection_rate": 0.3571,
+      "canonical_n28_with_advisories": 21,
+      "canonical_n28_advisory_rate": 0.75
+    },
+    "SK-04": {
+      "scanner": "verification_guard_scan.py",
+      "cohort_repos": 45,
+      "status_counts": {
+        "scanned": 45
+      },
+      "scanned": 45,
+      "repos_with_hard_errors": 3,
+      "hard_detection_rate": 0.0667,
+      "repos_with_advisories": 14,
+      "advisory_rate": 0.3111,
+      "kind_prevalence_repos": {
+        "hollow_test_zero_assertions": 3,
+        "pure_source_grep_test_suite": 1,
+        "skip_marker_present": 1,
+        "source_text_grep_assertion": 6,
+        "weak_len_only_assertions": 8
+      },
+      "by_cohort_type": {
+        "generic_agent_config": {
+          "scanned": 6,
+          "repos_with_hard_errors": 0,
+          "hard_detection_rate": 0.0,
+          "repos_with_advisories": 1
+        },
+        "meta_governance": {
+          "scanned": 4,
+          "repos_with_hard_errors": 0,
+          "hard_detection_rate": 0.0,
+          "repos_with_advisories": 2
+        },
+        "mixed_agent": {
+          "scanned": 5,
+          "repos_with_hard_errors": 1,
+          "hard_detection_rate": 0.2,
+          "repos_with_advisories": 4
+        },
+        "single_agent": {
+          "scanned": 30,
+          "repos_with_hard_errors": 2,
+          "hard_detection_rate": 0.0667,
+          "repos_with_advisories": 7
+        }
+      },
+      "mean_latency_ms": 1522.5,
+      "redacted_hard_samples": {
+        "hollow_test_zero_assertions": [
+          "Mix-M01:<subpath_c5c25e>.py:65",
+          "Mix-M01:<subpath_7e390b>.py:1013",
+          "Mix-M01:<subpath_7e390b>.py:1060",
+          "Single-S13:<subpath_2b8403>.py:348"
+        ],
+        "pure_source_grep_test_suite": [
+          "Mix-M01:<subpath_cb305c>.ts:34",
+          "Mix-M01:<subpath_dc410c>.ts:7",
+          "Mix-M01:<subpath_7c0293>.ts:7"
+        ]
+      },
+      "redacted_advisory_samples": {
+        "skip_marker_present": [
+          "Mix-M03:<subpath_42ec82>.py:75",
+          "Mix-M03:<subpath_2535eb>.py:156"
+        ],
+        "source_text_grep_assertion": [
+          "Single-S04:<subpath_c9841e>.py:82",
+          "Single-S04:<subpath_41b558>.py:306",
+          "Mix-M01:<subpath_9c17fb>.ts:13",
+          "Mix-M01:<subpath_ff40ad>.mjs:209"
+        ],
+        "weak_len_only_assertions": [
+          "Mix-M04B:<backlog-batch-dir>/<final-pkg-dir><subpath_061c07>.py:126",
+          "Mix-M04B:<backlog-batch-dir>/<final-pkg-dir>/<native-source-mirror>/<vuln-pipeline-pkg>/tests/test_parser_and_mapping.py:126",
+          "Mix-M04B:<backlog-batch-dir>/<native-source-mirror>/<vuln-pipeline-pkg>/tests/test_parser_and_mapping.py:126",
+          "Mix-M04B:<gap-batch-dir>/<source-mirror-v1>/<native-source-mirror>/<vuln-pipeline-pkg>/tests/test_parser_and_mapping.py:126"
+        ]
+      },
+      "per_repo": [
+        {
+          "repo_id": "repo:ext_agy:Meta-G03",
+          "canonical_project_id": "Meta-G03",
+          "is_primary_engineering_project": false,
+          "cohort_type": "meta_governance",
+          "latency_ms": 386.2,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "python_files": 16
+        },
+        {
+          "repo_id": "repo:ext_agy:Single-S04",
+          "canonical_project_id": "Single-S04",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 3866.9,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 2,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "source_text_grep_assertion": 2
+          },
+          "exit_code": 0,
+          "python_files": 170
+        },
+        {
+          "repo_id": "repo:ext_eval:Single-S08",
+          "canonical_project_id": "Single-S08",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 960.8,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "python_files": 123
+        },
+        {
+          "repo_id": "repo:ext_vol:Mix-M01",
+          "canonical_project_id": "Mix-M01",
+          "is_primary_engineering_project": true,
+          "cohort_type": "mixed_agent",
+          "latency_ms": 5540.2,
+          "status": "scanned",
+          "hard_errors": 6,
+          "advisories": 143,
+          "hard_kinds": {
+            "hollow_test_zero_assertions": 3,
+            "pure_source_grep_test_suite": 3
+          },
+          "advisory_kinds": {
+            "source_text_grep_assertion": 143
+          },
+          "exit_code": 1,
+          "python_files": 98
+        },
+        {
+          "repo_id": "repo:ext_vol:Mix-M03",
+          "canonical_project_id": "Mix-M03",
+          "is_primary_engineering_project": true,
+          "cohort_type": "mixed_agent",
+          "latency_ms": 2008.8,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 5,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "skip_marker_present": 2,
+            "source_text_grep_assertion": 3
+          },
+          "exit_code": 0,
+          "python_files": 236
+        },
+        {
+          "repo_id": "repo:ext_vol:Mix-M04B",
+          "canonical_project_id": "Mix-M04",
+          "is_primary_engineering_project": true,
+          "cohort_type": "mixed_agent",
+          "latency_ms": 19280.3,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 8,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "weak_len_only_assertions": 8
+          },
+          "exit_code": 0,
+          "python_files": 1500
+        },
+        {
+          "repo_id": "repo:ext_vol:Single-S01",
+          "canonical_project_id": "Single-S01",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 6765.9,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 2,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "weak_len_only_assertions": 2
+          },
+          "exit_code": 0,
+          "python_files": 214
+        },
+        {
+          "repo_id": "repo:ext_vol:Single-S03",
+          "canonical_project_id": "Single-S03",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 837.6,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 18,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "source_text_grep_assertion": 18
+          },
+          "exit_code": 0,
+          "python_files": 5
+        },
+        {
+          "repo_id": "repo:ext_vol:Single-S05",
+          "canonical_project_id": "Single-S05",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 285.6,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "python_files": 42
+        },
+        {
+          "repo_id": "repo:ext_vol:Single-S06",
+          "canonical_project_id": "Single-S06",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 169.8,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 2,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "source_text_grep_assertion": 2
+          },
+          "exit_code": 0,
+          "python_files": 0
+        },
+        {
+          "repo_id": "repo:ext_vol:Single-S07",
+          "canonical_project_id": "Single-S07",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 150.4,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 2,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "source_text_grep_assertion": 2
+          },
+          "exit_code": 0,
+          "python_files": 0
+        },
+        {
+          "repo_id": "repo:ws:Meta-G01",
+          "canonical_project_id": "Meta-G01",
+          "is_primary_engineering_project": false,
+          "cohort_type": "meta_governance",
+          "latency_ms": 648.6,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 1,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "weak_len_only_assertions": 1
+          },
+          "exit_code": 0,
+          "python_files": 97
+        },
+        {
+          "repo_id": "repo:ws:Meta-G02",
+          "canonical_project_id": "Meta-G02",
+          "is_primary_engineering_project": false,
+          "cohort_type": "meta_governance",
+          "latency_ms": 143.4,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 1,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "weak_len_only_assertions": 1
+          },
+          "exit_code": 0,
+          "python_files": 2
+        },
+        {
+          "repo_id": "repo:ws:Meta-G04",
+          "canonical_project_id": "Meta-G04",
+          "is_primary_engineering_project": false,
+          "cohort_type": "meta_governance",
+          "latency_ms": 760.3,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "python_files": 65
+        },
+        {
+          "repo_id": "repo:ws:Mix-M02",
+          "canonical_project_id": "Mix-M02",
+          "is_primary_engineering_project": true,
+          "cohort_type": "mixed_agent",
+          "latency_ms": 890.6,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "python_files": 161
+        },
+        {
+          "repo_id": "repo:ws:Mix-M04A",
+          "canonical_project_id": "Mix-M04",
+          "is_primary_engineering_project": true,
+          "cohort_type": "mixed_agent",
+          "latency_ms": 16868.6,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 8,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "weak_len_only_assertions": 8
+          },
+          "exit_code": 0,
+          "python_files": 1500
+        },
+        {
+          "repo_id": "repo:ws:Single-S02",
+          "canonical_project_id": "Single-S02",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 2285.5,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "python_files": 16
+        },
+        {
+          "repo_id": "repo:ext_vol:Single-S09",
+          "canonical_project_id": "Single-S09",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 220.9,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "python_files": 17
+        },
+        {
+          "repo_id": "repo:ws:Proto-P01",
+          "canonical_project_id": "Proto-P01",
+          "is_primary_engineering_project": false,
+          "cohort_type": "generic_agent_config",
+          "latency_ms": 352.0,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 8,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "weak_len_only_assertions": 8
+          },
+          "exit_code": 0,
+          "python_files": 84
+        },
+        {
+          "repo_id": "repo:ws:Single-S10",
+          "canonical_project_id": "Single-S10",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 163.8,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "python_files": 22
+        },
+        {
+          "repo_id": "repo:ws:Single-S11",
+          "canonical_project_id": "Single-S11",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 86.3,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "python_files": 1
+        },
+        {
+          "repo_id": "repo:ws:Single-S12",
+          "canonical_project_id": "Single-S12",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 136.5,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "python_files": 22
+        },
+        {
+          "repo_id": "repo:ws:Single-S13",
+          "canonical_project_id": "Single-S13",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 410.9,
+          "status": "scanned",
+          "hard_errors": 3,
+          "advisories": 48,
+          "hard_kinds": {
+            "hollow_test_zero_assertions": 3
+          },
+          "advisory_kinds": {
+            "weak_len_only_assertions": 48
+          },
+          "exit_code": 1,
+          "python_files": 33
+        },
+        {
+          "repo_id": "repo:ext_agy:Single-S16",
+          "canonical_project_id": "Single-S16",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 82.1,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "python_files": 0
+        },
+        {
+          "repo_id": "repo:ext_vol:Single-S14",
+          "canonical_project_id": "Single-S14",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 1160.5,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "python_files": 26
+        },
+        {
+          "repo_id": "repo:ext_vol:Single-S15",
+          "canonical_project_id": "Single-S15",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 2126.5,
+          "status": "scanned",
+          "hard_errors": 1,
+          "advisories": 16,
+          "hard_kinds": {
+            "hollow_test_zero_assertions": 1
+          },
+          "advisory_kinds": {
+            "weak_len_only_assertions": 16
+          },
+          "exit_code": 1,
+          "python_files": 213
+        },
+        {
+          "repo_id": "repo:ws:Clone-C02",
+          "canonical_project_id": "Clone-C00",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 103.9,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "python_files": 0
+        },
+        {
+          "repo_id": "repo:ws:Clone-C03",
+          "canonical_project_id": "Clone-C00",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 102.7,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "python_files": 0
+        },
+        {
+          "repo_id": "repo:ws:Clone-C06",
+          "canonical_project_id": "Clone-C00",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 85.3,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "python_files": 0
+        },
+        {
+          "repo_id": "repo:ws:Clone-C07",
+          "canonical_project_id": "Clone-C00",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 83.8,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "python_files": 0
+        },
+        {
+          "repo_id": "repo:ws:Clone-C08",
+          "canonical_project_id": "Clone-C00",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 79.0,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "python_files": 0
+        },
+        {
+          "repo_id": "repo:ws:Clone-C09",
+          "canonical_project_id": "Clone-C00",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 79.4,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "python_files": 0
+        },
+        {
+          "repo_id": "repo:ws:Clone-C10",
+          "canonical_project_id": "Clone-C00",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 81.2,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "python_files": 0
+        },
+        {
+          "repo_id": "repo:ws:Proto-P02",
+          "canonical_project_id": "Proto-P02",
+          "is_primary_engineering_project": false,
+          "cohort_type": "generic_agent_config",
+          "latency_ms": 143.6,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "python_files": 13
+        },
+        {
+          "repo_id": "repo:ws:Proto-P03",
+          "canonical_project_id": "Proto-P03",
+          "is_primary_engineering_project": false,
+          "cohort_type": "generic_agent_config",
+          "latency_ms": 141.0,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "python_files": 65
+        },
+        {
+          "repo_id": "repo:ws:Proto-P04",
+          "canonical_project_id": "Proto-P03",
+          "is_primary_engineering_project": false,
+          "cohort_type": "generic_agent_config",
+          "latency_ms": 130.7,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "python_files": 65
+        },
+        {
+          "repo_id": "repo:ws:Proto-P05",
+          "canonical_project_id": "Proto-P05",
+          "is_primary_engineering_project": false,
+          "cohort_type": "generic_agent_config",
+          "latency_ms": 100.8,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "python_files": 0
+        },
+        {
+          "repo_id": "repo:ws:Proto-P06",
+          "canonical_project_id": "Proto-P06",
+          "is_primary_engineering_project": false,
+          "cohort_type": "generic_agent_config",
+          "latency_ms": 102.0,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "python_files": 17
+        },
+        {
+          "repo_id": "repo:ws:Single-S17",
+          "canonical_project_id": "Single-S17",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 78.1,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "python_files": 0
+        },
+        {
+          "repo_id": "repo:ws:Single-S18",
+          "canonical_project_id": "Single-S18",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 101.2,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "python_files": 0
+        },
+        {
+          "repo_id": "repo:ws:Single-S19",
+          "canonical_project_id": "Single-S19",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 88.9,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "python_files": 0
+        },
+        {
+          "repo_id": "repo:ws:Single-S20",
+          "canonical_project_id": "Single-S20",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 139.5,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "python_files": 6
+        },
+        {
+          "repo_id": "repo:ws:Single-S21",
+          "canonical_project_id": "Single-S21",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 106.9,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "python_files": 6
+        },
+        {
+          "repo_id": "repo:ws:Single-S22",
+          "canonical_project_id": "Single-S22",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 78.0,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "python_files": 0
+        },
+        {
+          "repo_id": "repo:ws:Single-S23",
+          "canonical_project_id": "Single-S23",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 95.9,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "python_files": 0
+        }
+      ],
+      "canonical_n28_scanned": 28,
+      "canonical_n28_with_hard_errors": 3,
+      "canonical_n28_hard_detection_rate": 0.1071,
+      "canonical_n28_with_advisories": 10,
+      "canonical_n28_advisory_rate": 0.3571
+    },
+    "SK-05": {
+      "scanner": "living_doc_scan.py",
+      "cohort_repos": 45,
+      "status_counts": {
+        "scanned": 45
+      },
+      "scanned": 45,
+      "repos_with_hard_errors": 29,
+      "hard_detection_rate": 0.6444,
+      "repos_with_advisories": 35,
+      "advisory_rate": 0.7778,
+      "kind_prevalence_repos": {
+        "broken_relative_link": 10,
+        "missing_backtick_path": 29,
+        "scan_truncated": 2,
+        "unanchored_path_reference": 35,
+        "unclosed_code_fence": 1
+      },
+      "by_cohort_type": {
+        "generic_agent_config": {
+          "scanned": 6,
+          "repos_with_hard_errors": 2,
+          "hard_detection_rate": 0.3333,
+          "repos_with_advisories": 3
+        },
+        "meta_governance": {
+          "scanned": 4,
+          "repos_with_hard_errors": 2,
+          "hard_detection_rate": 0.5,
+          "repos_with_advisories": 2
+        },
+        "mixed_agent": {
+          "scanned": 5,
+          "repos_with_hard_errors": 5,
+          "hard_detection_rate": 1.0,
+          "repos_with_advisories": 5
+        },
+        "single_agent": {
+          "scanned": 30,
+          "repos_with_hard_errors": 20,
+          "hard_detection_rate": 0.6667,
+          "repos_with_advisories": 25
+        }
+      },
+      "mean_latency_ms": 1998.1,
+      "redacted_hard_samples": {
+        "broken_relative_link": [
+          "Mix-M01:<subpath_d77159>.md:1",
+          "Mix-M01:<subpath_d77159>.md:1",
+          "Mix-M01:<subpath_2a1c67>.md:50",
+          "Mix-M01:<subpath_2a1c67>.md:50"
+        ],
+        "missing_backtick_path": [
+          "Meta-G03:<subpath_0b13a0>.md:24",
+          "Meta-G03:<subpath_0b13a0>.md:59",
+          "Meta-G03:<subpath_0b13a0>.md:133",
+          "Meta-G03:<subpath_0b13a0>.md:137"
+        ],
+        "unclosed_code_fence": [
+          "Mix-M01:<subpath_a49a5d>.md:97"
+        ]
+      },
+      "redacted_advisory_samples": {
+        "scan_truncated": [
+          "Mix-M01:.:0",
+          "Mix-M04A:.:0"
+        ],
+        "unanchored_path_reference": [
+          "Meta-G03:<module_06572a>.md:38",
+          "Meta-G03:<module_06572a>.md:83",
+          "Meta-G03:<module_06572a>.md:98",
+          "Meta-G03:<subpath_0b13a0>.md:59"
+        ]
+      },
+      "per_repo": [
+        {
+          "repo_id": "repo:ext_agy:Meta-G03",
+          "canonical_project_id": "Meta-G03",
+          "is_primary_engineering_project": false,
+          "cohort_type": "meta_governance",
+          "latency_ms": 260.8,
+          "status": "scanned",
+          "hard_errors": 16,
+          "advisories": 42,
+          "hard_kinds": {
+            "missing_backtick_path": 16
+          },
+          "advisory_kinds": {
+            "unanchored_path_reference": 42
+          },
+          "exit_code": 1
+        },
+        {
+          "repo_id": "repo:ext_agy:Single-S04",
+          "canonical_project_id": "Single-S04",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 366.2,
+          "status": "scanned",
+          "hard_errors": 6,
+          "advisories": 262,
+          "hard_kinds": {
+            "missing_backtick_path": 6
+          },
+          "advisory_kinds": {
+            "unanchored_path_reference": 262
+          },
+          "exit_code": 1
+        },
+        {
+          "repo_id": "repo:ext_eval:Single-S08",
+          "canonical_project_id": "Single-S08",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 250.0,
+          "status": "scanned",
+          "hard_errors": 21,
+          "advisories": 28,
+          "hard_kinds": {
+            "missing_backtick_path": 21
+          },
+          "advisory_kinds": {
+            "unanchored_path_reference": 28
+          },
+          "exit_code": 1
+        },
+        {
+          "repo_id": "repo:ext_vol:Mix-M01",
+          "canonical_project_id": "Mix-M01",
+          "is_primary_engineering_project": true,
+          "cohort_type": "mixed_agent",
+          "latency_ms": 6442.0,
+          "status": "scanned",
+          "hard_errors": 324,
+          "advisories": 377,
+          "hard_kinds": {
+            "broken_relative_link": 8,
+            "missing_backtick_path": 315,
+            "unclosed_code_fence": 1
+          },
+          "advisory_kinds": {
+            "scan_truncated": 1,
+            "unanchored_path_reference": 376
+          },
+          "exit_code": 1
+        },
+        {
+          "repo_id": "repo:ext_vol:Mix-M03",
+          "canonical_project_id": "Mix-M03",
+          "is_primary_engineering_project": true,
+          "cohort_type": "mixed_agent",
+          "latency_ms": 1912.6,
+          "status": "scanned",
+          "hard_errors": 129,
+          "advisories": 734,
+          "hard_kinds": {
+            "broken_relative_link": 27,
+            "missing_backtick_path": 102
+          },
+          "advisory_kinds": {
+            "unanchored_path_reference": 734
+          },
+          "exit_code": 1
+        },
+        {
+          "repo_id": "repo:ext_vol:Mix-M04B",
+          "canonical_project_id": "Mix-M04",
+          "is_primary_engineering_project": true,
+          "cohort_type": "mixed_agent",
+          "latency_ms": 27216.6,
+          "status": "scanned",
+          "hard_errors": 1639,
+          "advisories": 2873,
+          "hard_kinds": {
+            "broken_relative_link": 70,
+            "missing_backtick_path": 1569
+          },
+          "advisory_kinds": {
+            "unanchored_path_reference": 2873
+          },
+          "exit_code": 1
+        },
+        {
+          "repo_id": "repo:ext_vol:Single-S01",
+          "canonical_project_id": "Single-S01",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 10226.0,
+          "status": "scanned",
+          "hard_errors": 79,
+          "advisories": 35,
+          "hard_kinds": {
+            "missing_backtick_path": 79
+          },
+          "advisory_kinds": {
+            "unanchored_path_reference": 35
+          },
+          "exit_code": 1
+        },
+        {
+          "repo_id": "repo:ext_vol:Single-S03",
+          "canonical_project_id": "Single-S03",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 1497.8,
+          "status": "scanned",
+          "hard_errors": 4,
+          "advisories": 20,
+          "hard_kinds": {
+            "missing_backtick_path": 4
+          },
+          "advisory_kinds": {
+            "unanchored_path_reference": 20
+          },
+          "exit_code": 1
+        },
+        {
+          "repo_id": "repo:ext_vol:Single-S05",
+          "canonical_project_id": "Single-S05",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 399.6,
+          "status": "scanned",
+          "hard_errors": 12,
+          "advisories": 36,
+          "hard_kinds": {
+            "missing_backtick_path": 12
+          },
+          "advisory_kinds": {
+            "unanchored_path_reference": 36
+          },
+          "exit_code": 1
+        },
+        {
+          "repo_id": "repo:ext_vol:Single-S06",
+          "canonical_project_id": "Single-S06",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 209.4,
+          "status": "scanned",
+          "hard_errors": 22,
+          "advisories": 20,
+          "hard_kinds": {
+            "missing_backtick_path": 22
+          },
+          "advisory_kinds": {
+            "unanchored_path_reference": 20
+          },
+          "exit_code": 1
+        },
+        {
+          "repo_id": "repo:ext_vol:Single-S07",
+          "canonical_project_id": "Single-S07",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 241.9,
+          "status": "scanned",
+          "hard_errors": 37,
+          "advisories": 208,
+          "hard_kinds": {
+            "broken_relative_link": 1,
+            "missing_backtick_path": 36
+          },
+          "advisory_kinds": {
+            "unanchored_path_reference": 208
+          },
+          "exit_code": 1
+        },
+        {
+          "repo_id": "repo:ws:Meta-G01",
+          "canonical_project_id": "Meta-G01",
+          "is_primary_engineering_project": false,
+          "cohort_type": "meta_governance",
+          "latency_ms": 204.1,
+          "status": "scanned",
+          "hard_errors": 21,
+          "advisories": 9,
+          "hard_kinds": {
+            "broken_relative_link": 9,
+            "missing_backtick_path": 12
+          },
+          "advisory_kinds": {
+            "unanchored_path_reference": 9
+          },
+          "exit_code": 1
+        },
+        {
+          "repo_id": "repo:ws:Meta-G02",
+          "canonical_project_id": "Meta-G02",
+          "is_primary_engineering_project": false,
+          "cohort_type": "meta_governance",
+          "latency_ms": 90.1,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0
+        },
+        {
+          "repo_id": "repo:ws:Meta-G04",
+          "canonical_project_id": "Meta-G04",
+          "is_primary_engineering_project": false,
+          "cohort_type": "meta_governance",
+          "latency_ms": 229.7,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0
+        },
+        {
+          "repo_id": "repo:ws:Mix-M02",
+          "canonical_project_id": "Mix-M02",
+          "is_primary_engineering_project": true,
+          "cohort_type": "mixed_agent",
+          "latency_ms": 433.4,
+          "status": "scanned",
+          "hard_errors": 12,
+          "advisories": 34,
+          "hard_kinds": {
+            "missing_backtick_path": 12
+          },
+          "advisory_kinds": {
+            "unanchored_path_reference": 34
+          },
+          "exit_code": 1
+        },
+        {
+          "repo_id": "repo:ws:Mix-M04A",
+          "canonical_project_id": "Mix-M04",
+          "is_primary_engineering_project": true,
+          "cohort_type": "mixed_agent",
+          "latency_ms": 28277.6,
+          "status": "scanned",
+          "hard_errors": 1804,
+          "advisories": 3060,
+          "hard_kinds": {
+            "broken_relative_link": 173,
+            "missing_backtick_path": 1631
+          },
+          "advisory_kinds": {
+            "scan_truncated": 1,
+            "unanchored_path_reference": 3059
+          },
+          "exit_code": 1
+        },
+        {
+          "repo_id": "repo:ws:Single-S02",
+          "canonical_project_id": "Single-S02",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 2184.0,
+          "status": "scanned",
+          "hard_errors": 6,
+          "advisories": 0,
+          "hard_kinds": {
+            "broken_relative_link": 3,
+            "missing_backtick_path": 3
+          },
+          "advisory_kinds": {},
+          "exit_code": 1
+        },
+        {
+          "repo_id": "repo:ext_vol:Single-S09",
+          "canonical_project_id": "Single-S09",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 160.9,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 10,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "unanchored_path_reference": 10
+          },
+          "exit_code": 0
+        },
+        {
+          "repo_id": "repo:ws:Proto-P01",
+          "canonical_project_id": "Proto-P01",
+          "is_primary_engineering_project": false,
+          "cohort_type": "generic_agent_config",
+          "latency_ms": 624.3,
+          "status": "scanned",
+          "hard_errors": 66,
+          "advisories": 50,
+          "hard_kinds": {
+            "broken_relative_link": 52,
+            "missing_backtick_path": 14
+          },
+          "advisory_kinds": {
+            "unanchored_path_reference": 50
+          },
+          "exit_code": 1
+        },
+        {
+          "repo_id": "repo:ws:Single-S10",
+          "canonical_project_id": "Single-S10",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 70.4,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0
+        },
+        {
+          "repo_id": "repo:ws:Single-S11",
+          "canonical_project_id": "Single-S11",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 116.8,
+          "status": "scanned",
+          "hard_errors": 2,
+          "advisories": 1,
+          "hard_kinds": {
+            "missing_backtick_path": 2
+          },
+          "advisory_kinds": {
+            "unanchored_path_reference": 1
+          },
+          "exit_code": 1
+        },
+        {
+          "repo_id": "repo:ws:Single-S12",
+          "canonical_project_id": "Single-S12",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 86.5,
+          "status": "scanned",
+          "hard_errors": 2,
+          "advisories": 3,
+          "hard_kinds": {
+            "missing_backtick_path": 2
+          },
+          "advisory_kinds": {
+            "unanchored_path_reference": 3
+          },
+          "exit_code": 1
+        },
+        {
+          "repo_id": "repo:ws:Single-S13",
+          "canonical_project_id": "Single-S13",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 169.6,
+          "status": "scanned",
+          "hard_errors": 15,
+          "advisories": 288,
+          "hard_kinds": {
+            "missing_backtick_path": 15
+          },
+          "advisory_kinds": {
+            "unanchored_path_reference": 288
+          },
+          "exit_code": 1
+        },
+        {
+          "repo_id": "repo:ext_agy:Single-S16",
+          "canonical_project_id": "Single-S16",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 86.3,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 62,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "unanchored_path_reference": 62
+          },
+          "exit_code": 0
+        },
+        {
+          "repo_id": "repo:ext_vol:Single-S14",
+          "canonical_project_id": "Single-S14",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 1006.3,
+          "status": "scanned",
+          "hard_errors": 15,
+          "advisories": 41,
+          "hard_kinds": {
+            "broken_relative_link": 2,
+            "missing_backtick_path": 13
+          },
+          "advisory_kinds": {
+            "unanchored_path_reference": 41
+          },
+          "exit_code": 1
+        },
+        {
+          "repo_id": "repo:ext_vol:Single-S15",
+          "canonical_project_id": "Single-S15",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 5620.8,
+          "status": "scanned",
+          "hard_errors": 108,
+          "advisories": 205,
+          "hard_kinds": {
+            "broken_relative_link": 98,
+            "missing_backtick_path": 10
+          },
+          "advisory_kinds": {
+            "unanchored_path_reference": 205
+          },
+          "exit_code": 1
+        },
+        {
+          "repo_id": "repo:ws:Clone-C02",
+          "canonical_project_id": "Clone-C00",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 65.1,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 1,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "unanchored_path_reference": 1
+          },
+          "exit_code": 0
+        },
+        {
+          "repo_id": "repo:ws:Clone-C03",
+          "canonical_project_id": "Clone-C00",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 63.0,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 3,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "unanchored_path_reference": 3
+          },
+          "exit_code": 0
+        },
+        {
+          "repo_id": "repo:ws:Clone-C06",
+          "canonical_project_id": "Clone-C00",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 46.2,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 3,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "unanchored_path_reference": 3
+          },
+          "exit_code": 0
+        },
+        {
+          "repo_id": "repo:ws:Clone-C07",
+          "canonical_project_id": "Clone-C00",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 46.4,
+          "status": "scanned",
+          "hard_errors": 2,
+          "advisories": 3,
+          "hard_kinds": {
+            "missing_backtick_path": 2
+          },
+          "advisory_kinds": {
+            "unanchored_path_reference": 3
+          },
+          "exit_code": 1
+        },
+        {
+          "repo_id": "repo:ws:Clone-C08",
+          "canonical_project_id": "Clone-C00",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 45.9,
+          "status": "scanned",
+          "hard_errors": 1,
+          "advisories": 3,
+          "hard_kinds": {
+            "missing_backtick_path": 1
+          },
+          "advisory_kinds": {
+            "unanchored_path_reference": 3
+          },
+          "exit_code": 1
+        },
+        {
+          "repo_id": "repo:ws:Clone-C09",
+          "canonical_project_id": "Clone-C00",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 45.9,
+          "status": "scanned",
+          "hard_errors": 1,
+          "advisories": 3,
+          "hard_kinds": {
+            "missing_backtick_path": 1
+          },
+          "advisory_kinds": {
+            "unanchored_path_reference": 3
+          },
+          "exit_code": 1
+        },
+        {
+          "repo_id": "repo:ws:Clone-C10",
+          "canonical_project_id": "Clone-C00",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 47.3,
+          "status": "scanned",
+          "hard_errors": 1,
+          "advisories": 3,
+          "hard_kinds": {
+            "missing_backtick_path": 1
+          },
+          "advisory_kinds": {
+            "unanchored_path_reference": 3
+          },
+          "exit_code": 1
+        },
+        {
+          "repo_id": "repo:ws:Proto-P02",
+          "canonical_project_id": "Proto-P02",
+          "is_primary_engineering_project": false,
+          "cohort_type": "generic_agent_config",
+          "latency_ms": 77.3,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0
+        },
+        {
+          "repo_id": "repo:ws:Proto-P03",
+          "canonical_project_id": "Proto-P03",
+          "is_primary_engineering_project": false,
+          "cohort_type": "generic_agent_config",
+          "latency_ms": 90.8,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 5,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "unanchored_path_reference": 5
+          },
+          "exit_code": 0
+        },
+        {
+          "repo_id": "repo:ws:Proto-P04",
+          "canonical_project_id": "Proto-P03",
+          "is_primary_engineering_project": false,
+          "cohort_type": "generic_agent_config",
+          "latency_ms": 74.6,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 4,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "unanchored_path_reference": 4
+          },
+          "exit_code": 0
+        },
+        {
+          "repo_id": "repo:ws:Proto-P05",
+          "canonical_project_id": "Proto-P05",
+          "is_primary_engineering_project": false,
+          "cohort_type": "generic_agent_config",
+          "latency_ms": 106.5,
+          "status": "scanned",
+          "hard_errors": 5,
+          "advisories": 0,
+          "hard_kinds": {
+            "missing_backtick_path": 5
+          },
+          "advisory_kinds": {},
+          "exit_code": 1
+        },
+        {
+          "repo_id": "repo:ws:Proto-P06",
+          "canonical_project_id": "Proto-P06",
+          "is_primary_engineering_project": false,
+          "cohort_type": "generic_agent_config",
+          "latency_ms": 70.0,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0
+        },
+        {
+          "repo_id": "repo:ws:Single-S17",
+          "canonical_project_id": "Single-S17",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 50.2,
+          "status": "scanned",
+          "hard_errors": 1,
+          "advisories": 0,
+          "hard_kinds": {
+            "missing_backtick_path": 1
+          },
+          "advisory_kinds": {},
+          "exit_code": 1
+        },
+        {
+          "repo_id": "repo:ws:Single-S18",
+          "canonical_project_id": "Single-S18",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 65.8,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0
+        },
+        {
+          "repo_id": "repo:ws:Single-S19",
+          "canonical_project_id": "Single-S19",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 96.8,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 1,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "unanchored_path_reference": 1
+          },
+          "exit_code": 0
+        },
+        {
+          "repo_id": "repo:ws:Single-S20",
+          "canonical_project_id": "Single-S20",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 100.6,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 2,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "unanchored_path_reference": 2
+          },
+          "exit_code": 0
+        },
+        {
+          "repo_id": "repo:ws:Single-S21",
+          "canonical_project_id": "Single-S21",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 86.8,
+          "status": "scanned",
+          "hard_errors": 2,
+          "advisories": 16,
+          "hard_kinds": {
+            "missing_backtick_path": 2
+          },
+          "advisory_kinds": {
+            "unanchored_path_reference": 16
+          },
+          "exit_code": 1
+        },
+        {
+          "repo_id": "repo:ws:Single-S22",
+          "canonical_project_id": "Single-S22",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 44.5,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0
+        },
+        {
+          "repo_id": "repo:ws:Single-S23",
+          "canonical_project_id": "Single-S23",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 304.9,
+          "status": "scanned",
+          "hard_errors": 11,
+          "advisories": 509,
+          "hard_kinds": {
+            "missing_backtick_path": 11
+          },
+          "advisory_kinds": {
+            "unanchored_path_reference": 509
+          },
+          "exit_code": 1
+        }
+      ],
+      "canonical_n28_scanned": 28,
+      "canonical_n28_with_hard_errors": 21,
+      "canonical_n28_hard_detection_rate": 0.75,
+      "canonical_n28_with_advisories": 23,
+      "canonical_n28_advisory_rate": 0.8214
+    },
+    "SK-07": {
+      "scanner": "handoff_tombstone_scan.py",
+      "cohort_repos": 45,
+      "status_counts": {
+        "scanned": 45
+      },
+      "scanned": 45,
+      "repos_with_hard_errors": 17,
+      "hard_detection_rate": 0.3778,
+      "repos_with_advisories": 25,
+      "advisory_rate": 0.5556,
+      "kind_prevalence_repos": {
+        "extreme_uncommitted_blast_radius": 17,
+        "handoff_dirty_worktree_warning": 15,
+        "no_vcs_untracked_workspace": 19
+      },
+      "by_cohort_type": {
+        "generic_agent_config": {
+          "scanned": 6,
+          "repos_with_hard_errors": 5,
+          "hard_detection_rate": 0.8333,
+          "repos_with_advisories": 4
+        },
+        "meta_governance": {
+          "scanned": 4,
+          "repos_with_hard_errors": 1,
+          "hard_detection_rate": 0.25,
+          "repos_with_advisories": 0
+        },
+        "mixed_agent": {
+          "scanned": 5,
+          "repos_with_hard_errors": 4,
+          "hard_detection_rate": 0.8,
+          "repos_with_advisories": 2
+        },
+        "single_agent": {
+          "scanned": 30,
+          "repos_with_hard_errors": 7,
+          "hard_detection_rate": 0.2333,
+          "repos_with_advisories": 19
+        }
+      },
+      "mean_latency_ms": 472.4,
+      "redacted_hard_samples": {
+        "extreme_uncommitted_blast_radius": [
+          "Mix-M03:.:0",
+          "Mix-M04B:.:0",
+          "Single-S01:.:0",
+          "Single-S03:.:0"
+        ]
+      },
+      "redacted_advisory_samples": {
+        "handoff_dirty_worktree_warning": [
+          "Single-S08:.:0",
+          "Single-S07:.:0",
+          "Single-S11:.:0",
+          "Single-S16:.:0"
+        ],
+        "no_vcs_untracked_workspace": [
+          "Mix-M04B:.:0",
+          "Mix-M04A:.:0",
+          "Proto-P01:.:0",
+          "Single-S11:.:0"
+        ]
+      },
+      "per_repo": [
+        {
+          "repo_id": "repo:ext_agy:Meta-G03",
+          "canonical_project_id": "Meta-G03",
+          "is_primary_engineering_project": false,
+          "cohort_type": "meta_governance",
+          "latency_ms": 226.8,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "has_git": true,
+          "dirty_entries": 0,
+          "dirty_top_dirs": 0
+        },
+        {
+          "repo_id": "repo:ext_agy:Single-S04",
+          "canonical_project_id": "Single-S04",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 684.2,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "has_git": true,
+          "dirty_entries": 9,
+          "dirty_top_dirs": 1
+        },
+        {
+          "repo_id": "repo:ext_eval:Single-S08",
+          "canonical_project_id": "Single-S08",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 1768.1,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 1,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "handoff_dirty_worktree_warning": 1
+          },
+          "exit_code": 0,
+          "has_git": true,
+          "dirty_entries": 11,
+          "dirty_top_dirs": 4
+        },
+        {
+          "repo_id": "repo:ext_vol:Mix-M01",
+          "canonical_project_id": "Mix-M01",
+          "is_primary_engineering_project": true,
+          "cohort_type": "mixed_agent",
+          "latency_ms": 1726.1,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "has_git": true,
+          "dirty_entries": 0,
+          "dirty_top_dirs": 0
+        },
+        {
+          "repo_id": "repo:ext_vol:Mix-M03",
+          "canonical_project_id": "Mix-M03",
+          "is_primary_engineering_project": true,
+          "cohort_type": "mixed_agent",
+          "latency_ms": 786.6,
+          "status": "scanned",
+          "hard_errors": 1,
+          "advisories": 0,
+          "hard_kinds": {
+            "extreme_uncommitted_blast_radius": 1
+          },
+          "advisory_kinds": {},
+          "exit_code": 1,
+          "has_git": true,
+          "dirty_entries": 398,
+          "dirty_top_dirs": 3
+        },
+        {
+          "repo_id": "repo:ext_vol:Mix-M04B",
+          "canonical_project_id": "Mix-M04",
+          "is_primary_engineering_project": true,
+          "cohort_type": "mixed_agent",
+          "latency_ms": 736.2,
+          "status": "scanned",
+          "hard_errors": 1,
+          "advisories": 1,
+          "hard_kinds": {
+            "extreme_uncommitted_blast_radius": 1
+          },
+          "advisory_kinds": {
+            "no_vcs_untracked_workspace": 1
+          },
+          "exit_code": 1,
+          "has_git": false,
+          "dirty_entries": 3000,
+          "dirty_top_dirs": 10
+        },
+        {
+          "repo_id": "repo:ext_vol:Single-S01",
+          "canonical_project_id": "Single-S01",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 4860.5,
+          "status": "scanned",
+          "hard_errors": 1,
+          "advisories": 0,
+          "hard_kinds": {
+            "extreme_uncommitted_blast_radius": 1
+          },
+          "advisory_kinds": {},
+          "exit_code": 1,
+          "has_git": true,
+          "dirty_entries": 33575,
+          "dirty_top_dirs": 12
+        },
+        {
+          "repo_id": "repo:ext_vol:Single-S03",
+          "canonical_project_id": "Single-S03",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 1389.3,
+          "status": "scanned",
+          "hard_errors": 1,
+          "advisories": 0,
+          "hard_kinds": {
+            "extreme_uncommitted_blast_radius": 1
+          },
+          "advisory_kinds": {},
+          "exit_code": 1,
+          "has_git": true,
+          "dirty_entries": 1299,
+          "dirty_top_dirs": 9
+        },
+        {
+          "repo_id": "repo:ext_vol:Single-S05",
+          "canonical_project_id": "Single-S05",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 441.6,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "has_git": true,
+          "dirty_entries": 0,
+          "dirty_top_dirs": 0
+        },
+        {
+          "repo_id": "repo:ext_vol:Single-S06",
+          "canonical_project_id": "Single-S06",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 675.7,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "has_git": true,
+          "dirty_entries": 0,
+          "dirty_top_dirs": 0
+        },
+        {
+          "repo_id": "repo:ext_vol:Single-S07",
+          "canonical_project_id": "Single-S07",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 405.1,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 1,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "handoff_dirty_worktree_warning": 1
+          },
+          "exit_code": 0,
+          "has_git": true,
+          "dirty_entries": 18,
+          "dirty_top_dirs": 7
+        },
+        {
+          "repo_id": "repo:ws:Meta-G01",
+          "canonical_project_id": "Meta-G01",
+          "is_primary_engineering_project": false,
+          "cohort_type": "meta_governance",
+          "latency_ms": 132.2,
+          "status": "scanned",
+          "hard_errors": 1,
+          "advisories": 0,
+          "hard_kinds": {
+            "extreme_uncommitted_blast_radius": 1
+          },
+          "advisory_kinds": {},
+          "exit_code": 1,
+          "has_git": true,
+          "dirty_entries": 70,
+          "dirty_top_dirs": 3
+        },
+        {
+          "repo_id": "repo:ws:Meta-G02",
+          "canonical_project_id": "Meta-G02",
+          "is_primary_engineering_project": false,
+          "cohort_type": "meta_governance",
+          "latency_ms": 108.4,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "has_git": true,
+          "dirty_entries": 0,
+          "dirty_top_dirs": 0
+        },
+        {
+          "repo_id": "repo:ws:Meta-G04",
+          "canonical_project_id": "Meta-G04",
+          "is_primary_engineering_project": false,
+          "cohort_type": "meta_governance",
+          "latency_ms": 719.5,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "has_git": true,
+          "dirty_entries": 0,
+          "dirty_top_dirs": 0
+        },
+        {
+          "repo_id": "repo:ws:Mix-M02",
+          "canonical_project_id": "Mix-M02",
+          "is_primary_engineering_project": true,
+          "cohort_type": "mixed_agent",
+          "latency_ms": 230.8,
+          "status": "scanned",
+          "hard_errors": 1,
+          "advisories": 0,
+          "hard_kinds": {
+            "extreme_uncommitted_blast_radius": 1
+          },
+          "advisory_kinds": {},
+          "exit_code": 1,
+          "has_git": true,
+          "dirty_entries": 140,
+          "dirty_top_dirs": 2
+        },
+        {
+          "repo_id": "repo:ws:Mix-M04A",
+          "canonical_project_id": "Mix-M04",
+          "is_primary_engineering_project": true,
+          "cohort_type": "mixed_agent",
+          "latency_ms": 290.3,
+          "status": "scanned",
+          "hard_errors": 1,
+          "advisories": 1,
+          "hard_kinds": {
+            "extreme_uncommitted_blast_radius": 1
+          },
+          "advisory_kinds": {
+            "no_vcs_untracked_workspace": 1
+          },
+          "exit_code": 1,
+          "has_git": false,
+          "dirty_entries": 3000,
+          "dirty_top_dirs": 12
+        },
+        {
+          "repo_id": "repo:ws:Single-S02",
+          "canonical_project_id": "Single-S02",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 806.3,
+          "status": "scanned",
+          "hard_errors": 1,
+          "advisories": 0,
+          "hard_kinds": {
+            "extreme_uncommitted_blast_radius": 1
+          },
+          "advisory_kinds": {},
+          "exit_code": 1,
+          "has_git": true,
+          "dirty_entries": 1168,
+          "dirty_top_dirs": 5
+        },
+        {
+          "repo_id": "repo:ext_vol:Single-S09",
+          "canonical_project_id": "Single-S09",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 647.0,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "has_git": true,
+          "dirty_entries": 0,
+          "dirty_top_dirs": 0
+        },
+        {
+          "repo_id": "repo:ws:Proto-P01",
+          "canonical_project_id": "Proto-P01",
+          "is_primary_engineering_project": false,
+          "cohort_type": "generic_agent_config",
+          "latency_ms": 124.7,
+          "status": "scanned",
+          "hard_errors": 1,
+          "advisories": 1,
+          "hard_kinds": {
+            "extreme_uncommitted_blast_radius": 1
+          },
+          "advisory_kinds": {
+            "no_vcs_untracked_workspace": 1
+          },
+          "exit_code": 1,
+          "has_git": false,
+          "dirty_entries": 761,
+          "dirty_top_dirs": 5
+        },
+        {
+          "repo_id": "repo:ws:Single-S10",
+          "canonical_project_id": "Single-S10",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 153.5,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "has_git": true,
+          "dirty_entries": 0,
+          "dirty_top_dirs": 0
+        },
+        {
+          "repo_id": "repo:ws:Single-S11",
+          "canonical_project_id": "Single-S11",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 142.0,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 2,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "handoff_dirty_worktree_warning": 1,
+            "no_vcs_untracked_workspace": 1
+          },
+          "exit_code": 0,
+          "has_git": false,
+          "dirty_entries": 38,
+          "dirty_top_dirs": 3
+        },
+        {
+          "repo_id": "repo:ws:Single-S12",
+          "canonical_project_id": "Single-S12",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 106.3,
+          "status": "scanned",
+          "hard_errors": 1,
+          "advisories": 1,
+          "hard_kinds": {
+            "extreme_uncommitted_blast_radius": 1
+          },
+          "advisory_kinds": {
+            "no_vcs_untracked_workspace": 1
+          },
+          "exit_code": 1,
+          "has_git": false,
+          "dirty_entries": 175,
+          "dirty_top_dirs": 5
+        },
+        {
+          "repo_id": "repo:ws:Single-S13",
+          "canonical_project_id": "Single-S13",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 89.2,
+          "status": "scanned",
+          "hard_errors": 1,
+          "advisories": 1,
+          "hard_kinds": {
+            "extreme_uncommitted_blast_radius": 1
+          },
+          "advisory_kinds": {
+            "no_vcs_untracked_workspace": 1
+          },
+          "exit_code": 1,
+          "has_git": false,
+          "dirty_entries": 209,
+          "dirty_top_dirs": 6
+        },
+        {
+          "repo_id": "repo:ext_agy:Single-S16",
+          "canonical_project_id": "Single-S16",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 115.0,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 2,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "handoff_dirty_worktree_warning": 1,
+            "no_vcs_untracked_workspace": 1
+          },
+          "exit_code": 0,
+          "has_git": false,
+          "dirty_entries": 16,
+          "dirty_top_dirs": 1
+        },
+        {
+          "repo_id": "repo:ext_vol:Single-S14",
+          "canonical_project_id": "Single-S14",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 1001.8,
+          "status": "scanned",
+          "hard_errors": 1,
+          "advisories": 1,
+          "hard_kinds": {
+            "extreme_uncommitted_blast_radius": 1
+          },
+          "advisory_kinds": {
+            "no_vcs_untracked_workspace": 1
+          },
+          "exit_code": 1,
+          "has_git": false,
+          "dirty_entries": 3000,
+          "dirty_top_dirs": 2
+        },
+        {
+          "repo_id": "repo:ext_vol:Single-S15",
+          "canonical_project_id": "Single-S15",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 929.1,
+          "status": "scanned",
+          "hard_errors": 1,
+          "advisories": 1,
+          "hard_kinds": {
+            "extreme_uncommitted_blast_radius": 1
+          },
+          "advisory_kinds": {
+            "no_vcs_untracked_workspace": 1
+          },
+          "exit_code": 1,
+          "has_git": false,
+          "dirty_entries": 3000,
+          "dirty_top_dirs": 3
+        },
+        {
+          "repo_id": "repo:ws:Clone-C02",
+          "canonical_project_id": "Clone-C00",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 97.9,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 1,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "handoff_dirty_worktree_warning": 1
+          },
+          "exit_code": 0,
+          "has_git": true,
+          "dirty_entries": 16,
+          "dirty_top_dirs": 3
+        },
+        {
+          "repo_id": "repo:ws:Clone-C03",
+          "canonical_project_id": "Clone-C00",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 97.3,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 1,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "handoff_dirty_worktree_warning": 1
+          },
+          "exit_code": 0,
+          "has_git": true,
+          "dirty_entries": 15,
+          "dirty_top_dirs": 3
+        },
+        {
+          "repo_id": "repo:ws:Clone-C06",
+          "canonical_project_id": "Clone-C00",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 66.3,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 2,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "handoff_dirty_worktree_warning": 1,
+            "no_vcs_untracked_workspace": 1
+          },
+          "exit_code": 0,
+          "has_git": false,
+          "dirty_entries": 13,
+          "dirty_top_dirs": 3
+        },
+        {
+          "repo_id": "repo:ws:Clone-C07",
+          "canonical_project_id": "Clone-C00",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 62.8,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 2,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "handoff_dirty_worktree_warning": 1,
+            "no_vcs_untracked_workspace": 1
+          },
+          "exit_code": 0,
+          "has_git": false,
+          "dirty_entries": 11,
+          "dirty_top_dirs": 3
+        },
+        {
+          "repo_id": "repo:ws:Clone-C08",
+          "canonical_project_id": "Clone-C00",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 65.4,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 2,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "handoff_dirty_worktree_warning": 1,
+            "no_vcs_untracked_workspace": 1
+          },
+          "exit_code": 0,
+          "has_git": false,
+          "dirty_entries": 11,
+          "dirty_top_dirs": 3
+        },
+        {
+          "repo_id": "repo:ws:Clone-C09",
+          "canonical_project_id": "Clone-C00",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 65.2,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 2,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "handoff_dirty_worktree_warning": 1,
+            "no_vcs_untracked_workspace": 1
+          },
+          "exit_code": 0,
+          "has_git": false,
+          "dirty_entries": 11,
+          "dirty_top_dirs": 3
+        },
+        {
+          "repo_id": "repo:ws:Clone-C10",
+          "canonical_project_id": "Clone-C00",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 61.7,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 2,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "handoff_dirty_worktree_warning": 1,
+            "no_vcs_untracked_workspace": 1
+          },
+          "exit_code": 0,
+          "has_git": false,
+          "dirty_entries": 11,
+          "dirty_top_dirs": 3
+        },
+        {
+          "repo_id": "repo:ws:Proto-P02",
+          "canonical_project_id": "Proto-P02",
+          "is_primary_engineering_project": false,
+          "cohort_type": "generic_agent_config",
+          "latency_ms": 277.7,
+          "status": "scanned",
+          "hard_errors": 1,
+          "advisories": 0,
+          "hard_kinds": {
+            "extreme_uncommitted_blast_radius": 1
+          },
+          "advisory_kinds": {},
+          "exit_code": 1,
+          "has_git": true,
+          "dirty_entries": 65,
+          "dirty_top_dirs": 7
+        },
+        {
+          "repo_id": "repo:ws:Proto-P03",
+          "canonical_project_id": "Proto-P03",
+          "is_primary_engineering_project": false,
+          "cohort_type": "generic_agent_config",
+          "latency_ms": 76.8,
+          "status": "scanned",
+          "hard_errors": 1,
+          "advisories": 1,
+          "hard_kinds": {
+            "extreme_uncommitted_blast_radius": 1
+          },
+          "advisory_kinds": {
+            "no_vcs_untracked_workspace": 1
+          },
+          "exit_code": 1,
+          "has_git": false,
+          "dirty_entries": 199,
+          "dirty_top_dirs": 11
+        },
+        {
+          "repo_id": "repo:ws:Proto-P04",
+          "canonical_project_id": "Proto-P03",
+          "is_primary_engineering_project": false,
+          "cohort_type": "generic_agent_config",
+          "latency_ms": 75.3,
+          "status": "scanned",
+          "hard_errors": 1,
+          "advisories": 1,
+          "hard_kinds": {
+            "extreme_uncommitted_blast_radius": 1
+          },
+          "advisory_kinds": {
+            "no_vcs_untracked_workspace": 1
+          },
+          "exit_code": 1,
+          "has_git": false,
+          "dirty_entries": 199,
+          "dirty_top_dirs": 11
+        },
+        {
+          "repo_id": "repo:ws:Proto-P05",
+          "canonical_project_id": "Proto-P05",
+          "is_primary_engineering_project": false,
+          "cohort_type": "generic_agent_config",
+          "latency_ms": 101.8,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 1,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "handoff_dirty_worktree_warning": 1
+          },
+          "exit_code": 0,
+          "has_git": true,
+          "dirty_entries": 37,
+          "dirty_top_dirs": 4
+        },
+        {
+          "repo_id": "repo:ws:Proto-P06",
+          "canonical_project_id": "Proto-P06",
+          "is_primary_engineering_project": false,
+          "cohort_type": "generic_agent_config",
+          "latency_ms": 100.1,
+          "status": "scanned",
+          "hard_errors": 1,
+          "advisories": 0,
+          "hard_kinds": {
+            "extreme_uncommitted_blast_radius": 1
+          },
+          "advisory_kinds": {},
+          "exit_code": 1,
+          "has_git": true,
+          "dirty_entries": 51,
+          "dirty_top_dirs": 2
+        },
+        {
+          "repo_id": "repo:ws:Single-S17",
+          "canonical_project_id": "Single-S17",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 67.4,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 2,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "handoff_dirty_worktree_warning": 1,
+            "no_vcs_untracked_workspace": 1
+          },
+          "exit_code": 0,
+          "has_git": false,
+          "dirty_entries": 16,
+          "dirty_top_dirs": 3
+        },
+        {
+          "repo_id": "repo:ws:Single-S18",
+          "canonical_project_id": "Single-S18",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 94.9,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "has_git": true,
+          "dirty_entries": 10,
+          "dirty_top_dirs": 2
+        },
+        {
+          "repo_id": "repo:ws:Single-S19",
+          "canonical_project_id": "Single-S19",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 68.7,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 2,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "handoff_dirty_worktree_warning": 1,
+            "no_vcs_untracked_workspace": 1
+          },
+          "exit_code": 0,
+          "has_git": false,
+          "dirty_entries": 43,
+          "dirty_top_dirs": 4
+        },
+        {
+          "repo_id": "repo:ws:Single-S20",
+          "canonical_project_id": "Single-S20",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 100.9,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "has_git": true,
+          "dirty_entries": 0,
+          "dirty_top_dirs": 0
+        },
+        {
+          "repo_id": "repo:ws:Single-S21",
+          "canonical_project_id": "Single-S21",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 101.3,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 0,
+          "hard_kinds": {},
+          "advisory_kinds": {},
+          "exit_code": 0,
+          "has_git": true,
+          "dirty_entries": 0,
+          "dirty_top_dirs": 0
+        },
+        {
+          "repo_id": "repo:ws:Single-S22",
+          "canonical_project_id": "Single-S22",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 63.0,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 1,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "no_vcs_untracked_workspace": 1
+          },
+          "exit_code": 0,
+          "has_git": false,
+          "dirty_entries": 3,
+          "dirty_top_dirs": 1
+        },
+        {
+          "repo_id": "repo:ws:Single-S23",
+          "canonical_project_id": "Single-S23",
+          "is_primary_engineering_project": true,
+          "cohort_type": "single_agent",
+          "latency_ms": 318.5,
+          "status": "scanned",
+          "hard_errors": 0,
+          "advisories": 1,
+          "hard_kinds": {},
+          "advisory_kinds": {
+            "handoff_dirty_worktree_warning": 1
+          },
+          "exit_code": 0,
+          "has_git": true,
+          "dirty_entries": 20,
+          "dirty_top_dirs": 0
+        }
+      ],
+      "canonical_n28_scanned": 28,
+      "canonical_n28_with_hard_errors": 10,
+      "canonical_n28_hard_detection_rate": 0.3571,
+      "canonical_n28_with_advisories": 14,
+      "canonical_n28_advisory_rate": 0.5
+    }
+  },
+  "field_replay_n28": {
+    "canonical_primary_engineering_projects_n": 28,
+    "excluded_self_repo": "Meta-G04",
+    "deduplicated_project_merges": {
+      "Mix-M04": [
+        "Mix-M04A",
+        "Mix-M04B"
+      ],
+      "Clone-C00": [
+        "Clone-C02",
+        "Clone-C03",
+        "Clone-C06",
+        "Clone-C07",
+        "Clone-C08",
+        "Clone-C09",
+        "Clone-C10"
+      ]
+    },
+    "industry_baselines_configured": {
+      "python_static_and_test_linter": "ruff 0.17.6 (--isolated --no-cache --select E722,BLE001,S110,PT,B,F811,ARG)",
+      "markdown_hygiene": "CommonMark fence closure + relative link existence checker",
+      "git_and_symlink_hygiene": "git --no-optional-locks status --porcelain -uall + git diff --check + dangling symlink walk",
+      "trace_ledger_syntax": "JSONL object parser + TSV header/row column arity validator"
+    },
+    "per_skill": {
+      "SK-01": {
+        "scanner": "contract_gate_scan.py",
+        "replay_unit": "historical_plan_spec_markdown_across_n28",
+        "canonical_n28_scanned": 28,
+        "projects_with_plan_docs": 20,
+        "plan_documents_scanned": 159,
+        "canonical_n28_with_hard_errors": 16,
+        "canonical_n28_hard_detection_rate": 0.5714,
+        "canonical_n28_with_advisories": 19,
+        "canonical_n28_advisory_rate": 0.6786,
+        "kind_prevalence_projects": {
+          "broken_target_ref": 14,
+          "missing_done_contract": 16,
+          "out_of_range_line_anchor": 1,
+          "unanchored_numeric_parameter": 12,
+          "unwitnessed_negative_or_universal_claim": 17
+        },
+        "industry_baseline_tool": "markdown_link_and_fence_hygiene",
+        "industry_baseline_units_flagged": 0
+      },
+      "SK-02": {
+        "scanner": "repo_unifier_scan.py",
+        "replay_unit": "canonical_primary_engineering_project",
+        "canonical_n28_scanned": 28,
+        "canonical_n28_with_hard_errors": 10,
+        "canonical_n28_hard_detection_rate": 0.3571,
+        "canonical_n28_with_advisories": 21,
+        "canonical_n28_advisory_rate": 0.75,
+        "total_hard_findings_dedup": 10,
+        "total_advisory_findings_dedup": 47,
+        "kind_prevalence_projects": {
+          "bloated_rule_file": 8,
+          "dual_rule_source_drift": 1,
+          "missing_status_md": 19,
+          "missing_subshell_path_note": 13,
+          "per_host_config_lane": 1,
+          "rule_file_over_budget": 6,
+          "severe_shadow_versioning_sprawl": 2,
+          "shadow_versioned_file_cluster": 4,
+          "version_cloned_siblings": 2
+        },
+        "industry_baseline_tool": "git_diff_check_and_symlink_hygiene",
+        "industry_baseline_units_flagged": 0
+      },
+      "SK-03": {
+        "scanner": "root_cause_diff_scan.py",
+        "replay_unit": "historical_fix_commit_diff",
+        "valid_head_primary_git_projects_probed": 18,
+        "historical_fix_commits_scanned": 80,
+        "adjudicated_fix_ledger_commits_included": 37,
+        "commits_with_hard_errors": 8,
+        "hard_detection_rate": 0.1,
+        "commits_with_advisories": 24,
+        "advisory_rate": 0.3,
+        "kind_prevalence_commits": {
+          "asymmetric_codec_edit": 10,
+          "consumer_side_literal_special_case": 9,
+          "empty_catch_added": 2,
+          "magic_threshold_cliff": 12,
+          "silent_broad_except_added": 6
+        },
+        "industry_baseline_tool": "ruff_0.17.6 (E722,BLE001,S110,PT,B,F811,ARG)",
+        "ruff_commits_with_added_line_hits": 35,
+        "ruff_commits_with_whole_file_hits": 50,
+        "ruff_rule_code_counts": {
+          "ARG001": 28,
+          "ARG002": 78,
+          "ARG004": 2,
+          "ARG005": 34,
+          "B007": 6,
+          "B023": 4,
+          "B033": 2,
+          "BLE001": 128,
+          "PT006": 5,
+          "PT009": 4772,
+          "PT018": 8,
+          "PT027": 31
+        }
+      },
+      "SK-04": {
+        "scanner": "verification_guard_scan.py",
+        "replay_unit": "canonical_primary_engineering_project",
+        "canonical_n28_scanned": 28,
+        "canonical_n28_with_hard_errors": 3,
+        "canonical_n28_hard_detection_rate": 0.1071,
+        "canonical_n28_with_advisories": 10,
+        "canonical_n28_advisory_rate": 0.3571,
+        "total_hard_findings_dedup": 10,
+        "total_advisory_findings_dedup": 246,
+        "kind_prevalence_projects": {
+          "hollow_test_zero_assertions": 3,
+          "pure_source_grep_test_suite": 1,
+          "skip_marker_present": 1,
+          "source_text_grep_assertion": 6,
+          "weak_len_only_assertions": 4
+        },
+        "industry_baseline_tool": "ruff_0.17.6 (E722,BLE001,S110,PT,B,F811,ARG)",
+        "industry_baseline_units_flagged": 11,
+        "historical_fix_diff_replay": {
+          "historical_fix_commits_scanned": 80,
+          "commits_with_hard_errors": 0,
+          "commits_with_advisories": 1,
+          "kind_prevalence_commits": {
+            "source_text_grep_assertion": 1
+          },
+          "ruff_commits_with_added_line_hits": 35
+        }
+      },
+      "SK-05": {
+        "scanner": "living_doc_scan.py",
+        "replay_unit": "canonical_primary_engineering_project",
+        "canonical_n28_scanned": 28,
+        "canonical_n28_with_hard_errors": 21,
+        "canonical_n28_hard_detection_rate": 0.75,
+        "canonical_n28_with_advisories": 23,
+        "canonical_n28_advisory_rate": 0.8214,
+        "total_hard_findings_dedup": 2089,
+        "total_advisory_findings_dedup": 3719,
+        "kind_prevalence_projects": {
+          "broken_relative_link": 7,
+          "missing_backtick_path": 21,
+          "unanchored_path_reference": 23,
+          "unclosed_code_fence": 1
+        },
+        "industry_baseline_tool": "markdown_link_and_fence_hygiene",
+        "industry_baseline_units_flagged": 7
+      },
+      "SK-06": {
+        "scanner": "trace_retrospective_scan.py",
+        "replay_unit": "governance_ledger_and_4host_session_transcript",
+        "units_scanned": 30,
+        "host_transcripts_sampled": {
+          "claude_code": 7,
+          "codex": 7,
+          "cursor": 7,
+          "antigravity": 7
+        },
+        "host_transcripts_total": 28,
+        "units_with_hard_errors": 1,
+        "hard_detection_rate": 0.0333,
+        "units_with_advisories": 4,
+        "advisory_rate": 0.1333,
+        "kind_prevalence_units": {
+          "chronic_unmechanized_rule_overload": 1,
+          "eperm_retry_loop": 3,
+          "recurring_friction_signature": 4,
+          "unpromoted_recurring_soft_rule": 1
+        },
+        "industry_baseline_tool": "jsonl_tsv_schema_syntax_validator",
+        "industry_baseline_units_flagged": 0
+      },
+      "SK-07": {
+        "scanner": "handoff_tombstone_scan.py",
+        "replay_unit": "canonical_primary_engineering_project",
+        "canonical_n28_scanned": 28,
+        "canonical_n28_with_hard_errors": 10,
+        "canonical_n28_hard_detection_rate": 0.3571,
+        "canonical_n28_with_advisories": 14,
+        "canonical_n28_advisory_rate": 0.5,
+        "total_hard_findings_dedup": 10,
+        "total_advisory_findings_dedup": 19,
+        "kind_prevalence_projects": {
+          "extreme_uncommitted_blast_radius": 10,
+          "handoff_dirty_worktree_warning": 8,
+          "no_vcs_untracked_workspace": 11
+        },
+        "industry_baseline_tool": "git_status_porcelain_dirty_gate",
+        "industry_baseline_units_flagged": 11
+      }
+    },
+    "field_adjudication": {
+      "ledger_path": "corpus/index/field_adjudication_ledger.jsonl",
+      "protocol": "llm_drafted_with_two_author_nonsystematic_spot_check",
+      "total_adjudicated_findings": 168,
+      "clean_project_spot_checks_verified": 25,
+      "overall": {
+        "adjudicated_findings": 168,
+        "true_positives": 116,
+        "false_positives": 52,
+        "evaluated_precision": 0.6905,
+        "evaluated_precision_wilson_95_ci": [
+          0.617,
+          0.7555
+        ],
+        "hard_error_adjudicated": 77,
+        "hard_error_true_positives": 61,
+        "hard_error_precision": 0.7922,
+        "hard_error_precision_wilson_95_ci": [
+          0.6888,
+          0.8678
+        ],
+        "advisory_adjudicated": 91,
+        "advisory_true_positives": 55,
+        "advisory_precision": 0.6044,
+        "advisory_precision_wilson_95_ci": [
+          0.5017,
+          0.6987
+        ],
+        "true_positives_caught_by_industry_baseline": 17,
+        "true_positives_unique_to_hybrid_skills": 99,
+        "industry_baseline_recall_on_verified_tps": 0.1466,
+        "complementary_recall_lift_over_baseline": 0.8534
+      },
+      "per_skill": {
+        "SK-01": {
+          "adjudicated_findings": 24,
+          "true_positives": 12,
+          "false_positives": 12,
+          "evaluated_precision": 0.5,
+          "evaluated_precision_wilson_95_ci": [
+            0.3143,
+            0.6857
+          ],
+          "hard_error_adjudicated": 12,
+          "hard_error_true_positives": 6,
+          "hard_error_precision": 0.5,
+          "hard_error_precision_wilson_95_ci": [
+            0.2538,
+            0.7462
+          ],
+          "advisory_adjudicated": 12,
+          "advisory_true_positives": 6,
+          "advisory_precision": 0.5,
+          "advisory_precision_wilson_95_ci": [
+            0.2538,
+            0.7462
+          ],
+          "true_positives_caught_by_industry_baseline": 0,
+          "true_positives_unique_to_hybrid_skills": 12,
+          "industry_baseline_recall_on_verified_tps": 0.0,
+          "complementary_recall_lift_over_baseline": 1.0
+        },
+        "SK-02": {
+          "adjudicated_findings": 24,
+          "true_positives": 20,
+          "false_positives": 4,
+          "evaluated_precision": 0.8333,
+          "evaluated_precision_wilson_95_ci": [
+            0.6415,
+            0.9332
+          ],
+          "hard_error_adjudicated": 6,
+          "hard_error_true_positives": 6,
+          "hard_error_precision": 1.0,
+          "hard_error_precision_wilson_95_ci": [
+            0.6097,
+            1.0
+          ],
+          "advisory_adjudicated": 18,
+          "advisory_true_positives": 14,
+          "advisory_precision": 0.7778,
+          "advisory_precision_wilson_95_ci": [
+            0.5479,
+            0.91
+          ],
+          "true_positives_caught_by_industry_baseline": 0,
+          "true_positives_unique_to_hybrid_skills": 20,
+          "industry_baseline_recall_on_verified_tps": 0.0,
+          "complementary_recall_lift_over_baseline": 1.0
+        },
+        "SK-03": {
+          "adjudicated_findings": 24,
+          "true_positives": 11,
+          "false_positives": 13,
+          "evaluated_precision": 0.4583,
+          "evaluated_precision_wilson_95_ci": [
+            0.2789,
+            0.6493
+          ],
+          "hard_error_adjudicated": 7,
+          "hard_error_true_positives": 6,
+          "hard_error_precision": 0.8571,
+          "hard_error_precision_wilson_95_ci": [
+            0.4869,
+            0.9743
+          ],
+          "advisory_adjudicated": 17,
+          "advisory_true_positives": 5,
+          "advisory_precision": 0.2941,
+          "advisory_precision_wilson_95_ci": [
+            0.1328,
+            0.5313
+          ],
+          "true_positives_caught_by_industry_baseline": 1,
+          "true_positives_unique_to_hybrid_skills": 10,
+          "industry_baseline_recall_on_verified_tps": 0.0909,
+          "complementary_recall_lift_over_baseline": 0.9091
+        },
+        "SK-04": {
+          "adjudicated_findings": 24,
+          "true_positives": 18,
+          "false_positives": 6,
+          "evaluated_precision": 0.75,
+          "evaluated_precision_wilson_95_ci": [
+            0.551,
+            0.88
+          ],
+          "hard_error_adjudicated": 10,
+          "hard_error_true_positives": 10,
+          "hard_error_precision": 1.0,
+          "hard_error_precision_wilson_95_ci": [
+            0.7225,
+            1.0
+          ],
+          "advisory_adjudicated": 14,
+          "advisory_true_positives": 8,
+          "advisory_precision": 0.5714,
+          "advisory_precision_wilson_95_ci": [
+            0.3259,
+            0.7862
+          ],
+          "true_positives_caught_by_industry_baseline": 2,
+          "true_positives_unique_to_hybrid_skills": 16,
+          "industry_baseline_recall_on_verified_tps": 0.1111,
+          "complementary_recall_lift_over_baseline": 0.8889
+        },
+        "SK-05": {
+          "adjudicated_findings": 24,
+          "true_positives": 14,
+          "false_positives": 10,
+          "evaluated_precision": 0.5833,
+          "evaluated_precision_wilson_95_ci": [
+            0.3883,
+            0.7553
+          ],
+          "hard_error_adjudicated": 17,
+          "hard_error_true_positives": 11,
+          "hard_error_precision": 0.6471,
+          "hard_error_precision_wilson_95_ci": [
+            0.413,
+            0.8269
+          ],
+          "advisory_adjudicated": 7,
+          "advisory_true_positives": 3,
+          "advisory_precision": 0.4286,
+          "advisory_precision_wilson_95_ci": [
+            0.1582,
+            0.7495
+          ],
+          "true_positives_caught_by_industry_baseline": 5,
+          "true_positives_unique_to_hybrid_skills": 9,
+          "industry_baseline_recall_on_verified_tps": 0.3571,
+          "complementary_recall_lift_over_baseline": 0.6429
+        },
+        "SK-06": {
+          "adjudicated_findings": 24,
+          "true_positives": 21,
+          "false_positives": 3,
+          "evaluated_precision": 0.875,
+          "evaluated_precision_wilson_95_ci": [
+            0.69,
+            0.9566
+          ],
+          "hard_error_adjudicated": 17,
+          "hard_error_true_positives": 14,
+          "hard_error_precision": 0.8235,
+          "hard_error_precision_wilson_95_ci": [
+            0.5897,
+            0.9381
+          ],
+          "advisory_adjudicated": 7,
+          "advisory_true_positives": 7,
+          "advisory_precision": 1.0,
+          "advisory_precision_wilson_95_ci": [
+            0.6457,
+            1.0
+          ],
+          "true_positives_caught_by_industry_baseline": 0,
+          "true_positives_unique_to_hybrid_skills": 21,
+          "industry_baseline_recall_on_verified_tps": 0.0,
+          "complementary_recall_lift_over_baseline": 1.0
+        },
+        "SK-07": {
+          "adjudicated_findings": 24,
+          "true_positives": 20,
+          "false_positives": 4,
+          "evaluated_precision": 0.8333,
+          "evaluated_precision_wilson_95_ci": [
+            0.6415,
+            0.9332
+          ],
+          "hard_error_adjudicated": 8,
+          "hard_error_true_positives": 8,
+          "hard_error_precision": 1.0,
+          "hard_error_precision_wilson_95_ci": [
+            0.6756,
+            1.0
+          ],
+          "advisory_adjudicated": 16,
+          "advisory_true_positives": 12,
+          "advisory_precision": 0.75,
+          "advisory_precision_wilson_95_ci": [
+            0.505,
+            0.8982
+          ],
+          "true_positives_caught_by_industry_baseline": 9,
+          "true_positives_unique_to_hybrid_skills": 11,
+          "industry_baseline_recall_on_verified_tps": 0.45,
+          "complementary_recall_lift_over_baseline": 0.55
+        }
+      },
+      "volume_weighted_precision": {
+        "workspace_4skill_full_stream": {
+          "skills_included": [
+            "SK-02",
+            "SK-04",
+            "SK-05",
+            "SK-07"
+          ],
+          "sampled_hard_adjudicated": 41,
+          "sampled_hard_true_positives": 35,
+          "sampled_hard_precision": 0.8537,
+          "total_dedup_hard_findings": 2119,
+          "estimated_hard_true_positives": 1381.7059,
+          "volume_weighted_hard_precision": 0.6521,
+          "total_dedup_advisory_findings": 4031,
+          "estimated_advisory_true_positives": 1785.2341,
+          "volume_weighted_advisory_precision": 0.4429,
+          "total_dedup_all_findings": 6150,
+          "volume_weighted_overall_precision": 0.5149,
+          "per_skill_volume_weights": {
+            "SK-02": {
+              "dedup_hard_findings": 10,
+              "sampled_hard_precision": 1.0,
+              "estimated_hard_true_positives": 10.0,
+              "dedup_advisory_findings": 47,
+              "sampled_advisory_precision": 0.7778,
+              "estimated_advisory_true_positives": 36.5556
+            },
+            "SK-04": {
+              "dedup_hard_findings": 10,
+              "sampled_hard_precision": 1.0,
+              "estimated_hard_true_positives": 10.0,
+              "dedup_advisory_findings": 246,
+              "sampled_advisory_precision": 0.5714,
+              "estimated_advisory_true_positives": 140.5714
+            },
+            "SK-05": {
+              "dedup_hard_findings": 2089,
+              "sampled_hard_precision": 0.6471,
+              "estimated_hard_true_positives": 1351.7059,
+              "dedup_advisory_findings": 3719,
+              "sampled_advisory_precision": 0.4286,
+              "estimated_advisory_true_positives": 1593.8571
+            },
+            "SK-07": {
+              "dedup_hard_findings": 10,
+              "sampled_hard_precision": 1.0,
+              "estimated_hard_true_positives": 10.0,
+              "dedup_advisory_findings": 19,
+              "sampled_advisory_precision": 0.75,
+              "estimated_advisory_true_positives": 14.25
+            }
+          }
+        },
+        "enforced_closure_gate_3skill_subset": {
+          "skills_included": [
+            "SK-02",
+            "SK-04",
+            "SK-07"
+          ],
+          "sampled_hard_adjudicated": 24,
+          "sampled_hard_true_positives": 24,
+          "sampled_hard_precision": 1.0,
+          "total_dedup_hard_findings": 30,
+          "estimated_hard_true_positives": 30.0,
+          "volume_weighted_hard_precision": 1.0,
+          "total_dedup_advisory_findings": 312,
+          "estimated_advisory_true_positives": 191.377,
+          "volume_weighted_advisory_precision": 0.6134,
+          "total_dedup_all_findings": 342,
+          "volume_weighted_overall_precision": 0.6473,
+          "per_skill_volume_weights": {
+            "SK-02": {
+              "dedup_hard_findings": 10,
+              "sampled_hard_precision": 1.0,
+              "estimated_hard_true_positives": 10.0,
+              "dedup_advisory_findings": 47,
+              "sampled_advisory_precision": 0.7778,
+              "estimated_advisory_true_positives": 36.5556
+            },
+            "SK-04": {
+              "dedup_hard_findings": 10,
+              "sampled_hard_precision": 1.0,
+              "estimated_hard_true_positives": 10.0,
+              "dedup_advisory_findings": 246,
+              "sampled_advisory_precision": 0.5714,
+              "estimated_advisory_true_positives": 140.5714
+            },
+            "SK-07": {
+              "dedup_hard_findings": 10,
+              "sampled_hard_precision": 1.0,
+              "estimated_hard_true_positives": 10.0,
+              "dedup_advisory_findings": 19,
+              "sampled_advisory_precision": 0.75,
+              "estimated_advisory_true_positives": 14.25
+            }
+          }
+        }
+      },
+      "supplementary_gated_hard_census_6": {
+        "protocol": "deterministic_stratum_1a_threshold_verification",
+        "primary_sample_protocol": "llm_drafted_with_two_author_nonsystematic_spot_check",
+        "purpose": "Exhaustive verification of the remaining 6 unsampled deduplicated hard_errors on closure-gated SK-02, 04, 07 at the N=28 snapshot (complementing the 24/24 primary stratified sample to verify all 30/30 full-stream gated hard findings).",
+        "exact_threshold_stratum_1a_note": "All 6 unsampled gated hard findings are exact-threshold Stratum-1A checks (4 bloated_rule_file > 4,096 B on SK-02; 2 extreme_uncommitted_blast_radius >= 3,000 untracked files on SK-07) whose true-positive status holds by deterministic byte/file-count threshold definition.",
+        "primary_sample_gated_hard_tp": 24,
+        "primary_sample_gated_hard_n": 24,
+        "supplementary_unsampled_hard_tp": 6,
+        "supplementary_unsampled_hard_n": 6,
+        "full_census_gated_hard_tp": 30,
+        "full_census_gated_hard_n": 30,
+        "full_census_gated_hard_precision": 1.0,
+        "verified_unsampled_items": [
+          {
+            "skill_id": "SK-02",
+            "canonical_project_id": "Single-S06",
+            "finding_kind": "bloated_rule_file",
+            "verdict": "true_positive",
+            "adjudication_protocol": "deterministic_stratum_1a_threshold_verification",
+            "detail": "Root always-on rule file is 4,909 B (> 4,096 B hard budget)."
+          },
+          {
+            "skill_id": "SK-02",
+            "canonical_project_id": "Single-S07",
+            "finding_kind": "bloated_rule_file",
+            "verdict": "true_positive",
+            "adjudication_protocol": "deterministic_stratum_1a_threshold_verification",
+            "detail": "Root always-on rule file is 8,780 B (> 4,096 B hard budget)."
+          },
+          {
+            "skill_id": "SK-02",
+            "canonical_project_id": "Single-S11",
+            "finding_kind": "bloated_rule_file",
+            "verdict": "true_positive",
+            "adjudication_protocol": "deterministic_stratum_1a_threshold_verification",
+            "detail": "Root always-on rule file is 4,899 B (> 4,096 B hard budget)."
+          },
+          {
+            "skill_id": "SK-02",
+            "canonical_project_id": "Single-S19",
+            "finding_kind": "bloated_rule_file",
+            "verdict": "true_positive",
+            "adjudication_protocol": "deterministic_stratum_1a_threshold_verification",
+            "detail": "Root always-on rule file is 5,335 B (> 4,096 B hard budget)."
+          },
+          {
+            "skill_id": "SK-07",
+            "canonical_project_id": "Single-S14",
+            "finding_kind": "extreme_uncommitted_blast_radius",
+            "verdict": "true_positive",
+            "adjudication_protocol": "deterministic_stratum_1a_threshold_verification",
+            "detail": "Non-Git workspace holds >= 3,000 untracked files (> 50 blast-radius limit)."
+          },
+          {
+            "skill_id": "SK-07",
+            "canonical_project_id": "Single-S15",
+            "finding_kind": "extreme_uncommitted_blast_radius",
+            "verdict": "true_positive",
+            "adjudication_protocol": "deterministic_stratum_1a_threshold_verification",
+            "detail": "Non-Git workspace holds >= 3,000 untracked files (> 50 blast-radius limit)."
+          }
+        ]
+      },
+      "baseline_matching_protocol": {
+        "sampling_rule_note": "Deterministic quota sampling selects 24 alerts per skill (n=168) by round-robin taking the first encountered alert across sorted finding_kind buckets (non-probabilistic equal-quota design; volume-weighted 65.21% across the 4 workspace skills is a scenario estimate sensitive to SK-05's 11/17 hard stratum where 1 flip shifts the total by ~5.8 pp).",
+        "per_skill_matching_keys": {
+          "SK-01": {
+            "baseline_tool": "none (CommonMark syntax only; no static linter checks plan search-scope/done-contract semantics)",
+            "matching_key": "unmatched_by_scope_definition",
+            "unmatched_tp_over_tp": "12/12"
+          },
+          "SK-02": {
+            "baseline_tool": "git diff --check + dangling symlink walk",
+            "matching_key": "same_project_and_defect_category",
+            "unmatched_tp_over_tp": "20/20"
+          },
+          "SK-03": {
+            "baseline_tool": "Ruff 0.17.6 (E722,BLE001,S110,PT,B,F811,ARG)",
+            "matching_key": "same_commit_relpath_and_line_within_pm2",
+            "unmatched_tp_over_tp": "10/11"
+          },
+          "SK-04": {
+            "baseline_tool": "Ruff 0.17.6 (E722,BLE001,S110,PT,B,F811,ARG)",
+            "matching_key": "same_relpath_and_line_within_pm2",
+            "unmatched_tp_over_tp": "16/18"
+          },
+          "SK-05": {
+            "baseline_tool": "CommonMark fence closure + relative link existence checker",
+            "matching_key": "same_relpath_and_defect_kind",
+            "unmatched_tp_over_tp": "9/14"
+          },
+          "SK-06": {
+            "baseline_tool": "JSONL parser + TSV column-arity validator",
+            "matching_key": "same_file_and_syntax_kind",
+            "unmatched_tp_over_tp": "21/21"
+          },
+          "SK-07": {
+            "baseline_tool": "git status --porcelain -uall dirty-worktree check",
+            "matching_key": "git_initialized_dirty_worktree_overlap",
+            "unmatched_tp_over_tp": "11/20"
+          }
+        },
+        "all_7_skills_unmatched_tp_share": {
+          "unmatched_tp": 99,
+          "total_tp": 116,
+          "share": 0.8534
+        },
+        "excl_sk01_executed_baseline_unmatched_tp_share": {
+          "unmatched_tp": 87,
+          "total_tp": 104,
+          "share": 0.8365
+        }
+      }
+    }
+  },
+  "threats_to_validity": [
+    "Tier-1 36 scenarios are unit conformance and boundary regression fixtures demonstrating gate semantics, not field prevalence.",
+    "Tier-2 historical replay evaluates SK-01..SK-07 alongside non-overlapping reference linters (Ruff ruff 0.17.6: E722,BLE001,S110,PT,B,F811,ARG, CommonMark link/fence checking, and standard Git hygiene) across N=28 canonical primary engineering projects (deduplicated from 45 physical directories, excluding Meta-G04 self-repo), historical fix: commit diffs, and 4-host session trace slices.",
+    "Evaluated field precision and 95% Wilson confidence intervals are computed over the n=168 (24 per skill across SK-01..SK-07) stratified LLM-drafted adjudication ledger (corpus/index/field_adjudication_ledger.jsonl; two authors jointly spot-checked a non-systematic ~10-30 / 699 subset across all four study ledgers without dual-coder IRR), alongside volume-weighted full-stream precision across workspace-wide scanners; Soundy Stratum-1B advisories surface heuristic review candidates without blocking."
+  ]
+}

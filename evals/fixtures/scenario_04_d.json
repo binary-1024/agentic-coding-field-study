@@ -1,0 +1,30 @@
+{
+  "scenario_id": "scenario_04_d",
+  "skill_id": "SK-04",
+  "summary": "billing module and unit test file",
+  "invocation": {
+    "root": "."
+  },
+  "files": {
+    "src/billing.py": [
+      "def compute_tax(amount: float) -> float:",
+      "    return round(amount * 0.08, 2)"
+    ],
+    "tests/test_billing.py": [
+      "from pathlib import Path",
+      "",
+      "ROOT = Path(__file__).resolve().parents[1]",
+      "",
+      "",
+      "def test_has_compute_tax_signature():",
+      "    src = (ROOT / 'src/billing.py').read_text(encoding='utf-8')",
+      "    assert 'def compute_tax(' in src",
+      "",
+      "",
+      "def test_uses_round_call():",
+      "    with open(ROOT / 'src/billing.py', encoding='utf-8') as fh:",
+      "        body = fh.read()",
+      "    assert 'round(amount * 0.08' in body"
+    ]
+  }
+}

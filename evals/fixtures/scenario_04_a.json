@@ -1,0 +1,32 @@
+{
+  "scenario_id": "scenario_04_a",
+  "skill_id": "SK-04",
+  "summary": "test-suite patch",
+  "invocation": {
+    "input": [
+      "change.diff"
+    ]
+  },
+  "files": {
+    "change.diff": [
+      "diff --git a/tests/test_parser.py b/tests/test_parser.py",
+      "--- a/tests/test_parser.py",
+      "+++ b/tests/test_parser.py",
+      "@@ -1,12 +1,13 @@",
+      " import pytest",
+      " from app.parser import parse",
+      " ",
+      "+@pytest.mark.skip(reason=\"flaky on CI\")",
+      " def test_parse_numbers():",
+      "     out = parse(\"1,2,3\")",
+      "-    assert out == [1, 2, 3]",
+      "-    assert len(out) == 3",
+      "-    assert out[0] == 1",
+      "+    print(out)",
+      " ",
+      "+def test_parse_empty():",
+      "+    result = parse(\"\")",
+      "+    print(result)"
+    ]
+  }
+}

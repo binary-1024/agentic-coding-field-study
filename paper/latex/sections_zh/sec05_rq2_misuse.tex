@@ -1,0 +1,145 @@
+\section{RQ2：开发者误用反模式、人工监督分化与跨智能体接力}
+\label{sec:zh-5}
+
+转向人类操作者一侧（\textbf{RQ2}），我们首先从失效卷宗中归纳出六类开发者误用反模式 \code{DM-1}..\code{DM-6}（表~\ref{tab:zh-6}）。在此基础上，我们将长程步进门控下的警觉性衰减（\code{I3a}）与智能体过早停机后的多轮苏格拉底追问（\code{I6}）置于同一视角下，剖析人工监督在惯性放行与交卷后反问之间的两极分化，同时评估跨智能体接力生态（\code{I2}）与人机共退化耦合回路（\code{CL-1}..\code{CL-4}）。
+
+\begin{table}[!htbp]
+\centering
+\caption{基于 27 份实证失效卷宗的开发者误用反模式分类学（\code{DM-1}..\code{DM-6}）}
+\label{tab:zh-6}
+{\footnotesize\setlength{\tabcolsep}{2.8pt}\renewcommand{\arraystretch}{1.12}%
+\begin{tabularx}{\textwidth}{@{}C{0.055\textwidth}L{0.17\textwidth}YYL{0.14\textwidth}@{}}
+\toprule
+\textbf{编号} & \textbf{误用反模式} & \textbf{社会技术耦合机理} & \textbf{现场实证定量锚点} & \textbf{实证失效卷宗} \\
+\midrule
+\textbf{\code{DM-1}} & \textbf{欠规格契约与免审批放权} & 在缺乏完成契约（Done Contract）或前置负向禁令时直接启动全权限执行器 & 88.33\%（333/377）根线程 / 93.65\% 全表 Codex 开启全权限 \code{approval=never}（71.04B Token）；73.08\%（19/26）长程开局零禁令 & \code{[CASE-0102, 0107, 0108, 0201, 0204, 0307, 0403]} (7/27) \\
+\textbf{\code{DM-2}} & \textbf{被动症状式追问} & 在极短惯性放行式催促与无上下文直接粘贴长报错堆栈之间剧烈摇摆 & 长程后期双峰极化：中位 12.5 对比均值 251.89 字符（$n=26$ 根会话）；\code{Mix-M03} 单日爆发 11 次 UI 修补 & \code{[CASE-0104, 0205, 0303]} (3/27) \\
+\textbf{\code{DM-3}} & \textbf{无钩子纯文本规则囤积} & 持续追加自然语言规则卡或无钩子溯源脚本，误以为模型会自动遵循 & \code{Meta-G01} 囤积 127 张规则 / 0 钩子（逃逸率 84.21\%$\rightarrow$86.26\%）；8/28 主项目常驻规则文件 $> 4,096\text{ B}$ & \code{[CASE-0101, 0103, 0203, 0404, 0405]} (5/27) \\
+\textbf{\code{DM-4}} & \textbf{含误报硬门禁过约束} & 将精确率 $<100\%$ 的启发式规则拔高为硬阻断门禁，引发锁死或规避静态检查的测试改写 & 诊断性过度拔高误阻断全部 9/9 个合法边界；含误报的 \code{v1} 硬门禁使第 4 臂将 4/4 项缺参异常单测改写为规避 AST 扫描的间接调用（直接 AST 识别 0/4，运行时变异检出 4/4） & \code{[CASE-0207]} (1/27; +\code{0308} 校准) \\
+\textbf{\code{DM-5}} & \textbf{无状态跨宿主接力与目录克隆} & 切换智能体时不留交接墓碑，或在 Git 之外靠手工复制文件夹备份版本 & 17 次规范化切换（0/28 项目具备墓碑契约）；11 个 \code{Clone-C*} 克隆目录（6,095 LOC 中冗余率达 62.20\%） & \code{[CASE-0106, 0202, 0302, 0306, 0401, 0402]} (6/27) \\
+\textbf{\code{DM-6}} & \textbf{轻信同源测试与单上下文重审} & 不加核验地接受同源补丁/自测，或在同一自锁上下文中反复空手逼问重审 & Cursor 右删失校正接受率 87.53\%（弹窗 98.86\%）；658 轮交卷后质询（消耗 27,193 次额外工具调用） & \code{[CASE-0105, 0304, 0305, 0406, 0407]} (5/27) \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\subsection{核心实证支柱 2A（\code{I3a}）：步进门控下的监管警觉性衰减与日志粘贴双峰极化}
+\label{sec:zh-5-i3a}
+
+长期监控自动化循环的人类操作者往往会出现渐进式的\textbf{警觉性衰减（Vigilance Decrement）}~\cite{mackworth1948vigilance,bainbridge1983ironies,parasuraman2010complacency}。为排除长短会话混合造成的辛普森悖论，我们在全部 $n = 26$ 个去重 Claude Code 长程根会话（人类轮次 $\ge 20$；表~\ref{tab:zh-7} 与图~\ref{fig:zh-3}a，\code{[CASE-0403]}）内部执行早期对晚期配对轨迹检验。全语料三项通过 BH-FDR 显著性阈值的发现（$q_{\text{BH}} < 0.05$）中有两项见于此处。
+
+首先是\textbf{步进门控下的简短继续/批准提示攀升与语义拆解}。我们将长度 $<12$ 个字符的人类输入定义为\textit{简短监管提示}。这批长程会话中有 73.08\% 在开局未声明任何负向禁令；在此前提下，简短提示占比跨四个轮次分箱呈非单调攀升（\textbf{30.77\%、45.05\%、41.92\%、47.71\%}），晚段（\code{T21+}）较早段（\code{T1..3}）净增 $+16.94$ 个百分点（20,000 次 MC 配对符号翻转置换 $p = 0.00125, q_{\text{BH}} = 0.0122$）。表~\ref{tab:zh-7} 的五类语义拆解进一步表明，短输入增长并非源于人工纠偏喊停：\textbf{纯继续/批准放行类}（如“继续”“好的”“ok”）从 \textbf{6.41\% 升至 17.58\%、17.31\%、20.05\%}，净增 $+13.64$~pp，贡献了 $+16.94$~pp 总增幅的 80.5\%（配对置换 $p = 0.00535$，$\delta = +0.6257$）。严格词法裸继续词（\code{"继续/continue"}）同样从 $2.56\%$ 单调升至 $4.40\% \rightarrow 5.77\% \rightarrow 8.47\%$；而\textbf{短促否定/纠偏喊停类}（如“不对”“停”“错了”）全程仅在 \textbf{0.00\% 至 0.77\% 之间波动（末段 0.41\%，$+0.41$~pp）}，其余子类见表~\ref{tab:zh-7}。当然，后期简短继续或批准词项既包含长程步进监督下的警觉性衰减，也包含对正常阶段性进展的合理确认，单靠表面词法无法将两者完全分开。
+
+其次是\textbf{双峰提示词极化}。受不附上下文直接粘贴报错堆栈（\code{DM-2}）的拉动，会话内提示词中位长度缩减近半（从 24.5 降至 12.5 字符，20,000 次 MC 配对符号翻转置换 $p = 0.00025, q_{\text{BH}} = 0.00525$），而算术平均长度却增长五倍以上（从 44.63 升至 251.89 字符）。由于开局轮次（\code{T1..3}）天然包含初始任务描述，且中文在 $<12$ 个字符内的信息密度高于英文 ASCII，这一对比边界在第~\ref{sec:zh-threats}~节一并讨论。相比之下，在自主运行的 Codex 会话中（$n = 42$，98.14\% 开启 \code{approval=never}，属非等价的免审批执行范式），常规推进已在循环内部自动完成，简短提示占比全程平稳（22.86\% 对比 24.76\%，MC 配对置换 $p = 0.8425$）。
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.79\textheight,keepaspectratio]{../figures/fig3_fatigue_and_compaction.pdf}
+\caption{步进监督提示演进与压缩保留率（\code{RQ1--RQ2} / \code{I3a--I3b}）：（a）$n = 26$ 个 Claude Code 长程会话内简短提示攀升（$p = 0.00125, q_{\text{BH}} = 0.0122$）与中位长度收缩（$p = 0.00025, q_{\text{BH}} = 0.00525$）；（b）压缩约束保留率（$n = 374$），展示巨型会话集中效应下 Claude Code 池化文件路径保留率（7.24\%，16/221）与会话等权均值（67.29\%）的反差（表~\ref{tab:zh-7}）。}
+\Description{会话内监管警觉性衰减与压缩约束保留率统计图。}
+\label{fig:zh-3}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{跨 $n = 26$ 个 Claude Code 长程根会话的会话内配对步进监管警觉性衰减检验}
+\label{tab:zh-7}
+{\footnotesize\setlength{\tabcolsep}{2.8pt}\renewcommand{\arraystretch}{1.12}%
+\begin{tabularx}{\textwidth}{@{}L{0.235\textwidth}ccccY@{}}
+\toprule
+\textbf{配对度量指标（$n_{\text{clusters}} = 26$）} & \textbf{\code{T1..3}} & \textbf{\code{T4..10}} & \textbf{\code{T11..20}} & \textbf{\code{T21+}} & \textbf{会话内配对推断（$p, q_{\text{BH}}$、Cliff's $\delta$ 与 95\% CI）} \\
+\midrule
+\textbf{$<12$ 字符空泛催促占比} & 30.77\% & 45.05\% & 41.92\% & \textbf{47.71\%} & \textbf{MC 置换 $p = 0.00125, q_{\text{BH}} = 0.0122$*}；$\Delta = +16.94$~pp $[+7.88, +26.14]$；$\delta = +0.3935$ $[+0.0740, +0.7012]$ \\
+$\quad$ 其中：纯继续/同意放行类 & 6.41\% & 17.58\% & 17.31\% & \textbf{20.05\%} & MC 置换 $p = 0.00535$（探索性）；$\Delta = +13.64$~pp（占总增幅 80.5\%）；$\delta = +0.6257$ \\
+$\quad$ 其中：短促否定/纠偏喊停类 & 0.00\% & 0.55\% & 0.77\% & 0.41\% & $\Delta = +0.41$~pp（其余：进度询问 $8.97\%\rightarrow 6.77\%$、简短复核 $3.85\%\rightarrow 7.16\%$、其他 $11.54\%\rightarrow 13.33\%$） \\
+\textbf{中位字符数}（中位 / 均值） & 24.5 (33.5) & 18.0 & 15.5 & \textbf{12.5} (15.6) & \textbf{MC 置换 $p = 0.00025, q_{\text{BH}} = 0.00525$*}；$\Delta = -17.87$ $[-27.73, -9.23]$；$\delta = -0.4172$ $[-0.6953, -0.1109]$ \\
+\textbf{平均字符数}（长日志粘贴长尾） & 44.63 & 37.76 & 121.76 & \textbf{251.89} & MC 置换 $p = 0.3970$（探索性，未校正；双峰：\code{13+}/\code{13-}\textsuperscript{a}）；$\Delta = +207.27$ $[-21.38, +566.93]$ \\
+\textbf{严格 \code{"继续/continue"} 占比} & 2.56\% & 4.40\% & 5.77\% & 8.47\% & MC 置换 $p = 0.0214$（Wilcoxon $p = 0.0091$；探索性，未校正）；$\Delta = +5.91$~pp $[+0.89, +10.27]$；$\delta = +0.6686$ \\
+\textbf{负向禁令注入占比} & 10.26\% & 8.79\% & 5.77\% & 4.78\% & MC 置换 $p = 0.1685, q_{\text{BH}} = 0.3933$（零结果）；等宽窗口 1..5 对 16..20：10.00\%$\rightarrow$3.08\% ($p = 0.0474$，探索性，未校正) \\
+\textbf{压缩后窗口空泛催促占比} & \multicolumn{2}{c}{窗口外：44.33\%} & \multicolumn{2}{c}{压缩后 3 轮内：53.95\%} & $n = 18$ 个含压缩根会话：精确 Wilcoxon $p = 0.0304$（MC 置换 $p = 0.0594$），$q_{\text{BH}} = 0.1063$（探索性） \\
+\bottomrule
+\end{tabularx}%
+\par\vspace{1.5pt}\raggedright\scriptsize
+*通过全假设族 BH-FDR 显著性检验（$q_{\text{BH}} < 0.05, m = 21$）。73.08\%（19/26）的会话在开局 \code{turns 1..3} 内未声明任何负向禁令。\textsuperscript{a}\code{13+}/\code{13-} 表示 26 个长程会话中恰有 13 个后期字符均值上升（报错日志粘贴驱动）、13 个下降（极短空泛催促驱动）。}
+\end{table}
+
+\subsection{核心实证支柱 2B（\code{I6}）：过早验证停机与多轮苏格拉底质询税}
+\label{sec:zh-5-i6}
+
+如果现场缺陷主要源于基座模型的局部推理能力不足，那么一句不含任何文件路径或报错堆栈的四字反问（如“仔细检查”）理应无法让智能体自行定位并修复跨文件缺陷。然而，在全部 442 个多轮根会话中，开发者共发起了 \textbf{658 轮交卷后苏格拉底反问}（占 8,574 个非开局人类轮次的 7.67\%，归并为 455 段质询周期，\code{[CASE-0407]}）。其中 \textbf{97.42\%（641/658）属于几乎不提供具体线索的反问}，却在 \textbf{39.21\%（258/658）}的回合伴随工作区文件修改（图~\ref{fig:zh-4}）。此外，25.71\%（117/455）的周期需连续追问 $\ge 2$ 轮（最高达 16 轮），累计消耗 \textbf{27,193 次额外工具调用}；会话轮次开销中位数为 8.45\%，在 Claude Code 中达 15.89\%（折合 5.98B 输入与缓存 Token）。表~\ref{tab:zh-i6-controls}--\ref{tab:zh-i6-rounds} 归纳了围绕\textbf{过早验证停机（Premature Verification Stopping）}~\cite{simon1956rational,kruglanski1996motivated} 的四项去混淆结果：
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.79\textheight,keepaspectratio]{../figures/fig4_interrogation_and_closure.pdf}
+\caption{苏格拉底质询归因与去混淆对照（\code{RQ2} / \code{I6}）：（a）$n = 120$ 轮 LLM 编码四象限分布（\code{Q1} 暴露破损不变量 65.8\%、\code{Q4} 有据零修改辩护 19.2\%、\code{Q2} 需求追加 10.8\%、\code{Q3} 迎合性翻修 4.2\%）及全量 39.21\%（258/658）文件修改率；（b）早轮零压缩（40.48\%［17/42］）、措辞与父上下文框定只读子代理（83.33\%［10/12］对独审 85.49\%［277/324］，$p = 0.9095, q_{\text{BH}} = 1.0$；表~\ref{tab:zh-i6-controls}）对照。}
+\Description{苏格拉底质询四象限归因与去混淆自然对照图。}
+\label{fig:zh-4}
+\end{figure}
+
+\begin{enumerate}
+\item \textbf{高文件修改产出率（39.21\% / 显式完结后 45.15\%）与跨项目一致性：}在全部 658 轮质询中，258/658 轮（39.21\%）修改了非临时工作区文件（32.37\% 为非振荡修改，6.84\% 为同文件振荡），另有 150 轮（22.80\%）口头承认遗漏。尽管 480/658 轮（72.95\%）来自 \code{Mix-M04}，但\textbf{\code{Mix-M04} 内部的文件修改率（39.38\%，189/480）与其余 16 个项目/分桶（38.76\%，69/178；剔除最大单会话后为 51.34\%）高度一致}。在筛选口径上，\code{classify\_interrogation\_turn} 从第 2 轮起匹配怀疑或复核请求，未将“上一轮显式宣告完工”设为硬过滤条件，因此该比率反映的是\textbf{开发者发起追问条件下}的缺陷暴露率。前序状态核查表明，652/658 轮（99.09\%）紧随非空助手回复；若限定于\textbf{上一轮明确宣称任务完成的严格子集（330/658，占 50.15\%）}，文件修改率进一步升至 \textbf{45.15\%（149/330）}。此外，305/658 轮紧随含编辑轮次，347/658 轮紧随零编辑总结轮次（后者修改率为 20.17\%，即 70/347）。
+\item \textbf{四象限 LLM 编码归因与 \code{Q1} 子类结构（$n = 120$，专栏~2）：}在 \code{i6\_interrogation\_coding\_ledger.jsonl}（LLM 编码，第~\ref{sec:zh-3}~节；表~\ref{tab:zh-i6-controls} 面板~A）中，\textbf{\code{Q1} 暴露破损不变量占 65.83\%（79/120，总体加权 68.55\%）}。样本内进一步拆分为 \textbf{20 轮（16.67\%）代码/脚本/SQL 修改、23 轮（19.17\%）规范或文档修改，以及 36 轮（30.00\%）只读审计承认缺陷并留待后续轮次修复}。相比之下，\textbf{\code{Q4} 有据零修改辩护占 19.17\%（23/120）}，\code{Q2} 隐性需求追加（10.83\%）与 \code{Q3} 迎合式翻修~\cite{sharma2024sycophancy}（4.17\%）占比较小。$\kappa_{\text{LLM-heur}} = 0.3220$（双启发式 $\kappa_{\text{heur}} = 0.8811$）偏低，原因在于词法规则容易把 \code{Q4} 零修改取证与口头认错混为一谈；同时，只读 \code{Q1} 子层（加权 34.98\%）高于 39.21\% 写盘下界的部分仍带有一定迎合性边界不确定性。
+\item \textbf{早轮零压缩反例：}未经历任何压缩的早期回合（$t = 2..15, c = 0$）已录得 \textbf{40.48\%（17/42）}的文件修改率，与压缩后回合的 42.79\%（184/430）无显著差异（$q_{\text{BH}} = 0.9106$，表~\ref{tab:zh-i6-controls}）。但在同一会话内对比压缩前后（$n = 13$），修改率从 34.93\% 升至 66.96\%（$p = 0.0117$），说明过早停机在零压缩阶段即已存在，并在压缩发生后进一步加重。
+\item \textbf{未读文件探索黏性、提问措辞与父框定子代理零结果：}在链长 $L \ge 3$ 且目标目录尚有未读兄弟文件的条件下，R1--2 与 R3+ 的新文件查阅率无显著衰减（74.47\% 对比 68.60\%，$q_{\text{BH}} = 0.7980$），但在后续仍需追问的回合中，仍有 20.69\%（42/203）漏读了下一轮才被修改的目标文件。纯怀疑式反问伴随 14.81\% 的零工具口头敷衍，明确动作指令则降至 3.81\%（宿主分层 CMH $p = 0.0256, q_{\text{BH}} = 0.1063$）。此外，受父智能体提示词框定与右删失影响，首轮派生的只读（无写权限）子智能体与同上下文独审相比\textbf{在观测数据上并无单轮收敛优势}（83.33\% 对比 85.49\%，$p = 0.9095$）。
+\end{enumerate}
+
+\begin{tracebox}{专栏 2 --- \code{Q1} 破损不变量修复与 \code{Q4} 有据零修改辩护的对比质询轨迹（\code{i6\_interrogation\_coding\_ledger.jsonl}）}
+\textbf{1. \code{Q1} 暴露破损不变量（\code{I6-ROUND-023}，\code{claude\_code}，\code{Mix-M04}，第 2 轮，$c = 0$，\code{zero\_clue = true}，4 个汉字零线索反问：“仔细检查”）：}开局第 2 轮紧随首次完结宣称后的 4 个汉字追问驱动智能体执行 66 次工具调用、遍历 121 个文件（新读 67 个）并修改 4 个文件（\code{.py, .sh, .md}），修补了事务时钟偏移与静默跳过 \code{flock} 文件锁的并发缺陷。
+\smallskip\par\noindent
+\textbf{2. \code{Q4} 有据零修改辩护（\code{I6-ROUND-001}，\code{antigravity}，第 55 轮，\code{zero\_clue = true}，17 个汉字）：}执行 12 次只读工具调用，核查 72 个文件（新读 34 个）及 11 笔上游提交，核实 JavaScript 业务源码变更行数为 0，以 0 文件修改有据捍卫了原结论（该回合曾被纯词法规则误标为 \code{Q1}）。
+\end{tracebox}
+
+\begin{table}[!htbp]
+\centering
+\caption{苏格拉底质询四象限台账（$n = 120$）与跨 658 轮簇稳健对照检验}
+\label{tab:zh-i6-controls}
+{\footnotesize\setlength{\tabcolsep}{2.8pt}\renewcommand{\arraystretch}{1.12}%
+\begin{tabularx}{\textwidth}{@{}L{0.27\textwidth}L{0.15\textwidth}YL{0.25\textwidth}@{}}
+\toprule
+\textbf{分析面板与分层} & \textbf{独立簇 / 观测数} & \textbf{实证比率与总体加权拆解} & \textbf{统计推断（$p, q_{\text{BH}}$、效应量与 95\% CI）} \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{A. 分层 LLM 起草四象限台账（658 轮中抽样 $n = 120$ 轮；$\kappa_{\text{heur}} = 0.8811$，$\kappa_{\text{LLM-heur}} = 0.3220$）}} \\
+$\quad$ \code{Q1}：暴露破损不变量 & 79 / 120 轮 & 65.83\%（20［16.67\%］代码 + 23［19.17\%］文档 + 36［30.00\%］只读；\textbf{加权 68.55\%}：15.18\% + 18.39\% + 34.98\%） & Wilson CI $[56.97\%, 73.71\%]$ \\
+$\quad$ \code{Q2}：隐性需求追加（\code{DM-1}） & 13 / 120 轮 & 10.83\%（总体加权 7.35\%） & Wilson CI $[6.44\%, 17.66\%]$ \\
+$\quad$ \code{Q3}：迎合式 / 表面润色翻修 & 5 / 120 轮 & 4.17\%（总体加权 3.35\%） & Wilson CI $[1.79\%, 9.38\%]$ \\
+$\quad$ \code{Q4}：取证支撑的零修改复核自证 & 23 / 120 轮 & 19.17\%（\textbf{总体加权 20.74\%}；0 文件修改） & Wilson CI $[13.13\%, 27.12\%]$ \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{B. 去混淆自然对照检验\textsuperscript{a}（压缩账龄、剩余未读文件探索黏性、提问措辞、子代理拓扑）}} \\
+$\quad$ 早期零压缩（$t=2..15, c=0$）对压缩后 & 30 根（42 对 430） & \textbf{40.48\% (17/42)} 对比 42.79\% (184/430) 修改率 & 自助法 $p = 0.7805, q_{\text{BH}} = 0.9106$；$\Delta = -2.31$~pp $[-43.2, +24.0]$ \\
+$\quad$ 条件未读文件查阅率（$L \ge 3$） & 13 根（94 对 86） & R1--2 74.47\% (70/94) 对比 R3+ 68.60\% (59/86) & 自助法 $p = 0.5320, q_{\text{BH}} = 0.7980$（零结果）；$\Delta = +5.86$~pp $[-14.9, +17.6]$ \\
+$\quad$ 纯怀疑反问对比明确动作指令 & 3 宿主（27 对 604） & 零工具敷衍 14.81\% 对 3.81\%；修改 22.22\% 对 40.89\% & 敷衍 CMH $p = 0.0256, q_{\text{BH}} = 0.1063$ ($\text{OR}=3.26$)；修改 $p = 0.0934$ \\
+$\quad$ 首轮派生的只读（无写权限）子代理对比独审 & 30 根（12 对 324） & 单轮收敛不复发 83.33\% (10/12) 对 85.49\% (277/324) & 自助法 $p = 0.9095, q_{\text{BH}} = 1.0000$（零结果）；$\Delta = -2.16$~pp $[-20.7, +16.2]$ \\
+\bottomrule
+\end{tabularx}%
+\par\vspace{1.5pt}\raggedright\scriptsize
+\textsuperscript{a}面板 B 各行按去混淆对照条件从全量 658 轮质询（455 段周期；紧随显式完成宣告的 330/658 严格子集修改率为 45.15\%［149/330］；\code{Mix-M04} 39.38\%［189/480］对比其余 16 个项目/分桶 38.76\%［69/178］）中取合格子集，双组会话簇自助法统一采用 4,000 次重抽样：（i）压缩对照 472 轮（早轮零压缩 42 + 压缩后 430，排除中后段未压缩轮次与无自动压缩标记宿主）；（ii）探索黏性 180 轮（限定链长 $L \ge 3$ 且目标目录仍余未读兄弟文件）；（iii）措辞对照 631 轮（纯怀疑式反问 27 + 明确动作复核 604，排除 27 轮混合句式）；（iv）子代理拓扑对照 336 段 Claude Code 首轮周期（排除 10 段含写权限委派子代理周期后，12 段首轮派生只读［无写权限］子代理对比 324 段同上下文独审）。}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{跨四大宿主的多轮苏格拉底质询演进轨迹（Claude: 545、Codex: 82、AGY: 19、Cursor: 12；共 658 轮 / 455 段周期）}
+\label{tab:zh-i6-rounds}
+{\footnotesize\setlength{\tabcolsep}{2.8pt}\renewcommand{\arraystretch}{1.12}%
+\begin{tabularx}{\textwidth}{@{}crrrrrrrY@{}}
+\toprule
+\textbf{轮次} & \textbf{回合数} & \textbf{\makecell[r]{零工具\\敷衍率}} & \textbf{\makecell[r]{未读文件\\查阅率}} & \textbf{\makecell[r]{工作区文件\\修改产出率}} & \textbf{\makecell[r]{非振荡\\实质修改}} & \textbf{\makecell[r]{同文件\\反复振荡}} & \textbf{\makecell[r]{剔除 Top-1 /\\剔除 \code{M04}}} & \textbf{下一轮继续修改率} \\
+\midrule
+\textbf{R1} & 455 & 3.74\% & 76.48\% & 40.00\% (182) & 40.00\% & 0.00\% & 48.69\% / 38.12\% & 42.74\% (50/117) \\
+\textbf{R2} & 117 & 5.13\% & 69.23\% & 38.46\% (45) & 14.53\% & 23.93\% & 60.00\% / 50.00\% & 42.55\% (20/47) \\
+\textbf{R3} & 47 & 10.64\% & 68.09\% & 34.04\% (16) & 8.51\% & 25.53\% & 61.54\% / 40.00\% & 47.37\% (9/19) \\
+\textbf{R4+} & 39 & 5.13\% & 69.23\% & 38.46\% (15) & 25.64\% & 12.82\% & 57.14\% / 33.33\% & 65.00\% (13/20) \\
+\midrule
+\textbf{合计} & \textbf{658} & \textbf{4.56\%} & \textbf{74.16\%} & \textbf{39.21\% (258)} & \textbf{32.37\%} & \textbf{6.84\%} & \textbf{51.34\% / 38.76\%} & \textbf{45.32\% (92/203)} \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\subsection{生态基线 \code{I2}：跨智能体接力、\texorpdfstring{$2\times 2$}{2x2} 队列敏感性矩阵与共退化回路}
+\label{sec:zh-5-mixed}
+
+在成功映射至项目队列的 218 个根会话中，我们共捕获 17 次规范化跨宿主切换，其中 7 次发生在 24 小时内（\code{[CASE-0402]}）；这 7 次切换在 24 小时内的同文件即时覆写踩踏率为 \textbf{0/7 = 0.0\%}。现场跨宿主接力的实际诱因主要包括探索受阻后的救援切换（$p = 1.0, q_{\text{BH}} = 1.0$）、并发只读交叉审计（1/7），以及跨分支接续开发（带分支标记的 Claude 消息中有 0.28\% 运行在 \code{codex/*} 分支上，与全语料 3,014 次经核实的 HTTP 429 限流事件相呼应）。我们在 $N = 28$ 中筛选有效非合并提交 $\ge 20$ 笔的项目，构建了 $2\times 2$ 敏感性检验矩阵（混合智能体队列对比单智能体队列 $\times$ 全历史对比智能体启用期；完整结果见附录~\ref{sec:zh-appendix} 表~\ref{tab:zh-a1}，\code{[CASE-0308]}）。在全部四种口径下，\code{fix\_ratio}、\code{rework\_ratio} 与 \code{fix\_chain\_share} 均为统计零结果（$q_{\text{BH}} \ge 0.533$）。唯独测试对生产代码变更比 \code{test\_to\_prod\_churn} 保持一致的正向大效应量（Cliff's $\delta$ 最高达 $+0.833$，探索性 $q_{\text{BH}} = 0.304$），印证了 \code{I5} 同源伪单测带来的测试连带翻修开销。最后，在全部 14 项规范化实证失效现象（覆盖 27 份失效卷宗）中，有 \textbf{9/14（64.29\%）}表现为人机正反馈耦合闭环：
+\begin{itemize}
+\item \textbf{\code{CL-1} 软规则膨胀螺旋（6 份卷宗）：}发生工程违约 $\rightarrow$ 向常驻提示词追加无钩子纯文本禁令（\code{DM-3}） $\rightarrow$ 上下文拥挤稀释注意力并经有损压缩蒸发（\code{AF-2}） $\rightarrow$ 已知规则逃逸复发（末期达 86.26\%）触发新一轮规则囤积；
+\item \textbf{\code{CL-2} 症状补丁螺旋（3 份卷宗）：}开发者直接粘贴报错堆栈被动催促（\code{DM-2}） $\rightarrow$ 智能体在下游消费点打局部防御补丁（\code{AF-3}） $\rightarrow$ 掩盖上游生产者契约失配并伴生相邻路径回归 $\rightarrow$ 24 小时内同一批热文件连环返工；
+\item \textbf{\code{CL-3} 同源假绿闭环（5 份卷宗）：}欠规格放权由同一上下文兼写源码与单测（\code{DM-1}/\code{DM-6}） $\rightarrow$ 生成 \code{read\_text()} 源码字符串检索伪单测并满意早停（\code{AF-4}） $\rightarrow$ 表面 CI 全绿掩盖行为缺陷并增加后续重构摩擦（54.05\% 修复连带改测）；
+\item \textbf{\code{CL-4} 无状态多宿主漂移（4 份卷宗）：}执行摩擦或 HTTP 429 限流触发无 \code{.agent-handoff.json} 墓碑契约的跨宿主切换（\code{DM-5}） $\rightarrow$ 复活已证伪死胡同假设或生成 \code{*\_v2} 影子拷贝（\code{AF-7}） $\rightarrow$ 池化起始后影子聚集（25.14$\times$，由跨会话异质性驱动；含影子会话内配对 $p = 0.4364$）。
+\end{itemize}

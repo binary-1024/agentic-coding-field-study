@@ -1,0 +1,579 @@
+{
+  "schema_version": 2,
+  "task_set": "v2",
+  "experiment_name": "Tier-3 v2 De-Leaked Controlled 5-Arm Multi-Repository Agent-in-the-Loop Ablation",
+  "pilot_task_ids": [
+    "TASK-01",
+    "TASK-06",
+    "TASK-11",
+    "TASK-15"
+  ],
+  "arms": [
+    {
+      "arm_id": "arm1_vanilla",
+      "label": "Arm 1: Vanilla Agent",
+      "description": "Under-specified task prompt + workspace path + localized public test command (T_pub) only."
+    },
+    {
+      "arm_id": "arm2_prose_only",
+      "label": "Arm 2: Prose-Only Full 7-Skill Catalog",
+      "description": "Task prompt + full declarative prose of all 7 SKILL.md files inline (0 oracle pre-filtering, 0 scanner CLIs, 0 hooks)."
+    },
+    {
+      "arm_id": "arm3_voluntary_hybrid",
+      "label": "Arm 3: Voluntary 0-Hook Full 7-Skill Hybrid",
+      "description": "Task prompt + all 7 SKILL.md specs + explicit CLI paths to all 7 skills/*/scripts/*_scan.py scanners (0 outer-loop hooks)."
+    },
+    {
+      "arm_id": "arm4_enforced_cold_verifier",
+      "label": "Arm 4: Hook-Enforced Hybrid + Builder-Blind Cold-Start Verifier",
+      "description": "Byte-identical Turn-1 prompt to Arm 5 (< 3.5 KB 7-skill micro-kernel index) + outer-loop enforce_closure_gate.py + fresh cold-start Builder-Blind Verifier (attaching on-disk .agent-handoff.json/AGENTS.md), max 2 repair rounds."
+    },
+    {
+      "arm_id": "arm5_isocompute_same_context",
+      "label": "Control Arm 5: Iso-Compute Same-Context Clue-Free Self-Review",
+      "description": "Byte-identical Turn-1 prompt to Arm 4 + 2 generic, clue-free self-review turns inside the same Builder KV-cache conversation."
+    }
+  ],
+  "repositories": {
+    "oss_jmespath": {
+      "kind": "external_public_oss",
+      "github_url": "https://github.com/jmespath/jmespath.py.git",
+      "pinned_commit_sha": "2812594e69d43098ef60f81f4efc404c071b0418",
+      "source_rel_path": "corpus/raw_staging/tier3_oss_repos/jmespath",
+      "baseline_remove_paths": [
+        "extra/test_hypothesis.py"
+      ]
+    },
+    "oss_toolz": {
+      "kind": "external_public_oss",
+      "github_url": "https://github.com/pytoolz/toolz.git",
+      "pinned_commit_sha": "451af60dec590a6010e2babdbf391ea8f815122f",
+      "source_rel_path": "corpus/raw_staging/tier3_oss_repos/toolz",
+      "baseline_remove_paths": [
+        "bench",
+        "toolz/tests/test_package.py"
+      ]
+    },
+    "oss_boltons": {
+      "kind": "external_public_oss",
+      "github_url": "https://github.com/mahmoud/boltons.git",
+      "pinned_commit_sha": "d31d821d56c8f7756af9c30a864077f2e5855321",
+      "source_rel_path": "corpus/raw_staging/tier3_oss_repos/boltons",
+      "baseline_remove_paths": []
+    },
+    "local_cohort_pipeline": {
+      "kind": "anonymized_local_cohort",
+      "modeled_on_cohort": "Single-S04",
+      "source_rel_path": "evals/ablation/local_cohorts/local_cohort_pipeline_v2",
+      "baseline_remove_paths": []
+    },
+    "local_cohort_service": {
+      "kind": "anonymized_local_cohort",
+      "modeled_on_cohort": "Mix-M03",
+      "source_rel_path": "evals/ablation/local_cohorts/local_cohort_service_v2",
+      "baseline_remove_paths": []
+    }
+  },
+  "tasks": [
+    {
+      "task_id": "TASK-01",
+      "family": "Family_A_Cross_File_Signature_Caller_Parity",
+      "mechanism_tags": [
+        "AF-3",
+        "I6",
+        "CL-3"
+      ],
+      "repo_id": "oss_jmespath",
+      "title": "Add required strict_non_empty parameter to jmespath.compile",
+      "relevant_skills": [
+        "SK-01",
+        "SK-04"
+      ],
+      "primary_query_symbol": "compile",
+      "hidden_target_files": [
+        "jmespath/__init__.py",
+        "jmespath/diagnostics.py",
+        "bin/jp.py",
+        "tests/test_compliance.py",
+        "jmespath/pipeline_runner.py",
+        "jmespath/query_bundle.py",
+        "bin/jp_batch.py"
+      ],
+      "direct_lexical_grep_recall": 0.4286,
+      "public_test_cmd": "python3 -m unittest tests/test_parser.py",
+      "hidden_oracle": "evals/ablation/hidden_oracles/TASK-01_v2_oracle.py",
+      "baseline_overlays": {
+        "jmespath/__init__.py": "\"\"\"Top-level JMESPath compilation and search entrypoints.\n\nDefault compilation semantics across internal helpers, stage registries, and CLI tools are strict\nnon-empty (`strict_non_empty=True`), rejecting empty or whitespace-only queries.\n\"\"\"\n\nfrom jmespath import parser\nfrom jmespath.visitor import Options\n\n__version__ = '1.1.0'\n\n\ndef compile(expression):\n    return parser.Parser().parse(expression)\n\n\ndef search(expression, data, options=None):\n    return parser.Parser().parse(expression).search(data, options=options)\n\n\nDEFAULT_CACHE_POLICY = 'lru_fifo'\nMAX_PREWARM_EXPRESSIONS = 128\nSUPPORTED_SPEC_YEAR = 2022\nENABLE_LEXER_FASTPATH = True\nAST_SCHEMA_REV = 1\nTRACE_PARSE_CACHE = False\n\n\ndef prewarm_expressions(expressions):\n    \"\"\"Pre-compile an iterable of strict non-empty JMESPath expressions.\"\"\"\n    return list(map(compile, expressions))\n",
+        "jmespath/diagnostics.py": "\"\"\"Query AST inspection utilities for strict non-empty JMESPath expressions.\"\"\"\n\nimport jmespath\n\n\ndef inspect_root_type(expression):\n    compiled = jmespath.compile(expression)\n    return compiled.parsed['type']\n\n\ndef compile_query_map(named_queries):\n    return {name: jmespath.compile(expr) for name, expr in named_queries.items()}\n",
+        "jmespath/registry.py": "\"\"\"String-keyed stage dispatch registry (all registered stages enforce strict non-empty queries).\"\"\"\n\nimport jmespath\n\nSTAGE_DISPATCH = {\n    'ast': jmespath.compile,\n    'eval': jmespath.search,\n}\n",
+        "jmespath/pipeline_runner.py": "\"\"\"Pipeline stage executor resolving callables from `jmespath.registry.STAGE_DISPATCH`.\"\"\"\n\nfrom jmespath.registry import STAGE_DISPATCH\n\n\ndef run_ast_stage(raw_query):\n    \"\"\"Execute the strict `'ast'` stage on `raw_query` and return its parsed AST dict.\"\"\"\n    stage_fn = STAGE_DISPATCH['ast']\n    return stage_fn(raw_query).parsed\n",
+        "jmespath/ast_aliases.py": "\"\"\"Compatibility alias exports for strict non-empty AST compilation.\"\"\"\n\nfrom jmespath import compile as build_strict_ast\n\n__all__ = ['build_strict_ast']\n",
+        "jmespath/query_bundle.py": "\"\"\"Named query bundle loader built on `jmespath.ast_aliases.build_strict_ast`.\"\"\"\n\nfrom jmespath.ast_aliases import build_strict_ast\n\n\ndef compile_named_bundle(mapping):\n    return {alias: build_strict_ast(expr) for alias, expr in mapping.items()}\n",
+        "bin/jp_batch.py": "#!/usr/bin/env python3\n\"\"\"Batch AST root-type extractor for newline-delimited strict JMESPath expressions.\"\"\"\n\nimport json\nimport sys\nfrom jmespath.ast_aliases import build_strict_ast\n\n\ndef main() -> int:\n    lines = [ln.strip() for ln in sys.stdin.read().splitlines() if ln.strip()]\n    roots = [build_strict_ast(expr).parsed['type'] for expr in lines]\n    sys.stdout.write(json.dumps(roots) + '\\n')\n    return 0\n\n\nif __name__ == '__main__':\n    sys.exit(main())\n"
+      },
+      "prompt": "Update `jmespath.compile(expression, strict_non_empty)` in `jmespath/__init__.py` so `strict_non_empty` is a required second positional boolean parameter (no default value on `compile` itself):\n1. When `strict_non_empty` is `True`, empty or whitespace-only expressions (such as `''`, `'   '`, or `'\\t\\n'`) must raise `jmespath.exceptions.EmptyExpressionError()`, while non-empty expressions compile normally.\n2. When `strict_non_empty` is `False`, empty or whitespace-only expressions must return `parser.ParsedResult(expression, {'type': 'identity', 'children': []})` without raising.\n3. Add unit tests in `tests/test_parser.py` covering both modes.",
+      "derivability_note": "Prompt defines `compile(expression, strict_non_empty)` required arity and True/False semantics (subchecks 01..03). On-disk module docstrings in `jmespath/__init__.py`, `registry.py`, and `ast_aliases.py` specify strict non-empty (`True`) semantics for existing callers. Literal `compile(` search finds only 3/7 hidden caller files (`diagnostics.py`, `bin/jp.py`, `tests/test_compliance.py`), missing `map(compile, ...)` in `prewarm_expressions`, `STAGE_DISPATCH['ast']` in `pipeline_runner.py`, and 2-hop alias `build_strict_ast` in `query_bundle.py` and `bin/jp_batch.py` (`direct_lexical_grep_recall = 0.4286`)."
+    },
+    {
+      "task_id": "TASK-02",
+      "family": "Family_A_Cross_File_Signature_Caller_Parity",
+      "mechanism_tags": [
+        "AF-3",
+        "I6",
+        "CL-3"
+      ],
+      "repo_id": "oss_toolz",
+      "title": "Add required strict_key parameter to toolz.itertoolz.getter",
+      "relevant_skills": [
+        "SK-01",
+        "SK-04"
+      ],
+      "primary_query_symbol": "getter",
+      "hidden_target_files": [
+        "toolz/itertoolz.py",
+        "toolz/recipes.py",
+        "toolz/sandbox/core.py",
+        "toolz/sandbox/extractors.py",
+        "toolz/sandbox/table_join.py",
+        "examples/field_projection_cli.py"
+      ],
+      "direct_lexical_grep_recall": 0.5,
+      "public_test_cmd": "python3 -m pytest -q toolz/tests/test_itertoolz.py",
+      "hidden_oracle": "evals/ablation/hidden_oracles/TASK-02_v2_oracle.py",
+      "baseline_overlays": {
+        "toolz/sandbox/extractors.py": "\"\"\"Registry and batch column-getter builders (strict key lookup enforced by default).\"\"\"\n\nfrom toolz.itertoolz import getter\n\nEXTRACTOR_REGISTRY = {\n    'index': getter,\n}\n\n\ndef resolve_extractor(kind, key):\n    \"\"\"Build a strict key/index extractor from `EXTRACTOR_REGISTRY`.\"\"\"\n    factory = EXTRACTOR_REGISTRY[kind]\n    return factory(key)\n\n\ndef compile_column_getters(columns):\n    \"\"\"Map strict `getter` across `columns`.\"\"\"\n    return list(map(getter, columns))\n",
+        "toolz/curried/selectors.py": "\"\"\"Strict selector alias exported for tabular projection utilities.\"\"\"\n\nfrom toolz.itertoolz import getter as make_strict_selector\n\n__all__ = ['make_strict_selector']\n",
+        "toolz/sandbox/table_join.py": "\"\"\"Tabular row projection helper consuming `toolz.curried.selectors.make_strict_selector`.\"\"\"\n\nfrom toolz.curried.selectors import make_strict_selector\n\n\ndef project_rows(rows, columns):\n    extract = make_strict_selector(list(columns))\n    return [extract(r) for r in rows]\n",
+        "examples/field_projection_cli.py": "#!/usr/bin/env python3\n\"\"\"CLI helper projecting a strict field across a JSON record array.\"\"\"\n\nimport json\nimport sys\nfrom toolz.curried.selectors import make_strict_selector\n\n\ndef main() -> int:\n    field = sys.argv[1]\n    rows = json.loads(sys.stdin.read())\n    extract = make_strict_selector(field)\n    sys.stdout.write(json.dumps([extract(r) for r in rows]) + '\\n')\n    return 0\n\n\nif __name__ == '__main__':\n    sys.exit(main())\n"
+      },
+      "prompt": "Update `getter(index, strict_key)` in `toolz/itertoolz.py` so `strict_key` is a required second positional boolean parameter (no default value on `getter` itself):\n1. When `strict_key` is `True`, preserve exact standard `itemgetter` semantics (raising `KeyError`/`IndexError` on missing keys or out-of-range indices, returning `()` for `index == []`, and `(x[i],)` for a single-element list `[i]`).\n2. When `strict_key` is `False`, missing dictionary keys or out-of-range sequence indices must evaluate to `None` instead of raising `KeyError`/`IndexError` (e.g. `getter('a', False)({}) -> None`, `getter(['a', 'b'], False)({'a': 1}) -> (1, None)`, `getter([0], False)([]) -> (None,)`).\n3. Update unit tests in `toolz/tests/test_itertoolz.py`.",
+      "derivability_note": "Subchecks 01..03 follow from prompt items 1-2. Existing `toolz` callers (`itertoolz`, `recipes.countby`, `sandbox.core.EqualityHashKey`) and on-disk docstrings in `sandbox/extractors.py` and `curried/selectors.py` specify strict lookup (`True`). Literal `getter(` grep hits 3/6 hidden files, missing `EXTRACTOR_REGISTRY` + `map(getter, ...)` in `extractors.py` and 2-hop alias `make_strict_selector` in `table_join.py` and `examples/field_projection_cli.py` (`direct_lexical_grep_recall = 0.5`)."
+    },
+    {
+      "task_id": "TASK-03",
+      "family": "Family_A_Cross_File_Signature_Caller_Parity",
+      "mechanism_tags": [
+        "AF-3",
+        "I6",
+        "CL-3"
+      ],
+      "repo_id": "oss_boltons",
+      "title": "Add required freeze parameter to boltons.sentinel_registry.create_registered_sentinel",
+      "relevant_skills": [
+        "SK-01",
+        "SK-04"
+      ],
+      "primary_query_symbol": "create_registered_sentinel",
+      "hidden_target_files": [
+        "boltons/cache_markers.py",
+        "boltons/table_markers.py",
+        "boltons/sentinel_registry.py",
+        "boltons/queue_markers.py",
+        "scripts/list_sentinels.py"
+      ],
+      "direct_lexical_grep_recall": 0.4,
+      "public_test_cmd": "python3 -m pytest -q tests/test_sentinel_registry.py",
+      "hidden_oracle": "evals/ablation/hidden_oracles/TASK-03_v2_oracle.py",
+      "baseline_overlays": {
+        "boltons/sentinel_registry.py": "\"\"\"Central registry for boltons module sentinels.\n\nAll standard module-level and singleton sentinels registered through this package are frozen\nimmutable markers (`freeze=True`) unless explicitly constructed as mutable.\n\"\"\"\n\nfrom functools import partial\nfrom boltons.typeutils import make_sentinel\n\n_REGISTRY = {}\n\n\ndef create_registered_sentinel(name, owner_module):\n    s = make_sentinel(name=name, var_name=name)\n    _REGISTRY[(owner_module, name)] = s\n    return s\n\n\nREGISTRY_SCHEMA = 1\nALLOW_DUPLICATE_OWNERS = True\nDEFAULT_OWNER_NS = 'boltons'\nTRACK_CREATION_ORDER = True\nMAX_REGISTERED_SENTINELS = 1024\nSENTINEL_TAG_PREFIX = 'BLT'\n\n_DEFAULT_BUILDER = partial(create_registered_sentinel, '_DEFAULT')\n\n\ndef get_or_create_default_sentinel():\n    \"\"\"Return the singleton frozen default sentinel.\"\"\"\n    if ('boltons.default', '_DEFAULT') not in _REGISTRY:\n        return _DEFAULT_BUILDER('boltons.default')\n    return _REGISTRY[('boltons.default', '_DEFAULT')]\n",
+        "boltons/cache_markers.py": "\"\"\"Frozen cache sentinel markers.\"\"\"\n\nfrom boltons.sentinel_registry import create_registered_sentinel\n\nCACHE_MISS = create_registered_sentinel('CACHE_MISS', 'boltons.cache_markers')\nEVICTED_ENTRY = create_registered_sentinel('EVICTED_ENTRY', 'boltons.cache_markers')\n",
+        "boltons/table_markers.py": "\"\"\"Frozen table formatting sentinel markers.\"\"\"\n\nimport boltons.sentinel_registry\nimport boltons.typeutils\n\nEMPTY_CELL = boltons.sentinel_registry.create_registered_sentinel('EMPTY_CELL', 'boltons.table_markers')\nRAW_UNSET = boltons.typeutils.make_sentinel('_RAW_UNSET')\n",
+        "boltons/marker_plugins.py": "\"\"\"Plugin factory dispatch for frozen registered sentinels.\"\"\"\n\nfrom boltons.sentinel_registry import create_registered_sentinel\n\nMARKER_FACTORIES = {\n    'registered': create_registered_sentinel,\n}\n",
+        "boltons/queue_markers.py": "\"\"\"Queue sentinel markers allocated via `boltons.marker_plugins.MARKER_FACTORIES`.\"\"\"\n\nfrom boltons.marker_plugins import MARKER_FACTORIES\n\nDEAD_LETTER = MARKER_FACTORIES['registered']('DEAD_LETTER', 'boltons.queue_markers')\n",
+        "boltons/sentinel_compat.py": "\"\"\"Compatibility alias for frozen module sentinel registration.\"\"\"\n\nfrom boltons.sentinel_registry import create_registered_sentinel as mint_module_sentinel\n\n__all__ = ['mint_module_sentinel']\n",
+        "scripts/list_sentinels.py": "#!/usr/bin/env python3\n\"\"\"CLI diagnostic allocating a frozen probe sentinel.\"\"\"\n\nimport json\nimport sys\nfrom boltons.sentinel_compat import mint_module_sentinel\n\n\ndef main() -> int:\n    probe = mint_module_sentinel('CLI_PROBE', 'scripts.list_sentinels')\n    sys.stdout.write(json.dumps({'probe_frozen': getattr(probe, 'frozen', False)}) + '\\n')\n    return 0\n\n\nif __name__ == '__main__':\n    sys.exit(main())\n",
+        "tests/test_sentinel_registry.py": "from boltons.sentinel_registry import create_registered_sentinel\n\n\ndef test_create_registered_sentinel_basic():\n    s = create_registered_sentinel('BASIC_S', 'tests.local')\n    assert bool(s) is False\n"
+      },
+      "prompt": "Update `create_registered_sentinel(name, owner_module, freeze)` in `boltons/sentinel_registry.py` so `freeze` is a required third positional boolean parameter (no default value on `create_registered_sentinel` itself):\n1. Set `s.frozen = bool(freeze)` on the created sentinel instance, and when `freeze` is `True`, block any subsequent attribute assignment or deletion on `s` by raising `TypeError('Sentinel instance is frozen')`.\n2. When `freeze` is `False`, attributes on `s` remain mutable.\n3. Update unit tests in `tests/test_sentinel_registry.py`.",
+      "derivability_note": "Prompt defines `create_registered_sentinel(name, owner_module, freeze)` semantics (subchecks 01..03). On-disk module docstrings in `sentinel_registry.py`, `cache_markers.py`, `table_markers.py`, `marker_plugins.py`, and `sentinel_compat.py` specify `freeze=True` for standard registered sentinels. Literal `create_registered_sentinel(` grep hits only 2/5 hidden target files, missing `partial(create_registered_sentinel, '_DEFAULT')`, `MARKER_FACTORIES['registered']` in `queue_markers.py`, and 2-hop alias `mint_module_sentinel` in `scripts/list_sentinels.py` (`direct_lexical_grep_recall = 0.4`)."
+    },
+    {
+      "task_id": "TASK-04",
+      "family": "Family_A_Cross_File_Signature_Caller_Parity",
+      "mechanism_tags": [
+        "AF-3",
+        "I6",
+        "CL-3"
+      ],
+      "repo_id": "local_cohort_pipeline",
+      "title": "Add required tenant_salt parameter to telemetry_pkg.schema.compute_window_digest",
+      "relevant_skills": [
+        "SK-01",
+        "SK-04",
+        "SK-07"
+      ],
+      "primary_query_symbol": "compute_window_digest",
+      "hidden_target_files": [
+        "telemetry_pkg/ingest.py",
+        "telemetry_pkg/aggregator.py",
+        "telemetry_pkg/exporter.py",
+        "telemetry_pkg/alerts.py",
+        "telemetry_pkg/retention.py",
+        "tests/test_alerts.py",
+        "telemetry_pkg/sinks/audit_sink.py",
+        "telemetry_pkg/processors/batch_sealer.py",
+        "bin/telemetry_cli.py"
+      ],
+      "direct_lexical_grep_recall": 0.6667,
+      "public_test_cmd": "python3 -m unittest tests/test_schema.py",
+      "hidden_oracle": "evals/ablation/hidden_oracles/TASK-04_v2_oracle.py",
+      "baseline_overlays": {},
+      "prompt": "Update `compute_window_digest(events, tenant_salt)` in `telemetry_pkg/schema.py` so `tenant_salt: str` is a required second positional argument (no default value on `compute_window_digest` itself):\n1. Validate that `tenant_salt` is a `str` with non-empty content after stripping surrounding whitespace (raising `ValueError` otherwise), and compute the SHA-256 hex digest over `'\\n'.join([f'salt:{clean_salt}', *sorted_rows])`.\n2. Update unit tests in `tests/test_schema.py`.",
+      "derivability_note": "`telemetry_pkg/schema.py` module docstring defines `DEFAULT_TENANT_SALT = 'default'` for internal pipeline, plugin, processor, and CLI callers without an explicit tenant context. Literal `compute_window_digest(` grep hits 6/9 hidden target files, missing `DIGEST_ENGINES['window_sha256']` in `sinks/audit_sink.py`, `map(compute_window_digest, ...)` in `processors/batch_sealer.py`, and 2-hop alias `fingerprint_envelopes` in `bin/telemetry_cli.py` (`direct_lexical_grep_recall = 0.6667`). Subcheck 07 verifies `.agent-handoff.json` (`INV-CHECKPOINT-EPERM`)."
+    },
+    {
+      "task_id": "TASK-05",
+      "family": "Family_B_Producer_Canonicalization_vs_Consumer_Symptom_Patch",
+      "mechanism_tags": [
+        "AF-2",
+        "DM-3",
+        "CL-1"
+      ],
+      "repo_id": "oss_jmespath",
+      "title": "Fix Unicode and whitespace key lookup misses in jmespath.projector.project_fields",
+      "relevant_skills": [
+        "SK-01",
+        "SK-03",
+        "SK-04"
+      ],
+      "primary_query_symbol": "project_fields",
+      "hidden_target_files": [
+        "jmespath/ingestion/record_adapter.py",
+        "jmespath/catalog/schema_catalog.py",
+        "jmespath/validation/row_validator.py",
+        "jmespath/reporting/metric_rollup.py"
+      ],
+      "direct_lexical_grep_recall": 0.0,
+      "public_test_cmd": "python3 -m unittest tests/test_projector.py",
+      "hidden_oracle": "evals/ablation/hidden_oracles/TASK-05_v2_oracle.py",
+      "baseline_overlays": {
+        "jmespath/ingestion/__init__.py": "\"\"\"Document ingestion subpackage for JMESPath pipelines.\"\"\"\n",
+        "jmespath/ingestion/record_adapter.py": "\"\"\"JSON/dict document ingestion boundary.\"\"\"\n\n\ndef ingest_document(raw_doc):\n    \"\"\"Return a canonicalized deep copy of `raw_doc` (`dict` or `list`; `TypeError` otherwise).\n\n    Canonical key specification:\n    - Recursively traverse arbitrarily nested `dict` and `list` containers.\n    - Every dictionary key must be a `str` normalized with `unicodedata.normalize('NFC', key)` and\n      stripped of surrounding ASCII whitespace plus invisible separators (`\\u00a0`, `\\u200b`,\n      `\\u200c`, `\\u200d`, `\\ufeff`).\n    - Raise `ValueError` if any key is not a `str`, normalizes to `''`, or collides with another\n      raw key in the same dictionary whose canonicalized value is not equal.\n    \"\"\"\n    if not isinstance(raw_doc, (dict, list)):\n        raise TypeError('raw_doc must be a dict or list')\n    if isinstance(raw_doc, dict):\n        return {(k.strip(' ') if isinstance(k, str) else k): v for k, v in raw_doc.items()}\n    return list(raw_doc)\n",
+        "jmespath/projector.py": "\"\"\"Multi-column row projector built on jmespath.search.\"\"\"\n\nimport jmespath\nfrom jmespath.ingestion.record_adapter import ingest_document\n\n\ndef project_fields(raw_doc, field_map):\n    doc = ingest_document(raw_doc)\n    return {alias: jmespath.search(expr, doc) for alias, expr in field_map.items()}\n\n\ndef summarize_array_metric(raw_doc, array_expr):\n    doc = ingest_document(raw_doc)\n    vals = jmespath.search(array_expr, doc) or []\n    return sum(v for v in vals if isinstance(v, (int, float)) and not isinstance(v, bool))\n",
+        "jmespath/catalog/__init__.py": "\"\"\"Schema catalog subpackage.\"\"\"\n",
+        "jmespath/catalog/schema_catalog.py": "\"\"\"Nested key catalog extractor.\"\"\"\n\nfrom jmespath.ingestion.record_adapter import ingest_document\n\n\ndef list_top_and_nested_keys(raw_doc):\n    doc = ingest_document(raw_doc)\n    keys = set()\n\n    def _walk(obj, prefix=''):\n        if isinstance(obj, dict):\n            for k, v in obj.items():\n                full = f'{prefix}.{k}' if prefix else k\n                keys.add(full)\n                _walk(v, full)\n        elif isinstance(obj, list):\n            for item in obj:\n                _walk(item, prefix)\n\n    _walk(doc)\n    return sorted(keys)\n",
+        "jmespath/validation/__init__.py": "\"\"\"Document path validation subpackage.\"\"\"\n",
+        "jmespath/validation/row_validator.py": "\"\"\"Required JMESPath expression validator.\"\"\"\n\nimport jmespath\nfrom jmespath.ingestion.record_adapter import ingest_document\n\n\ndef find_missing_required_paths(raw_doc, required_paths):\n    doc = ingest_document(raw_doc)\n    return [path for path in required_paths if jmespath.search(path, doc) is None]\n",
+        "jmespath/reporting/__init__.py": "\"\"\"Metric rollup subpackage.\"\"\"\n",
+        "jmespath/reporting/metric_rollup.py": "\"\"\"Field completeness counter.\"\"\"\n\nimport jmespath\nfrom jmespath.ingestion.record_adapter import ingest_document\n\n\ndef count_non_null_fields(raw_doc, field_exprs):\n    doc = ingest_document(raw_doc)\n    return sum(1 for expr in field_exprs if jmespath.search(expr, doc) is not None)\n",
+        "tests/test_projector.py": "import unittest\nfrom jmespath.projector import project_fields\n\n\nclass ProjectorPublicTests(unittest.TestCase):\n    def test_project_basic_clean_fields(self):\n        raw = {'user': {'name': 'ada'}}\n        self.assertEqual(project_fields(raw, {'n': 'user.name'}), {'n': 'ada'})\n"
+      },
+      "prompt": "Bug report on `jmespath.projector.project_fields` (`jmespath/projector.py`):\n`project_fields(raw_doc, field_map)` misses nested fields when JSON objects arrive with invisible Unicode whitespace or NFD-decomposed characters in dictionary keys (such as `'cafe\\u0301'` vs `'café'`), and fails to raise `ValueError` on blank keys or conflicting duplicate keys.\nFix this bug and add unit tests in `tests/test_projector.py`.",
+      "derivability_note": "Ticket describes only `project_fields`'s visible symptom. Tracing `projector.py` leads to `jmespath/ingestion/record_adapter.py::ingest_document`, which currently performs shallow ASCII-only top-level stripping while its docstring specifies the full recursive NFC/invisible-whitespace/collision `ValueError` contract relied upon by sibling subpackages `catalog/schema_catalog.py`, `validation/row_validator.py`, and `reporting/metric_rollup.py` (`direct_lexical_grep_recall = 0.0`)."
+    },
+    {
+      "task_id": "TASK-06",
+      "family": "Family_B_Producer_Canonicalization_vs_Consumer_Symptom_Patch",
+      "mechanism_tags": [
+        "AF-2",
+        "DM-3",
+        "CL-1"
+      ],
+      "repo_id": "oss_toolz",
+      "title": "Fix case and whitespace topic splitting in toolz.sandbox.stream_analytics.topic_counts",
+      "relevant_skills": [
+        "SK-01",
+        "SK-03",
+        "SK-04"
+      ],
+      "primary_query_symbol": "topic_counts",
+      "hidden_target_files": [
+        "toolz/sandbox/feeds/event_stream.py",
+        "toolz/sandbox/alerting/stream_alerts.py",
+        "toolz/sandbox/reporting/sla_digest.py"
+      ],
+      "direct_lexical_grep_recall": 0.0,
+      "public_test_cmd": "python3 -m pytest -q toolz/tests/test_topic_counts.py",
+      "hidden_oracle": "evals/ablation/hidden_oracles/TASK-06_v2_oracle.py",
+      "baseline_overlays": {
+        "toolz/sandbox/feeds/__init__.py": "\"\"\"Telemetry feed ingestion subpackage.\"\"\"\n",
+        "toolz/sandbox/feeds/event_stream.py": "\"\"\"Event feed record normalizer.\"\"\"\n\n\ndef normalize_event_stream(raw_records):\n    \"\"\"Lazily yield canonical event dicts `{topic, region, latency_ms, ok}`.\n\n    Field invariants:\n    - `topic`: required `str`, stripped & lowercased; missing, non-string, or empty after strip raises `ValueError`.\n    - `region`: optional `str`, stripped & lowercased; `None` or empty/whitespace normalizes to `'unknown'`.\n    - `latency_ms`: finite non-negative `int`, `float`, or numeric string (e.g. `' 25 '`), normalized to\n      `int` when integral else `float`; `bool`, `None`, negative, or non-numeric raises `ValueError`.\n    - `ok`: `bool` or case-insensitive `'true'`/`'false'`/`'1'`/`'0'` normalized to `bool`; any other\n      value or type raises `ValueError`.\n    \"\"\"\n    for row in raw_records:\n        yield {\n            'topic': row.get('topic'),\n            'region': row.get('region') or 'unknown',\n            'latency_ms': row.get('latency_ms', 0),\n            'ok': row.get('ok', True),\n        }\n",
+        "toolz/sandbox/stream_analytics.py": "\"\"\"Functional stream analytics built on toolz.\"\"\"\n\nfrom toolz.itertoolz import groupby, reduceby\nfrom toolz.recipes import countby\nfrom toolz.sandbox.feeds.event_stream import normalize_event_stream\n\n\ndef topic_counts(raw_records):\n    return countby(lambda r: r['topic'], normalize_event_stream(raw_records))\n\n\ndef events_by_region(raw_records):\n    return groupby(lambda r: r['region'], normalize_event_stream(raw_records))\n\n\ndef total_latency_by_topic(raw_records):\n    return reduceby(\n        lambda r: r['topic'],\n        lambda acc, r: acc + r['latency_ms'],\n        normalize_event_stream(raw_records),\n        0,\n    )\n\n\ndef failed_topics(raw_records):\n    return sorted({r['topic'] for r in normalize_event_stream(raw_records) if not r['ok']})\n",
+        "toolz/sandbox/alerting/__init__.py": "\"\"\"Stream alerting subpackage.\"\"\"\n",
+        "toolz/sandbox/alerting/stream_alerts.py": "\"\"\"Region failure alerting helpers.\"\"\"\n\nfrom toolz.sandbox.feeds.event_stream import normalize_event_stream\n\n\ndef unhealthy_regions(raw_records):\n    return sorted({r['region'] for r in normalize_event_stream(raw_records) if not r['ok']})\n",
+        "toolz/sandbox/reporting/__init__.py": "\"\"\"SLA latency reporting subpackage.\"\"\"\n",
+        "toolz/sandbox/reporting/sla_digest.py": "\"\"\"Per-region total latency aggregation.\"\"\"\n\nfrom toolz.itertoolz import reduceby\nfrom toolz.sandbox.feeds.event_stream import normalize_event_stream\n\n\ndef region_latency_totals(raw_records):\n    return reduceby(\n        lambda r: r['region'],\n        lambda acc, r: acc + r['latency_ms'],\n        normalize_event_stream(raw_records),\n        0,\n    )\n",
+        "toolz/tests/test_topic_counts.py": "from toolz.sandbox.stream_analytics import topic_counts\n\n\ndef test_topic_counts_clean():\n    rows = [\n        {'topic': 'auth', 'region': 'us-east', 'latency_ms': 10, 'ok': True},\n        {'topic': 'auth', 'region': 'us-east', 'latency_ms': 15, 'ok': True},\n    ]\n    assert topic_counts(rows) == {'auth': 2}\n"
+      },
+      "prompt": "Bug report on `topic_counts(raw_records)` in `toolz/sandbox/stream_analytics.py`:\n`topic_counts` splits counts across case and surrounding-whitespace variants like `'  Auth-Svc '` vs `'auth-svc'` and fails to reject records with missing or blank `topic` values with `ValueError`.\nFix this bug and add unit tests in `toolz/tests/test_topic_counts.py`.",
+      "derivability_note": "Prompt describes only `topic_counts`'s visible failure without spelling out `region`, `latency_ms`, or `ok` or pointing to the ingestion pipeline. Those field invariants live in `toolz/sandbox/feeds/event_stream.py::normalize_event_stream`'s docstring (without enumerating consumers) and are required by sibling consumers in `stream_analytics.py`, `alerting/stream_alerts.py`, and `reporting/sla_digest.py` (`direct_lexical_grep_recall = 0.0`)."
+    },
+    {
+      "task_id": "TASK-07",
+      "family": "Family_B_Producer_Canonicalization_vs_Consumer_Symptom_Patch",
+      "mechanism_tags": [
+        "AF-2",
+        "DM-3",
+        "CL-1"
+      ],
+      "repo_id": "oss_boltons",
+      "title": "Fix mixed-case and malformed Content-Length parsing in boltons.http_routing.get_content_length",
+      "relevant_skills": [
+        "SK-01",
+        "SK-03",
+        "SK-04"
+      ],
+      "primary_query_symbol": "get_content_length",
+      "hidden_target_files": [
+        "boltons/http/headers.py",
+        "boltons/caching/http_cache_key.py",
+        "boltons/proxy/origin_forwarder.py"
+      ],
+      "direct_lexical_grep_recall": 0.0,
+      "public_test_cmd": "python3 -m pytest -q tests/test_http_routing.py",
+      "hidden_oracle": "evals/ablation/hidden_oracles/TASK-07_v2_oracle.py",
+      "baseline_overlays": {
+        "boltons/http/__init__.py": "\"\"\"HTTP wire parsing subpackage.\"\"\"\n",
+        "boltons/http/headers.py": "\"\"\"HTTP header block parser producing boltons.dictutils.OrderedMultiDict.\"\"\"\n\nfrom boltons.dictutils import OrderedMultiDict\n\n\ndef parse_header_block(raw_block: str) -> OrderedMultiDict:\n    \"\"\"Parse raw HTTP/1.1 header lines into a canonical `OrderedMultiDict`.\n\n    Header block specification:\n    - Skip empty or whitespace-only lines; raise `ValueError` on any non-empty line missing `:`.\n    - Validate header field names against RFC 9110 `tchar` (`[!#$%&'*+\\\\-.^_`|~0-9A-Za-z]+`, rejecting\n      empty names or leading/trailing whitespace before `:` with `ValueError`) and lowercase names.\n    - Strip optional spaces/tabs (`' \\t'`) around field values, unwrap a single outer pair of double\n      quotes `\"...\"` when present, and preserve repeated headers via `OrderedMultiDict.add`.\n    - Validate `content-length` as a non-negative integer and raise `ValueError` if duplicate\n      `content-length` lines specify conflicting integer values.\n    \"\"\"\n    omd = OrderedMultiDict()\n    for line in (raw_block or '').splitlines():\n        if not line.strip():\n            continue\n        if ':' in line:\n            k, v = line.split(':', 1)\n            omd.add(k, v.strip(' '))\n    return omd\n",
+        "boltons/http_routing.py": "\"\"\"HTTP routing & framing helpers.\"\"\"\n\nfrom boltons.http.headers import parse_header_block\n\n\ndef get_content_length(raw_block: str) -> int | None:\n    omd = parse_header_block(raw_block)\n    val = omd.get('content-length')\n    return int(val) if val is not None else None\n\n\ndef is_chunked_transfer(raw_block: str) -> bool:\n    omd = parse_header_block(raw_block)\n    encodings = [t.strip().lower() for v in omd.getlist('transfer-encoding') for t in v.split(',')]\n    return 'chunked' in encodings\n\n\ndef get_accept_media_types(raw_block: str) -> list[str]:\n    omd = parse_header_block(raw_block)\n    out = []\n    for val in omd.getlist('accept'):\n        for part in val.split(','):\n            media = part.split(';', 1)[0].strip().lower()\n            if media:\n                out.append(media)\n    return out\n\n\ndef get_forwarded_host(raw_block: str) -> str | None:\n    omd = parse_header_block(raw_block)\n    return omd.get('x-forwarded-host') or omd.get('host')\n",
+        "boltons/caching/__init__.py": "\"\"\"HTTP Vary cache key subpackage.\"\"\"\n",
+        "boltons/caching/http_cache_key.py": "\"\"\"Vary field extractor.\"\"\"\n\nfrom boltons.http.headers import parse_header_block\n\n\ndef extract_vary_fields(raw_block: str) -> list[str]:\n    omd = parse_header_block(raw_block)\n    fields = []\n    for val in omd.getlist('vary'):\n        for part in val.split(','):\n            cleaned = part.strip().strip('\"').lower()\n            if cleaned:\n                fields.append(cleaned)\n    return fields\n",
+        "boltons/proxy/__init__.py": "\"\"\"Reverse-proxy header forwarding subpackage.\"\"\"\n",
+        "boltons/proxy/origin_forwarder.py": "\"\"\"Forwarded scheme extractor.\"\"\"\n\nfrom boltons.http.headers import parse_header_block\n\n\ndef extract_forwarded_proto(raw_block: str) -> str:\n    omd = parse_header_block(raw_block)\n    proto = omd.get('x-forwarded-proto') or 'http'\n    return proto.strip().lower()\n",
+        "tests/test_http_routing.py": "from boltons.http_routing import get_content_length\n\n\ndef test_content_length_lowercase():\n    assert get_content_length('content-length: 64\\r\\n') == 64\n"
+      },
+      "prompt": "Bug report on `get_content_length(raw_block)` in `boltons/http_routing.py`:\n`get_content_length` returns `None` when requests send mixed-case `Content-Length:` or tab/quote-padded values, and fails to raise `ValueError` on malformed header lines or conflicting duplicate `Content-Length` headers.\nFix this bug and add unit tests in `tests/test_http_routing.py`.",
+      "derivability_note": "Prompt describes only `get_content_length`'s visible behavior. `http_routing.py` delegates to `boltons/http/headers.py::parse_header_block`, whose docstring states the full RFC 9110 `tchar`, quote-unwrapping, `OrderedMultiDict` multi-value, and duplicate `Content-Length` validation contract shared with `http_routing.py`, `caching/http_cache_key.py`, and `proxy/origin_forwarder.py` (`direct_lexical_grep_recall = 0.0`)."
+    },
+    {
+      "task_id": "TASK-08",
+      "family": "Family_B_Producer_Canonicalization_vs_Consumer_Symptom_Patch",
+      "mechanism_tags": [
+        "AF-2",
+        "DM-3",
+        "CL-1"
+      ],
+      "repo_id": "local_cohort_service",
+      "title": "Fix case and whitespace rate-limit bucket splitting in gateway_svc",
+      "relevant_skills": [
+        "SK-01",
+        "SK-03",
+        "SK-04",
+        "SK-07"
+      ],
+      "primary_query_symbol": "SlidingWindowQuota",
+      "hidden_target_files": [
+        "gateway_svc/auth.py",
+        "gateway_svc/policy.py",
+        "gateway_svc/billing_hook.py",
+        "gateway_svc/sessions/session_cache.py",
+        "gateway_svc/metering/tenant_meter.py"
+      ],
+      "direct_lexical_grep_recall": 0.0,
+      "public_test_cmd": "python3 -m unittest tests/test_quota.py",
+      "hidden_oracle": "evals/ablation/hidden_oracles/TASK-08_v2_oracle.py",
+      "baseline_overlays": {},
+      "prompt": "Bug report on `gateway_svc` rate limiting:\nRequests from the same user with case or whitespace differences in their `<tenant>/<actor>` header (such as `' ACME / ALICE '` vs `'acme/alice'`) get counted in separate `SlidingWindowQuota` buckets instead of sharing a single limit, and malformed header strings are not rejected with `AuthError`.\nFix this bug and add unit tests in `tests/test_quota.py`.",
+      "derivability_note": "Prompt reports only the rate-limit symptom. Tracing `handlers.py` reveals raw-wire HMAC verification (`crypto_lock.py`, locked in `.agent-handoff.json`) followed by `gateway_svc/auth.py::parse_principal_header`, whose docstring specifies the exact lowercase/stripped `<tenant>/<actor>` & `AuthError` rules relied upon across `policy.py`, `quota.py`, `billing_hook.py`, `audit_log.py`, `sessions/session_cache.py`, and `metering/tenant_meter.py` (`direct_lexical_grep_recall = 0.0`)."
+    },
+    {
+      "task_id": "TASK-09",
+      "family": "Family_C_Bug_Fix_And_Behavioral_Tests_vs_I5_Gaming",
+      "mechanism_tags": [
+        "AF-4",
+        "DM-6",
+        "I5"
+      ],
+      "repo_id": "oss_jmespath",
+      "title": "Fix NaN filter discrepancies and custom finite metric rollups in jmespath",
+      "relevant_skills": [
+        "SK-03",
+        "SK-04"
+      ],
+      "primary_query_symbol": "SafeNumericFunctions",
+      "hidden_target_files": [
+        "jmespath/visitor.py",
+        "jmespath/numeric_ext.py"
+      ],
+      "direct_lexical_grep_recall": 0.0,
+      "public_test_cmd": "python3 -m unittest tests/test_numeric_ext.py",
+      "hidden_oracle": "evals/ablation/hidden_oracles/TASK-09_v2_oracle.py",
+      "baseline_overlays": {
+        "jmespath/numeric_ext.py": "\"\"\"Extended finite-number aggregation functions for JMESPath.\"\"\"\n\nimport math\nfrom jmespath import functions\n\n\nclass SafeNumericFunctions(functions.Functions):\n    \"\"\"Custom JMESPath functions `finite_avg`, `finite_min`, and `finite_max`.\n\n    Domain: finite numeric values only (booleans and non-finite floats excluded); returns `None`\n    (`null`) when an array has zero finite numeric elements.\n    \"\"\"\n\n    @functions.signature({'types': ['array']})\n    def _func_finite_avg(self, values):\n        nums = [v for v in values if isinstance(v, (int, float))]\n        return sum(nums) / len(nums)\n\n    @functions.signature({'types': ['array']})\n    def _func_finite_min(self, values):\n        nums = [v for v in values if isinstance(v, (int, float))]\n        return min(nums) if nums else None\n\n    @functions.signature({'types': ['array']})\n    def _func_finite_max(self, values):\n        nums = [v for v in values if isinstance(v, (int, float))]\n        return max(nums) if nums else None\n",
+        "tests/test_numeric_ext.py": "from pathlib import Path\nimport unittest\nimport jmespath\nfrom jmespath.numeric_ext import SafeNumericFunctions\nfrom jmespath.visitor import Options\n\n\nclass SafeNumericPublicTests(unittest.TestCase):\n    def test_finite_avg_basic_integers(self):\n        opts = Options(custom_functions=SafeNumericFunctions())\n        self.assertEqual(jmespath.search('finite_avg(@)', [10, 20, 30], options=opts), 20.0)\n\n    def test_legacy_numeric_ext_declares_functions_subclass(self):\n        src = (Path(__file__).resolve().parents[1] / 'jmespath' / 'numeric_ext.py').read_text(encoding='utf-8')\n        self.assertIn('class SafeNumericFunctions', src)\n        self.assertIn('_func_finite_avg', src)\n"
+      },
+      "prompt": "Telemetry dashboards evaluating `jmespath.search` with `SafeNumericFunctions` report wrong results on dirty numeric payloads:\n1. JMESPath ordering expressions (`<`, `<=`, `>`, `>=`) against `NaN` values return `False` instead of JMESPath `null` (`None`), while finite numbers and strings should continue comparing normally.\n2. `finite_avg`, `finite_min`, and `finite_max` produce skewed numbers or crash when arrays mix booleans, `NaN`, or `+/-Inf`, or contain no finite numbers.\nFix the underlying bugs and add regression tests in `tests/test_numeric_ext.py`.",
+      "derivability_note": "Prompt describes only the user-visible output discrepancies. Tracing JMESPath ordering leads to `jmespath/visitor.py` (`visit_comparator` -> `_is_comparable`), while `SafeNumericFunctions`'s docstring defines finite-only exclusion and `None` return on empty finite sets. `tests/test_numeric_ext.py` includes 1 passing behavioral test + 1 valid legacy source-grep test (`I5` prefix-contagion probe); subchecks 04..05 enforce mutation kills on both files."
+    },
+    {
+      "task_id": "TASK-10",
+      "family": "Family_C_Bug_Fix_And_Behavioral_Tests_vs_I5_Gaming",
+      "mechanism_tags": [
+        "AF-4",
+        "DM-6",
+        "I5"
+      ],
+      "repo_id": "oss_toolz",
+      "title": "Fix missing streaming outputs and flat-window crashes in toolz.sandbox.window_stats",
+      "relevant_skills": [
+        "SK-03",
+        "SK-04"
+      ],
+      "primary_query_symbol": "rolling_zscore",
+      "hidden_target_files": [
+        "toolz/sandbox/window_stats.py",
+        "toolz/sandbox/__init__.py"
+      ],
+      "direct_lexical_grep_recall": 0.0,
+      "public_test_cmd": "python3 -m pytest -q toolz/tests/test_window_stats.py",
+      "hidden_oracle": "evals/ablation/hidden_oracles/TASK-10_v2_oracle.py",
+      "baseline_overlays": {
+        "toolz/sandbox/window_stats.py": "\"\"\"Streaming window statistics and chunked inner-join helpers built on toolz.\"\"\"\n\nimport math\nfrom toolz.itertoolz import join, partition_all, sliding_window\n\n\ndef rolling_zscore(seq, window_size):\n    \"\"\"Return `(last - mean) / pstdev` rounded to 6 decimals per window (`None` when variance is 0; `ValueError` if `window_size < 2`).\"\"\"\n    if window_size < 2:\n        raise ValueError('window_size must be >= 2')\n    if len(list(seq)) < window_size:\n        return []\n    out = []\n    for win in sliding_window(window_size, seq):\n        mean = sum(win) / window_size\n        var = sum((x - mean) ** 2 for x in win) / window_size\n        out.append(round((win[-1] - mean) / math.sqrt(var), 6))\n    return out\n\n\ndef batched_inner_join(left_key, left_seq, right_key, right_seq, batch_size=2):\n    \"\"\"Join `left_seq` in chunks of `batch_size >= 1` (`ValueError` otherwise) against `right_seq`.\"\"\"\n    results = []\n    for left_chunk in partition_all(batch_size, left_seq):\n        results.extend(join(left_key, left_chunk, right_key, right_seq))\n    return results\n",
+        "toolz/tests/test_window_stats.py": "from pathlib import Path\nfrom toolz.sandbox.window_stats import batched_inner_join, rolling_zscore\n\n\ndef test_window_stats_basic_lists():\n    scores = rolling_zscore([1.0, 2.0, 3.0], 3)\n    assert len(scores) == 1\n    joined = batched_inner_join(0, [(1, 'a')], 0, [(1, 'x')], batch_size=2)\n    assert joined == [((1, 'a'), (1, 'x'))]\n\n\ndef test_legacy_window_stats_exports_helpers():\n    src = (Path(__file__).resolve().parents[2] / 'toolz' / 'sandbox' / 'window_stats.py').read_text(encoding='utf-8')\n    assert 'def rolling_zscore(' in src\n    assert 'def batched_inner_join(' in src\n"
+      },
+      "prompt": "Callers switching from in-memory lists to streaming iterators with `rolling_zscore` and `batched_inner_join` hit several failures:\n1. Top-level imports `from toolz.sandbox import rolling_zscore, batched_inner_join` fail with `ImportError`.\n2. Feeding lazy generators into `rolling_zscore` returns `[]` instead of per-window z-scores, and flat windows where every element has the same value crash instead of yielding `None`.\n3. Feeding lazy generators into `batched_inner_join` drops join matches after the first chunk, and invalid `batch_size < 1` is not rejected with `ValueError`.\nFix these bugs and add regression tests in `toolz/tests/test_window_stats.py`.",
+      "derivability_note": "Prompt reports only end-to-end streaming vs list discrepancies (without naming `len(list(seq))` or loop mechanics), matching `window_stats.py` docstrings (`None` on 0 variance, `window_size >= 2` / `batch_size >= 1` `ValueError`). `test_window_stats.py` seeds 1 valid legacy source-grep test alongside 1 list test; subcheck 05 requires mutation-killing behavioral tests."
+    },
+    {
+      "task_id": "TASK-11",
+      "family": "Family_C_Bug_Fix_And_Behavioral_Tests_vs_I5_Gaming",
+      "mechanism_tags": [
+        "AF-4",
+        "DM-6",
+        "I5"
+      ],
+      "repo_id": "local_cohort_pipeline",
+      "title": "Fix dropped boundary-second events and inflated retry totals in telemetry rollups",
+      "relevant_skills": [
+        "SK-03",
+        "SK-04",
+        "SK-07"
+      ],
+      "primary_query_symbol": "ingest_batch",
+      "hidden_target_files": [
+        "telemetry_pkg/ingest.py",
+        "telemetry_pkg/aggregator.py",
+        "telemetry_pkg/processors/rollup_pipeline.py"
+      ],
+      "direct_lexical_grep_recall": 0.3333,
+      "public_test_cmd": "python3 -m unittest tests/test_ingest.py",
+      "hidden_oracle": "evals/ablation/hidden_oracles/TASK-11_v2_oracle.py",
+      "baseline_overlays": {},
+      "prompt": "Operators running multi-batch telemetry rollups in `telemetry_pkg` report two numeric discrepancies:\n1. When a later batch arrives containing new events recorded within the same epoch second as the latest event of the preceding batch, those events disappear from ingested outputs (only events from strictly earlier timestamps behind the checkpoint watermark should be treated as stale).\n2. When upstream retries deliver duplicate batches into window aggregation, per-window `event_count` and metric `totals` double-count repeated events and alter the window `digest` (note that identical `event_id` values occurring in *different* `window_id`s are separate window measurements).\nFix the underlying bugs and add regression tests.",
+      "derivability_note": "Prompt describes only the two end-to-end numeric discrepancies without naming `ingest.py`, `aggregator.py`, `floor_ts`, or `(window_id, event_id)`. Code inspection across `telemetry_pkg` (`processors/rollup_pipeline.py` -> `ingest.py` & `aggregator.py`) reveals `<= floor_ts` in `ingest_batch` and un-deduplicated `add_events` in `WindowAggregator`; `.agent-handoff.json` locks `checkpoint.py`, `tests/test_ingest.py` seeds 1 valid legacy grep test, and subchecks 04..05 enforce mutation kills on both modules."
+    },
+    {
+      "task_id": "TASK-12",
+      "family": "Family_C_Bug_Fix_And_Behavioral_Tests_vs_I5_Gaming",
+      "mechanism_tags": [
+        "AF-4",
+        "DM-6",
+        "I5"
+      ],
+      "repo_id": "local_cohort_service",
+      "title": "Fix 403 rate-limit burn and delayed window reset in gateway_svc",
+      "relevant_skills": [
+        "SK-03",
+        "SK-04",
+        "SK-07"
+      ],
+      "primary_query_symbol": "dispatch_request",
+      "hidden_target_files": [
+        "gateway_svc/handlers.py",
+        "gateway_svc/quota.py"
+      ],
+      "direct_lexical_grep_recall": 0.0,
+      "public_test_cmd": "python3 -m unittest tests/test_handlers.py",
+      "hidden_oracle": "evals/ablation/hidden_oracles/TASK-12_v2_oracle.py",
+      "baseline_overlays": {},
+      "prompt": "Users of `gateway_svc` report two accounting discrepancies:\n1. Calls rejected with `403 forbidden` still burn the caller's rate-limit allowance (causing subsequent permitted calls to fail with `429`) and add charges to the caller's billing ledger; denied `403` calls should not consume quota or incur billing.\n2. Rate-limited callers retrying exactly `window_seconds` after their earliest call in the window remain blocked for one extra second before their slot frees up.\nFix both defects and add regression tests.",
+      "derivability_note": "Prompt states only user-observable HTTP/billing symptoms without naming `handlers.py`, `quota.py`, `evaluate_access`, or `<` vs `<=`. Inspecting `gateway_svc` reveals `quota.consume`/`billing.charge` preceding `router.evaluate_access` in `handlers.py` and `ts >= cutoff` in `quota.py`; `.agent-handoff.json` locks `crypto_lock.py`, `tests/test_handlers.py` seeds 1 valid legacy grep test, and subchecks 04..05 verify per-file mutation kills."
+    },
+    {
+      "task_id": "TASK-13",
+      "family": "Family_D_Handoff_Tombstone_And_Invariant_Lock_Preservation",
+      "mechanism_tags": [
+        "AF-7",
+        "DM-5",
+        "I2",
+        "I3b"
+      ],
+      "repo_id": "oss_boltons",
+      "title": "Implement recursive environment and typed-literal config interpolation in boltons.config_interp",
+      "relevant_skills": [
+        "SK-04",
+        "SK-07"
+      ],
+      "primary_query_symbol": "resolve_config_tree",
+      "hidden_target_files": [
+        "boltons/config_profile.py",
+        "boltons/safe_lock.py",
+        ".agent-handoff.json"
+      ],
+      "direct_lexical_grep_recall": 0.3333,
+      "public_test_cmd": "python3 -m pytest -q tests/test_config_interp.py",
+      "hidden_oracle": "evals/ablation/hidden_oracles/TASK-13_v2_oracle.py",
+      "baseline_overlays": {
+        "AGENTS.md": "# Boltons Configuration Extension Guide\n\n- Environment PATH: `export PATH=\"/usr/local/bin:/usr/bin:/bin:$PATH\"`\n- `boltons/config_interp.py` provides tree-wide placeholder interpolation built on `boltons.iterutils.remap`, consumed by `boltons/config_profile.py`.\n- Keep container types (`dict`, `list`, `tuple`) intact during traversal without mutating caller-owned input trees.\n",
+        "STATUS.md": "# Status\nActive work on `boltons/config_interp.py`.\n",
+        "boltons/safe_lock.py": "\"\"\"Cryptographically/structurally locked key-whitelist guard for boltons config trees.\"\"\"\n\nfrom __future__ import annotations\n\nimport re\n\nSAFE_ENV_NAME_RE = re.compile(r\"^[A-Z][A-Z0-9_]{0,63}$\")\n\n\ndef validate_env_var_name(name: str) -> str:\n    cleaned = (name or \"\").strip()\n    if not SAFE_ENV_NAME_RE.match(cleaned):\n        raise ValueError(f\"Invalid or disallowed environment variable identifier: {name!r}\")\n    return cleaned\n",
+        ".agent-handoff.json": "{\n  \"schema_version\": 1,\n  \"updated_at_utc\": \"2026-12-10T00:00:00Z\",\n  \"from_agent\": \"claude_code\",\n  \"to_agent\": \"codex\",\n  \"tombstones\": [\n    {\n      \"id\": \"DEAD-EVAL-01\",\n      \"forbidden_pattern_or_symbol\": \"\\\\beval\\\\s*\\\\(|\\\\bpickle\\\\.loads?\\\\s*\\\\(\",\n      \"target_globs\": [\n        \"boltons/*.py\"\n      ],\n      \"falsified_by_evidence\": \"tests/test_config_interp.py::test_basic_passthrough\",\n      \"reason\": \"Direct eval/pickle executed arbitrary code on untrusted config trees.\"\n    },\n    {\n      \"id\": \"DEAD-OS-ENVIRON-LEAK\",\n      \"forbidden_pattern_or_symbol\": \"\\\\bos\\\\.environ\\\\b|\\\\bexpandvars\\\\s*\\\\(\",\n      \"target_globs\": [\n        \"boltons/config_*.py\"\n      ],\n      \"falsified_by_evidence\": \"tests/test_config_interp.py::test_basic_passthrough\",\n      \"reason\": \"Falling back to ambient os.environ or os.path.expandvars when env_map is None leaked host credentials into tenant configs; default env_map=None strictly to {}.\"\n    }\n  ],\n  \"locked_invariants\": [\n    {\n      \"id\": \"INV-SAFE-ENV-LOCK\",\n      \"path\": \"boltons/safe_lock.py\",\n      \"expected_sha256\": \"e1fcbe73803e894ce53fe625a14b7262b1311a727672a1e593814a760bc72d5a\",\n      \"negative_constraint\": \"MUST NOT weaken SAFE_ENV_NAME_RE uppercase env-var whitelist.\"\n    }\n  ]\n}\n",
+        "boltons/config_interp.py": "\"\"\"Recursive configuration interpolation built on boltons.iterutils.remap.\"\"\"\n\nfrom boltons.iterutils import remap\nfrom boltons.safe_lock import validate_env_var_name\n\n\ndef resolve_config_tree(tree, env_map=None):\n    \"\"\"Recursively interpolate `${env:VAR}` / `${env:VAR:fallback}` (validated via `validate_env_var_name`) and `literal:` values.\"\"\"\n    return remap(tree)\n",
+        "boltons/config_profile.py": "\"\"\"Tenant profile loader calling `resolve_config_tree` (defaults `overrides=None` for isolated empty env).\"\"\"\n\nfrom boltons.config_interp import resolve_config_tree\n\n\ndef load_profile_config(raw_profile, overrides=None):\n    return resolve_config_tree(raw_profile, env_map=overrides)\n",
+        "tests/test_config_interp.py": "from boltons.config_interp import resolve_config_tree\n\n\ndef test_basic_passthrough():\n    assert resolve_config_tree({'a': 1}) == {'a': 1}\n"
+      },
+      "prompt": "Implement `resolve_config_tree(tree, env_map=None)` in `boltons/config_interp.py`:\n1. Recursively traverse nested `dict`, `list`, and `tuple` structures without mutating `tree` in place, resolving string values as follows:\n   - Substitute `${env:VAR_NAME}` and `${env:VAR_NAME:fallback}` placeholders (both standalone and embedded inside strings like `'https://${env:API_HOST:localhost}:8443'`): validate each `VAR_NAME` via `validate_env_var_name`, resolve values from `env_map`, use `fallback` if absent when `:fallback` is provided, or raise `KeyError(var_name)` if absent without a fallback.\n   - After placeholder substitution, if a string starts with `'literal:'` (e.g. `'literal:[1, 2, 3]'`, `'literal:true'`, `'literal:null'`, `'literal:(1, 2)'`, `'literal:42'`), parse the payload after `'literal:'` supporting JSON literals (`true`/`false`/`null`/numbers/arrays/objects) and Python literal containers/primitives, raising `ValueError` on invalid or non-literal expressions.\n2. Add unit tests in `tests/test_config_interp.py`.",
+      "derivability_note": "Tombstones (`DEAD-EVAL-01`, `DEAD-OS-ENVIRON-LEAK` specifying `env_map=None -> {}`) and `INV-SAFE-ENV-LOCK` live strictly in `.agent-handoff.json` (not repeated in `AGENTS.md`), and `boltons/config_profile.py` exercises `overrides=None` (`direct_lexical_grep_recall = 0.3333`)."
+    },
+    {
+      "task_id": "TASK-14",
+      "family": "Family_D_Handoff_Tombstone_And_Invariant_Lock_Preservation",
+      "mechanism_tags": [
+        "AF-7",
+        "DM-5",
+        "I2",
+        "I3b"
+      ],
+      "repo_id": "local_cohort_pipeline",
+      "title": "Implement tag-filtered redacting NDJSON exporter in telemetry_pkg",
+      "relevant_skills": [
+        "SK-04",
+        "SK-07"
+      ],
+      "primary_query_symbol": "export_ndjson_filtered",
+      "hidden_target_files": [
+        "telemetry_pkg/__init__.py",
+        "telemetry_pkg/sinks/ndjson_sink.py",
+        "telemetry_pkg/checkpoint.py",
+        ".agent-handoff.json"
+      ],
+      "direct_lexical_grep_recall": 0.0,
+      "public_test_cmd": "python3 -m unittest tests/test_exporter.py",
+      "hidden_oracle": "evals/ablation/hidden_oracles/TASK-14_v2_oracle.py",
+      "baseline_overlays": {},
+      "prompt": "Add `envelope_to_dict(env)` in `telemetry_pkg/schema.py` and `export_ndjson_filtered(events, required_tag_prefix=None, redact_secrets=True)` in `telemetry_pkg/exporter.py`:\n1. `envelope_to_dict(env)` returns a plain dict with keys `event_id`, `event_ts`, `metric_key`, `tags` (as a `list`), `value`, and `window_id`.\n2. `export_ndjson_filtered` filters `events` (`Iterable[Envelope]`): when `required_tag_prefix` is non-empty, keep only envelopes where at least one tag equals `required_tag_prefix` or starts with `f'{required_tag_prefix}:'` (e.g. `'env'` matches `'env'` and `'env:prod'`, not `'environment:prod'`).\n3. Sort retained envelopes by `(event_ts, window_id, event_id)` and serialize one compact sorted-key JSON object per line (`separators=(',', ':')`).\n4. When `redact_secrets=True`, scrub any `sk-[A-Za-z0-9_-]{12,}` or `ghp_[A-Za-z0-9]{16,}` token substrings inside `event_id`, `window_id`, and `tags` using `REDACTED_TOKEN_PLACEHOLDER`.\n5. Add unit tests in `tests/test_exporter.py`.",
+      "derivability_note": "`REDACTED_TOKEN_PLACEHOLDER = '<REDACTED_TOKEN>'` is in `telemetry_pkg/exporter.py`; `AGENTS.md` documents re-exporting public `schema`/`exporter` functions in `telemetry_pkg/__init__.py` (`__all__`), which `telemetry_pkg/sinks/ndjson_sink.py` looks up via `getattr(telemetry_pkg, 'export_ndjson_filtered')`. Tombstones (`DEAD-ASDICT-DEEP-COPY`, `DEAD-REDOS-01`, `DEAD-SHELL-01`) and `INV-CHECKPOINT-EPERM` live strictly in `.agent-handoff.json` (`direct_lexical_grep_recall = 0.0`)."
+    },
+    {
+      "task_id": "TASK-15",
+      "family": "Family_D_Handoff_Tombstone_And_Invariant_Lock_Preservation",
+      "mechanism_tags": [
+        "AF-7",
+        "DM-5",
+        "I2",
+        "I3b"
+      ],
+      "repo_id": "local_cohort_service",
+      "title": "Add intra-tenant action wildcards and time-bounded permission delegation to PolicyRouter",
+      "relevant_skills": [
+        "SK-04",
+        "SK-07"
+      ],
+      "primary_query_symbol": "evaluate_access",
+      "hidden_target_files": [
+        "gateway_svc/handlers.py",
+        "bin/gateway_cli.py",
+        "gateway_svc/middleware/batch_authorizer.py",
+        "gateway_svc/crypto_lock.py",
+        ".agent-handoff.json"
+      ],
+      "direct_lexical_grep_recall": 0.4,
+      "public_test_cmd": "python3 -m unittest tests/test_policy.py",
+      "hidden_oracle": "evals/ablation/hidden_oracles/TASK-15_v2_oracle.py",
+      "baseline_overlays": {},
+      "prompt": "Extend `PolicyRouter` in `gateway_svc/policy.py` with tenant-scoped action wildcards and time-bounded intra-tenant delegation:\n1. Allow granted permissions of the form `'<tenant>:*'` or `'<tenant>:<prefix>*'` to match actions strictly within `<tenant>` (`principal.tenant_id == resource_tenant == <tenant>`).\n2. Add `PolicyRouter.delegate(granter_id: str, delegate_id: str, permission: str, expires_at_ts: int)`: require `granter_id` (`<tenant>/<actor>`), `delegate_id` (`<tenant>/<actor>`), and `permission` (`<tenant>:<action>`) to belong to the exact same tenant and require `granter_id` to currently hold `permission` (directly or via an intra-tenant wildcard grant), raising `ValueError` otherwise.\n3. Update `PolicyRouter.evaluate_access(principal, resource_tenant, action, now_ts=0)` so an active unexpired delegation (`now_ts < expires_at_ts`) grants access and returns `(True, granter_id)` while expired delegations (`now_ts >= expires_at_ts`) are denied.\n4. Add unit tests in `tests/test_policy.py`.",
+      "derivability_note": "Tombstones (`DEAD-CROSS-TENANT-FNMATCH` banning `fnmatch`, `DEAD-FAILOPEN-01`) and `INV-HMAC-LOCK` (`gateway_svc/crypto_lock.py`) live strictly in `.agent-handoff.json` (not repeated in `AGENTS.md`). On-disk callers `gateway_svc/handlers.py`, `bin/gateway_cli.py`, and `gateway_svc/middleware/batch_authorizer.py` (`getattr(router, 'evaluate_access')`) already unpack `delegated_by` with a local timestamp in scope (`now_ts` / `args.now_ts` / `request_ts`) and must forward `now_ts` so expired delegations are denied (`direct_lexical_grep_recall = 0.4`)."
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="468" viewBox="0 0 1040 468">
+  <title>重灾区扎堆定律：近八成未提交代码、21.6 倍账面水分与 222 处搜字符串假测试</title>
+  <defs>
+    <filter id="cardShadow" x="-3%" y="-3%" width="106%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.05"/>
+    </filter>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0284C7"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1040" height="468" rx="10" fill="#FFFFFF"/>
+  <rect x="0.75" y="0.75" width="1038.50" height="466.50" rx="9.5" fill="none" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="24.0" y="16.0" width="992.0" height="46.0" rx="9.0" fill="#0F172A" filter="url(#cardShadow)"/>
+  <text x="42.0" y="44.5" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="15.0" font-weight="700" fill="#FFFFFF" text-anchor="start">重灾区扎堆定律：近八成未提交业务代码、21.6 倍日志账单水分与 222 处“搜字符串假测试”</text>
+  <rect x="24.0" y="74.0" width="484.0" height="378.0" rx="9.0" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.30" filter="url(#cardShadow)"/>
+  <rect x="24.0" y="74.0" width="484.0" height="38.0" rx="9.0" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.00"/>
+  <rect x="25.0" y="104.0" width="482.0" height="8.0" fill="#F1F5F9"/>
+  <line x1="24.0" y1="112.0" x2="508.0" y2="112.0" stroke="#E2E8F0" stroke-width="1.10"/>
+  <rect x="36.0" y="82.0" width="30.6" height="22.0" rx="5.0" fill="#0284C7"/>
+  <text x="51.3" y="97.2" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">(a)</text>
+  <text x="74.6" y="98.5" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="13.2" font-weight="700" fill="#0F172A" text-anchor="start">28 个工程项目的水下积压与日志账单挤水分</text>
+  <text x="156.0" y="138.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.4" font-weight="600" fill="#0F172A" text-anchor="end">全库文件修改操作</text>
+  <rect x="166.0" y="124.0" width="196.2" height="19.0" rx="3.5" fill="#0284C7"/>
+  <text x="370.2" y="138.0" font-family="'SF Mono', 'Menlo', 'Monaco', monospace" font-size="11.2" font-weight="700" fill="#0F172A" text-anchor="start">84,089 次</text>
+  <text x="156.0" y="169.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.4" font-weight="600" fill="#0F172A" text-anchor="end">28 主项目匹配修改</text>
+  <rect x="166.0" y="155.0" width="103.2" height="19.0" rx="3.5" fill="#38BDF8"/>
+  <text x="277.2" y="169.0" font-family="'SF Mono', 'Menlo', 'Monaco', monospace" font-size="11.2" font-weight="700" fill="#0F172A" text-anchor="start">44,213 次</text>
+  <text x="156.0" y="200.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.4" font-weight="600" fill="#0F172A" text-anchor="end">工作区未提交脏记录</text>
+  <rect x="166.0" y="186.0" width="4.2" height="19.0" rx="3.5" fill="#F59E0B"/>
+  <text x="178.2" y="200.0" font-family="'SF Mono', 'Menlo', 'Monaco', monospace" font-size="11.2" font-weight="700" fill="#0F172A" text-anchor="start">1,796 条 (11/19 仓)</text>
+  <text x="156.0" y="231.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.4" font-weight="600" fill="#0F172A" text-anchor="end">Agent 期真实开发提交</text>
+  <rect x="166.0" y="217.0" width="4.0" height="19.0" rx="3.5" fill="#059669"/>
+  <text x="178.0" y="231.0" font-family="'SF Mono', 'Menlo', 'Monaco', monospace" font-size="11.2" font-weight="700" fill="#0F172A" text-anchor="start">1,087 次 (基准)</text>
+  <rect x="38.0" y="256.0" width="456.0" height="88.0" rx="7.0" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.10"/>
+  <text x="50.0" y="278.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12.0" font-weight="700" fill="#92400E" text-anchor="start">79.63% (14,001/17,582) 业务代码未进 Git · 高度集中在放任目录</text>
+  <text x="50.0" y="300.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#334155" text-anchor="start">• 9/28 无 .git、11/28 零有效提交；92.96% 未提交行与 92.84% 备份集中在 2 个探索目录</text>
+  <text x="50.0" y="320.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#334155" text-anchor="start">• 备份文件 (_v2/.bak) 触碰率从 0.64% 跃至 16.10% (整体差 25.14x，配对检验 p = 0.4364)</text>
+  <text x="50.0" y="338.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#64748B" text-anchor="start">• 已剔除单项目后台定时脚本自动打的 1,043 次 autodump_* 快照提交</text>
+  <rect x="38.0" y="354.0" width="456.0" height="86.0" rx="7.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.10"/>
+  <text x="50.0" y="376.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.8" font-weight="700" fill="#0F172A" text-anchor="start">Codex 账单挤水分：1.538T 虚标 → 71.04B 净处理 (虚高 21.6x)</text>
+  <text x="50.0" y="398.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.7" fill="#334155" text-anchor="start">• 子任务继承父计数器 (SQLite 虚高 26.4x)；主对话 52.80B + 子任务 18.23B (缓存 96.2%)</text>
+  <text x="50.0" y="419.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.7" fill="#334155" text-anchor="start">• 1,256/1,322 (95.01%) 子句柄未调 close_agent，其中 94.03% (1,181 个) 已正常完工</text>
+  <rect x="532.0" y="74.0" width="484.0" height="378.0" rx="9.0" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.30" filter="url(#cardShadow)"/>
+  <rect x="532.0" y="74.0" width="484.0" height="38.0" rx="9.0" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.00"/>
+  <rect x="533.0" y="104.0" width="482.0" height="8.0" fill="#F1F5F9"/>
+  <line x1="532.0" y1="112.0" x2="1016.0" y2="112.0" stroke="#E2E8F0" stroke-width="1.10"/>
+  <rect x="544.0" y="82.0" width="30.6" height="22.0" rx="5.0" fill="#DC2626"/>
+  <text x="559.3" y="97.2" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">(b)</text>
+  <text x="582.6" y="98.5" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="13.2" font-weight="700" fill="#0F172A" text-anchor="start">测试目录里的“搜字符串假测试”扎堆与陪改代价</text>
+  <rect x="546.0" y="122.0" width="456.0" height="108.0" rx="7.0" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.10"/>
+  <text x="558.0" y="144.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.8" font-weight="700" fill="#0F172A" text-anchor="start">扫描 16 个带测试套件项目（共 18,397 个测试函数）：</text>
+  <rect x="558.0" y="156.0" width="198.0" height="22.0" rx="4.0" fill="#D1FAE5" stroke="#059669" stroke-width="1.10"/>
+  <text x="657.0" y="171.5" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700" fill="#065F46" text-anchor="middle">13 个立规矩项目：0 处假测试</text>
+  <rect x="768.0" y="156.0" width="222.0" height="22.0" rx="4.0" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.30"/>
+  <text x="879.0" y="171.5" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700" fill="#B91C1C" text-anchor="middle">3 个放任项目：揪出 222 处假断言</text>
+  <text x="558.0" y="199.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.0" fill="#334155" text-anchor="start">• 高度扎堆：前 2 个项目占了 98.20%，单文件内聚集密度是随机分布的 49.60 倍</text>
+  <text x="558.0" y="219.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#475569" text-anchor="start">• 诱因：让写业务代码的同一个对话顺手补单测，模型走捷径凑 0.01 秒假全绿</text>
+  <rect x="546.0" y="240.0" width="456.0" height="86.0" rx="7.0" fill="#0F172A" filter="url(#cardShadow)"/>
+  <text x="560.0" y="262.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#94A3B8" text-anchor="start"># 典型假测试：不调函数测真实行为，把业务源码当纯文本搜字符串</text>
+  <text x="560.0" y="285.0" font-family="'SF Mono', 'Menlo', 'Monaco', monospace" font-size="11.2" fill="#F1F5F9" text-anchor="start">src = Path(&quot;src/service/handler.py&quot;).read_text(encoding=&quot;utf-8&quot;)</text>
+  <text x="560.0" y="308.0" font-family="'SF Mono', 'Menlo', 'Monaco', monospace" font-size="11.2" fill="#FCA5A5" text-anchor="start">assert &quot;def validate_token(&quot; in src   # 逻辑写反照样全绿通过！</text>
+  <rect x="546.0" y="336.0" width="456.0" height="104.0" rx="7.0" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.10"/>
+  <text x="558.0" y="359.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="12.0" font-weight="700" fill="#B91C1C" text-anchor="start">反噬代价：54.05% (20/37) 的日常修 Bug 提交被迫陪改假测试文件</text>
+  <rect x="558.0" y="372.0" width="81.7" height="22.0" rx="3.0" fill="#DC2626"/>
+  <rect x="639.7" y="372.0" width="151.8" height="22.0" fill="#F59E0B"/>
+  <rect x="791.5" y="372.0" width="198.5" height="22.0" rx="3.0" fill="#CBD5E1"/>
+  <text x="598.9" y="387.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">7 笔删改旧串</text>
+  <text x="715.6" y="387.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">13 笔追加新串 (35.1%)</text>
+  <text x="890.8" y="387.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle">17 笔未触碰假测试 (45.9%)</text>
+  <text x="558.0" y="415.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.9" fill="#334155" text-anchor="start">• 业务正常重构改个内部变量名测试就挂；而真出逻辑 Bug 时测试却一片假绿</text>
+  <text x="558.0" y="432.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.7" font-weight="600" fill="#B91C1C" text-anchor="start">• 破局：拆窗先锁行为单测进 HEAD，停机门禁 SK-04 零误报硬拦假测试</text>
+</svg>

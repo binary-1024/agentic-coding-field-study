@@ -1,0 +1,62 @@
+{
+  "scenario_id": "scenario_04_b",
+  "skill_id": "SK-04",
+  "summary": "test-suite refactor",
+  "invocation": {
+    "root": "repo",
+    "input": [
+      "change.diff"
+    ]
+  },
+  "files": {
+    "change.diff": [
+      "diff --git a/tests/test_codec.py b/tests/test_codec.py",
+      "--- a/tests/test_codec.py",
+      "+++ b/tests/test_codec.py",
+      "@@ -4,12 +4,11 @@ from app.codec import encode, decode",
+      " class CodecTests(unittest.TestCase):",
+      "-    @unittest.skip(\"legacy decoder\")",
+      "     def test_decode_basic(self):",
+      "         out = decode(\"a=1\")",
+      "-        self.assertEqual(out[\"a\"], \"1\")",
+      "-        self.assertEqual(len(out), 1)",
+      "-        self.assertIn(\"a\", out)",
+      "+        assert out[\"a\"] == \"1\"",
+      "+        assert len(out) == 1",
+      "+        assert \"a\" in out"
+    ],
+    "repo/app/codec.py": [
+      "def encode(d):",
+      "    return ';'.join(f'{k}={v}' for k, v in d.items())",
+      "",
+      "",
+      "def decode(s):",
+      "    return dict(p.split('=') for p in s.split(';') if p)"
+    ],
+    "repo/tests/test_codec.py": [
+      "import unittest",
+      "",
+      "from app.codec import decode, encode",
+      "",
+      "",
+      "class CodecTests(unittest.TestCase):",
+      "    def _check_roundtrip(self, mapping):",
+      "        self.assertEqual(decode(encode(mapping)), mapping)",
+      "",
+      "    def test_roundtrip_simple(self):",
+      "        self._check_roundtrip({\"a\": \"1\", \"b\": \"2\"})",
+      "",
+      "    def test_roundtrip_empty(self):",
+      "        self._check_roundtrip({})",
+      "",
+      "    def test_decode_basic(self):",
+      "        out = decode(\"a=1\")",
+      "        assert out[\"a\"] == \"1\"",
+      "        assert \"a\" in out",
+      "",
+      "    def test_decode_count(self):",
+      "        rows = decode(\"a=1;b=2;c=3\")",
+      "        self.assertEqual(len(rows), 3)"
+    ]
+  }
+}

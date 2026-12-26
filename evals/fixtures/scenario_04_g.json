@@ -1,0 +1,53 @@
+{
+  "scenario_id": "scenario_04_g",
+  "skill_id": "SK-04",
+  "summary": "multi-line signature update with untouched sibling caller",
+  "invocation": {
+    "root": ".",
+    "diff_file": [
+      "change.diff"
+    ]
+  },
+  "files": {
+    "pkg/digest.py": [
+      "import hashlib",
+      "",
+      "",
+      "def compute_digest(",
+      "    payload: bytes,",
+      "    tenant_salt: bytes,",
+      ") -> str:",
+      "    return hashlib.sha256(tenant_salt + payload).hexdigest()"
+    ],
+    "pkg/indexer.py": [
+      "from pkg.digest import compute_digest",
+      "",
+      "",
+      "def fingerprint_chunk(chunk: bytes) -> str:",
+      "    return compute_digest(chunk)"
+    ],
+    "tests/test_digest.py": [
+      "from pkg.digest import compute_digest",
+      "",
+      "",
+      "def test_compute_digest_with_salt():",
+      "    out = compute_digest(b\"abc\", b\"s1:\")",
+      "    assert out != compute_digest(b\"abc\", b\"s2:\")"
+    ],
+    "change.diff": [
+      "diff --git a/pkg/digest.py b/pkg/digest.py",
+      "--- a/pkg/digest.py",
+      "+++ b/pkg/digest.py",
+      "@@ -1,7 +1,8 @@",
+      " import hashlib",
+      " ",
+      " ",
+      " def compute_digest(",
+      "     payload: bytes,",
+      "+    tenant_salt: bytes,",
+      " ) -> str:",
+      "-    return hashlib.sha256(payload).hexdigest()",
+      "+    return hashlib.sha256(tenant_salt + payload).hexdigest()"
+    ]
+  }
+}

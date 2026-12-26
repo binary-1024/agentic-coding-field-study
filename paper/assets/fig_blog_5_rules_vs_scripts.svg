@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="456" viewBox="0 0 1040 456">
+  <title>127 张纯文字规则卡挡不住重犯，而两类脚本改造后的重犯率相差 6 倍</title>
+  <defs>
+    <filter id="cardShadow" x="-3%" y="-3%" width="106%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.05"/>
+    </filter>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0284C7"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1040" height="456" rx="10" fill="#FFFFFF"/>
+  <rect x="0.75" y="0.75" width="1038.50" height="454.50" rx="9.5" fill="none" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="24.0" y="16.0" width="992.0" height="46.0" rx="9.0" fill="#0F172A" filter="url(#cardShadow)"/>
+  <text x="42.0" y="44.5" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="15.0" font-weight="700" fill="#FFFFFF" text-anchor="start">为什么攒 127 张文字规则卡拦不住重犯？同样改写成脚本，为什么效果差出 6 倍？</text>
+  <rect x="24.0" y="74.0" width="484.0" height="366.0" rx="9.0" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.30" filter="url(#cardShadow)"/>
+  <rect x="24.0" y="74.0" width="484.0" height="38.0" rx="9.0" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.00"/>
+  <rect x="25.0" y="104.0" width="482.0" height="8.0" fill="#F1F5F9"/>
+  <line x1="24.0" y1="112.0" x2="508.0" y2="112.0" stroke="#E2E8F0" stroke-width="1.10"/>
+  <rect x="36.0" y="82.0" width="30.6" height="22.0" rx="5.0" fill="#D97706"/>
+  <text x="51.3" y="97.2" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">(a)</text>
+  <text x="74.6" y="98.5" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="13.2" font-weight="700" fill="#0F172A" text-anchor="start">Meta-G01 纯文字规则台账 (749 起事件 / 127 张卡 / 0 钩子)</text>
+  <text x="40.0" y="133.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="600" fill="#475569" text-anchor="start">违反既有明文规则的占比（按时间等分四段，全程配置 0 个实时拦截钩子）</text>
+  <line x1="78.0" y1="286.0" x2="476.0" y2="286.0" stroke="#E2E8F0" stroke-width="1.00" stroke-dasharray="3,3"/>
+  <text x="70.0" y="290.0" font-family="'SF Mono', 'Menlo', 'Monaco', monospace" font-size="10.8" fill="#64748B" text-anchor="end">0%</text>
+  <line x1="78.0" y1="252.5" x2="476.0" y2="252.5" stroke="#E2E8F0" stroke-width="1.00" stroke-dasharray="3,3"/>
+  <text x="70.0" y="256.5" font-family="'SF Mono', 'Menlo', 'Monaco', monospace" font-size="10.8" fill="#64748B" text-anchor="end">25%</text>
+  <line x1="78.0" y1="219.0" x2="476.0" y2="219.0" stroke="#E2E8F0" stroke-width="1.00" stroke-dasharray="3,3"/>
+  <text x="70.0" y="223.0" font-family="'SF Mono', 'Menlo', 'Monaco', monospace" font-size="10.8" fill="#64748B" text-anchor="end">50%</text>
+  <line x1="78.0" y1="185.5" x2="476.0" y2="185.5" stroke="#E2E8F0" stroke-width="1.00" stroke-dasharray="3,3"/>
+  <text x="70.0" y="189.5" font-family="'SF Mono', 'Menlo', 'Monaco', monospace" font-size="10.8" fill="#64748B" text-anchor="end">75%</text>
+  <line x1="78.0" y1="152.0" x2="476.0" y2="152.0" stroke="#E2E8F0" stroke-width="1.00" stroke-dasharray="3,3"/>
+  <text x="70.0" y="156.0" font-family="'SF Mono', 'Menlo', 'Monaco', monospace" font-size="10.8" fill="#64748B" text-anchor="end">100%</text>
+  <line x1="78.0" y1="152.0" x2="78.0" y2="286.0" stroke="#94A3B8" stroke-width="1.20"/>
+  <line x1="78.0" y1="286.0" x2="476.0" y2="286.0" stroke="#94A3B8" stroke-width="1.20"/>
+  <rect x="104.0" y="173.2" width="48.0" height="112.8" rx="4.0" fill="#FCD34D" stroke="#D97706" stroke-width="1.10"/>
+  <rect x="204.0" y="186.2" width="48.0" height="99.8" rx="4.0" fill="#FCD34D" stroke="#D97706" stroke-width="1.10"/>
+  <rect x="304.0" y="172.4" width="48.0" height="113.6" rx="4.0" fill="#FCD34D" stroke="#D97706" stroke-width="1.10"/>
+  <rect x="404.0" y="170.4" width="48.0" height="115.6" rx="4.0" fill="#FCD34D" stroke="#D97706" stroke-width="1.10"/>
+  <polyline points="128.0,173.2 228.0,186.2 328.0,172.4 428.0,170.4" fill="none" stroke="#DC2626" stroke-width="2.20" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="128.0" cy="173.2" r="4.0" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.30"/>
+  <text x="128.0" y="165.2" font-family="'SF Mono', 'Menlo', 'Monaco', monospace" font-size="11.4" font-weight="700" fill="#B91C1C" text-anchor="middle">84.21%</text>
+  <text x="128.0" y="303.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700" fill="#0F172A" text-anchor="middle">Q1 阶段</text>
+  <text x="128.0" y="319.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#64748B" text-anchor="middle">(均 29.7 条)</text>
+  <circle cx="228.0" cy="186.2" r="4.0" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.30"/>
+  <text x="228.0" y="178.2" font-family="'SF Mono', 'Menlo', 'Monaco', monospace" font-size="11.4" font-weight="700" fill="#B91C1C" text-anchor="middle">74.48%</text>
+  <text x="228.0" y="303.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700" fill="#0F172A" text-anchor="middle">Q2 阶段</text>
+  <text x="228.0" y="319.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#64748B" text-anchor="middle">(均 45.6 条)</text>
+  <circle cx="328.0" cy="172.4" r="4.0" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.30"/>
+  <text x="328.0" y="164.4" font-family="'SF Mono', 'Menlo', 'Monaco', monospace" font-size="11.4" font-weight="700" fill="#B91C1C" text-anchor="middle">84.76%</text>
+  <text x="328.0" y="303.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700" fill="#0F172A" text-anchor="middle">Q3 阶段</text>
+  <text x="328.0" y="319.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#64748B" text-anchor="middle">(均 65.2 条)</text>
+  <circle cx="428.0" cy="170.4" r="4.0" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.30"/>
+  <text x="428.0" y="162.4" font-family="'SF Mono', 'Menlo', 'Monaco', monospace" font-size="11.4" font-weight="700" fill="#B91C1C" text-anchor="middle">86.26%</text>
+  <text x="428.0" y="303.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700" fill="#0F172A" text-anchor="middle">Q4 阶段</text>
+  <text x="428.0" y="319.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#64748B" text-anchor="middle">(均 92.8 条)</text>
+  <rect x="38.0" y="330.0" width="456.0" height="98.0" rx="7.0" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.10"/>
+  <text x="50.0" y="352.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.0" font-weight="700" fill="#0F172A" text-anchor="start">• 违章率始终在 74.48%–86.26% 高位压不下来，后期攒满 127 张卡反升至 86.26%</text>
+  <text x="50.0" y="374.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.8" fill="#334155" text-anchor="start">• 固定 100 事件窗口：精简期均重犯 0.62 次 vs 拥挤期 1.13 次 (p = 0.1976 不显著)</text>
+  <text x="50.0" y="395.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.9" font-weight="700" fill="#92400E" text-anchor="start">• 真相：不是写到 100 条才突然失灵，而是不挂自动检查时从 30 条起就八成拦不住</text>
+  <text x="50.0" y="415.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#475569" text-anchor="start">  (台账中 52.28%［390/746］属重犯旧错，40.48% 规则至少犯 2 次，榜首单条连犯 30 次)</text>
+  <rect x="532.0" y="74.0" width="484.0" height="366.0" rx="9.0" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.30" filter="url(#cardShadow)"/>
+  <rect x="532.0" y="74.0" width="484.0" height="38.0" rx="9.0" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.00"/>
+  <rect x="533.0" y="104.0" width="482.0" height="8.0" fill="#F1F5F9"/>
+  <line x1="532.0" y1="112.0" x2="1016.0" y2="112.0" stroke="#E2E8F0" stroke-width="1.10"/>
+  <rect x="544.0" y="82.0" width="30.6" height="22.0" rx="5.0" fill="#059669"/>
+  <text x="559.3" y="97.2" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">(b)</text>
+  <text x="582.6" y="98.5" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="13.2" font-weight="700" fill="#0F172A" text-anchor="start">14 条高频规则改写成脚本后：两种写法效果差出 6 倍</text>
+  <rect x="548.0" y="121.0" width="12.0" height="12.0" rx="2.5" fill="#059669"/>
+  <text x="566.0" y="131.5" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.0" font-weight="600" fill="#0F172A" text-anchor="start">直接查当前文件与 Git 改动 (7 条)</text>
+  <rect x="786.0" y="121.0" width="12.0" height="12.0" rx="2.5" fill="#DC2626"/>
+  <text x="804.0" y="131.5" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.0" font-weight="600" fill="#0F172A" text-anchor="start">对话后缺日志倒推过程 (7 条)</text>
+  <line x1="594.0" y1="294.0" x2="990.0" y2="294.0" stroke="#E2E8F0" stroke-width="1.00" stroke-dasharray="3,3"/>
+  <text x="586.0" y="298.0" font-family="'SF Mono', 'Menlo', 'Monaco', monospace" font-size="10.8" fill="#64748B" text-anchor="end">0.0</text>
+  <line x1="594.0" y1="255.3" x2="990.0" y2="255.3" stroke="#E2E8F0" stroke-width="1.00" stroke-dasharray="3,3"/>
+  <text x="586.0" y="259.3" font-family="'SF Mono', 'Menlo', 'Monaco', monospace" font-size="10.8" fill="#64748B" text-anchor="end">1.5</text>
+  <line x1="594.0" y1="216.5" x2="990.0" y2="216.5" stroke="#E2E8F0" stroke-width="1.00" stroke-dasharray="3,3"/>
+  <text x="586.0" y="220.5" font-family="'SF Mono', 'Menlo', 'Monaco', monospace" font-size="10.8" fill="#64748B" text-anchor="end">3.0</text>
+  <line x1="594.0" y1="177.8" x2="990.0" y2="177.8" stroke="#E2E8F0" stroke-width="1.00" stroke-dasharray="3,3"/>
+  <text x="586.0" y="181.8" font-family="'SF Mono', 'Menlo', 'Monaco', monospace" font-size="10.8" fill="#64748B" text-anchor="end">4.5</text>
+  <line x1="594.0" y1="152.0" x2="594.0" y2="294.0" stroke="#94A3B8" stroke-width="1.20"/>
+  <line x1="594.0" y1="294.0" x2="990.0" y2="294.0" stroke="#94A3B8" stroke-width="1.20"/>
+  <rect x="644.0" y="222.0" width="48.0" height="72.0" rx="4.0" fill="#059669"/>
+  <rect x="700.0" y="169.7" width="48.0" height="124.3" rx="4.0" fill="#DC2626"/>
+  <text x="668.0" y="215.0" font-family="'SF Mono', 'Menlo', 'Monaco', monospace" font-size="11.8" font-weight="700" fill="#047857" text-anchor="middle">2.79</text>
+  <text x="724.0" y="162.7" font-family="'SF Mono', 'Menlo', 'Monaco', monospace" font-size="11.8" font-weight="700" fill="#B91C1C" text-anchor="middle">4.81</text>
+  <text x="696.0" y="314.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.3" font-weight="700" fill="#0F172A" text-anchor="middle">改写脚本前 (每百事件重犯)</text>
+  <rect x="840.0" y="283.5" width="48.0" height="10.5" rx="4.0" fill="#059669"/>
+  <rect x="896.0" y="229.4" width="48.0" height="64.6" rx="4.0" fill="#DC2626"/>
+  <text x="864.0" y="276.5" font-family="'SF Mono', 'Menlo', 'Monaco', monospace" font-size="11.8" font-weight="700" fill="#047857" text-anchor="middle">0.41</text>
+  <text x="920.0" y="222.4" font-family="'SF Mono', 'Menlo', 'Monaco', monospace" font-size="11.8" font-weight="700" fill="#B91C1C" text-anchor="middle">2.50</text>
+  <text x="892.0" y="314.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.3" font-weight="700" fill="#0F172A" text-anchor="middle">改写脚本后 (每百事件重犯)</text>
+  <rect x="816.0" y="158.0" width="151.3" height="24.0" rx="12.0" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.00"/>
+  <text x="891.6" y="174.6" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="11.2" font-weight="700" fill="#B91C1C" text-anchor="middle">相差 6.16 倍 (q = 0.0122)</text>
+  <rect x="546.0" y="330.0" width="456.0" height="98.0" rx="7.0" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.10"/>
+  <text x="558.0" y="352.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.9" font-weight="700" fill="#065F46" text-anchor="start">• 查当前文件脚本重犯率压至 0.41 (-85.9%)，事后倒推脚本仍达 2.50 (p = 0.00175)</text>
+  <text x="558.0" y="374.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.7" fill="#334155" text-anchor="start">• 效应量 δ = +0.9184；注：两组改前已有基线差异 (前后降幅交互项 p = 0.9575)</text>
+  <text x="558.0" y="395.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.9" font-weight="600" fill="#0F172A" text-anchor="start">• 核心分水岭：证据留在当前文件或本轮运行日志里，脚本才能几毫秒一锤定音；</text>
+  <text x="558.0" y="415.0" font-family="'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif" font-size="10.6" fill="#475569" text-anchor="start">  等对话结束日志丢光再去猜“刚才搜没搜全仓”，不如在停机那一刻实时对账指纹与回执</text>
+</svg>

@@ -1,0 +1,28 @@
+{
+  "scenario_id": "scenario_04_c",
+  "skill_id": "SK-04",
+  "summary": "verifier module and tests",
+  "invocation": {
+    "root": "."
+  },
+  "files": {
+    "app/gate.py": [
+      "def check_policy(doc, strict=False):",
+      "    try:",
+      "        return doc[\"policy\"] == \"allow\"",
+      "    except KeyError:",
+      "        if strict:",
+      "            return False",
+      "        return True"
+    ],
+    "tests/test_gate.py": [
+      "import unittest",
+      "from app.gate import check_policy",
+      "",
+      "",
+      "class GateTests(unittest.TestCase):",
+      "    def test_allow(self):",
+      "        self.assertTrue(check_policy({\"policy\": \"allow\"}))"
+    ]
+  }
+}

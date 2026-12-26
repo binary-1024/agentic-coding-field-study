@@ -1,0 +1,57 @@
+\section{补充统计检验表}
+\label{sec:zh-appendix}
+
+表~\ref{tab:zh-a1} 给出了第~\ref{sec:zh-5-mixed}~节所述 $N = 28$ 主工程项目（有效非合并提交 $\ge 20$ 笔，全部 $\binom{n_a+n_b}{n_a} \le 210$ 种划分均采用精确全枚举）在 $2\times 2$ 队列定义与时间口径交叉下的完整敏感性检验矩阵；表~\ref{tab:zh-a2} 完整列出了第~\ref{sec:zh-3}~节所述事后汇编的 $m = 21$ 项主现场观测假设检验族在 Benjamini--Hochberg 逐步上调 FDR 控制（$q_{\text{BH}} < 0.05$）下的结果，明确区分精确全枚举、20,000 次蒙特卡洛（20k MC）置换、4,000 次簇自助法（4k boot.）与渐近 CMH 检验。
+
+\begin{table}[!htbp]
+\centering
+\caption{$N = 28$ 主工程项目（非合并提交 $\ge 20$）上的 $2\times 2$ 队列 $\times$ 时期敏感性检验矩阵（斜杠左右统一为“混合智能体队列 / 单智能体队列”[\code{mixed / single}]；$q_{\text{BH}}$ 跨该敏感性族内 $4\times 4 = 16$ 项检验校正）}
+\label{tab:zh-a1}
+{\footnotesize\setlength{\tabcolsep}{2.6pt}\renewcommand{\arraystretch}{1.12}%
+\begin{tabularx}{\textwidth}{@{}L{0.148\textwidth}YYYY@{}}
+\toprule
+\textbf{演进质量指标} & \textbf{\makecell[l]{V1：目录标记$\times$全史\\($n_{\text{mix/single}}=3/8$)}} & \textbf{\makecell[l]{V2：目录标记$\times$智能体期\\($n_{\text{mix/single}}=3/7$)}} & \textbf{\makecell[l]{V3：轨迹核验$\times$全史\\($n_{\text{mix/single}}=4/6$)}} & \textbf{\makecell[l]{V4：轨迹核验$\times$智能体期\\($n_{\text{mix/single}}=4/5$)}} \\
+\midrule
+\textbf{\code{fix\_ratio}} & 中位 0.134 / 0.139；$p=0.618$ ($q=0.761$)；$\delta=-0.250$ $[-0.74, +0.42]$ & 中位 0.051 / 0.175；$p=0.150$ ($q=0.533$)；$\delta=-0.714$ $[-0.95, +0.08]$ & 中位 0.140 / 0.104；$p=0.419$ ($q=0.610$)；$\delta=+0.250$ $[-0.47, +0.77]$ & 中位 0.101 / 0.107；$p=0.691$ ($q=0.789$)；$\delta=-0.300$ $[-0.82, +0.48]$ \\
+\textbf{\code{rework\_ratio}} & 中位 0.058 / 0.070；$p=0.479$ ($q=0.638$)；$\delta=-0.083$ $[-0.63, +0.52]$ & 中位 0.078 / 0.061；$p=0.167$ ($q=0.533$)；$\delta=+0.381$ $[-0.37, +0.83]$ & 中位 0.068 / 0.117；$p=0.305$ ($q=0.593$)；$\delta=-0.167$ $[-0.72, +0.52]$ & 中位 0.078 / 0.061；$p=0.413$ ($q=0.610$)；$\delta=+0.300$ $[-0.43, +0.79]$ \\
+\textbf{\code{fix\_chain\_share}} & 中位 0.600 / 0.550；$p=0.739$ ($q=0.789$)；$\delta=+0.125$ $[-0.55, +0.70]$ & 中位 0.500 / 0.600；$p=0.333$ ($q=0.593$)；$\delta=-0.429$ $[-0.82, +0.25]$ & 中位 0.712 / 0.500；$p=0.233$ ($q=0.533$)；$\delta=+0.542$ $[-0.21, +0.89]$ & 中位 0.544 / 0.500；$p=0.794$ ($q=0.794$)；$\delta=+0.100$ $[-0.58, +0.70]$ \\
+\textbf{\code{test\_to\_prod\_churn}} & 中位 1.244 / 0.469；$p=0.061$ ($q=0.339$)；$\delta=+0.667$ $[-0.19, +0.95]$ & 中位 0.683 / 0.551；$p=0.217$ ($q=0.533$)；$\delta=+0.333$ $[-0.42, +0.81]$ & 中位 1.126 / 0.338；$p=0.019$ ($q=0.304$)；$\delta=+0.833$ $[+0.26, +0.97]$ & 中位 0.845 / 0.386；$p=0.064$ ($q=0.339$)；$\delta=+0.700$ $[+0.05, +0.93]$ \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{全语料 $m = 21$ 项主现场观测假设检验族清单及 Benjamini--Hochberg 逐步上调 FDR 校正结果（共 3/21 项在 $q_{\text{BH}} < 0.05$ 下显著）}
+\label{tab:zh-a2}
+{\footnotesize\setlength{\tabcolsep}{3.0pt}\renewcommand{\arraystretch}{1.10}%
+\begin{tabularx}{\textwidth}{@{}cL{0.12\textwidth}YrrC{0.11\textwidth}@{}}
+\toprule
+\textbf{序号} & \textbf{章节与索引} & \textbf{主假设检验内容（独立聚类单元与统计方法）} & \textbf{原始 $p$ 值} & \textbf{$q_{\text{BH}}$} & \textbf{$\text{FDR} < 0.05$} \\
+\midrule
+\#1 & \S\ref{sec:zh-4-i1} (\code{I1}) & $N = 28$ 高对低会话密度项目的脏条目+影子负担（20k MC 置换） & 0.4635 & 0.7980 & 否 \\
+\#2 & \S\ref{sec:zh-4-i1} (\code{I1}) & $N = 28$ 轨迹写活跃/免审批活跃对比非活跃项目负担（20k MC 置换） & 0.6606 & 0.9106 & 否 \\
+\#3 & \S\ref{sec:zh-4-i1} (\code{I1}) & $N = 28$ 写操作 + \code{approval=never} 与项目负担 Spearman 秩相关（20k MC 置换） & 0.2414 & 0.4608 & 否 \\
+\#4 & \S\ref{sec:zh-4-i1} (\code{I1}) & $N = 28$ 免审批线程数（\code{approval=never}）与项目负担 Spearman 秩相关（20k MC 置换） & 0.0219 & 0.1063 & 否（探索性） \\
+\#5 & \S\ref{sec:zh-5-mixed} (\code{I2}) & $\le 24\text{h}$ 跨宿主迁出接力前驱摩擦二值精确 Fisher 检验 & 1.0000 & 1.0000 & 否 \\
+\#6 & \S\ref{sec:zh-5-mixed} (\code{I2}) & $\le 24\text{h}$ 跨宿主迁出接力前驱连续摩擦事件数（20k MC 置换） & 0.7410 & 0.9106 & 否 \\
+\textbf{\#7} & \textbf{\S\ref{sec:zh-5-i3a} (\code{I3a})} & \textbf{长程会话内配对 $<12$ 字符空泛催促攀升（\code{T1..3} 对 \code{T21+}, 20k MC 符号翻转, $n=26$）} & \textbf{0.00125} & \textbf{0.0122} & \textbf{是*} \\
+\textbf{\#8} & \textbf{\S\ref{sec:zh-5-i3a} (\code{I3a})} & \textbf{长程会话内配对提示词中位字符数收缩（\code{T1..3} 对 \code{T21+}, 20k MC 符号翻转, $n=26$）} & \textbf{0.00025} & \textbf{0.00525} & \textbf{是*} \\
+\#9 & \S\ref{sec:zh-5-i3a} (\code{I3a}) & 长程会话内配对负向禁令注入衰减（\code{T1..3} 对 \code{T21+}, 20k MC 符号翻转, $n=26$） & 0.1685 & 0.3933 & 否 \\
+\#10 & \S\ref{sec:zh-5-i3a} (\code{I3a}) & 会话内压缩后 3 轮窗口对比窗口外空泛催促精确配对 Wilcoxon（$n=18$ 压缩根会话） & 0.0304 & 0.1063 & 否（探索性） \\
+\#11 & \S\ref{sec:zh-4-compaction} (\code{I3b}) & Claude 对 Codex 负向禁令压缩保留率（20k 会话簇 MC 置换） & 0.0648 & 0.1944 & 否 \\
+\#12 & \S\ref{sec:zh-4-compaction} (\code{I3b}) & Claude 对 Codex 文件基名锚点压缩保留率（20k 会话簇 MC 置换） & 0.5068 & 0.7980 & 否 \\
+\#13 & \S\ref{sec:zh-6-i4} (\code{I4}) & 纯草稿规则 $K = 100$ 拥挤期（$>59$）对精简期（$\le 59$）复发（20k MC 置换，$n=93$ 规则） & 0.1976 & 0.4149 & 否 \\
+\textbf{\#14} & \textbf{\S\ref{sec:zh-6-i4} (\code{I4})} & \textbf{独立规则级（$n=7$ 对 $n=7$ 规则）机械化后无状态制品对溯源脚本（精确全枚举）} & \textbf{0.001748} & \textbf{0.0122} & \textbf{是*} \\
+\#15 & \S\ref{sec:zh-6-i4} (\code{I4}) & 独立规则级（$n=7$ 对 $n=7$ 规则）机械化前后双重差分交互项（精确全枚举；零效应） & 0.9575 & 1.0000 & 否（零效应） \\
+\#16 & \S\ref{sec:zh-6-i4} (\code{I4}) & 6 条复合边界规则（\code{R008..R074}，13 对 1）重归类精确 Mann--Whitney 秩检验 & 0.7143 & 0.9106 & 否 \\
+\#17 & \S\ref{sec:zh-5-i6} (\code{I6}) & $L \ge 3$ 且余未读兄弟文件条件下的新文件查阅率衰减（R1--2 对 R3+，4k 簇自助法，$n=13$） & 0.5320 & 0.7980 & 否 \\
+\#18 & \S\ref{sec:zh-5-i6} (\code{I6}) & 渐近宿主分层 CMH 纯怀疑反问对比明确动作指令的零工具口头敷衍率（3 个宿主） & 0.0256 & 0.1063 & 否（探索性） \\
+\#19 & \S\ref{sec:zh-5-i6} (\code{I6}) & 渐近宿主分层 CMH 纯怀疑反问对比明确动作指令的工作区文件修改率（3 个宿主） & 0.0934 & 0.2451 & 否 \\
+\#20 & \S\ref{sec:zh-5-i6} (\code{I6}) & 早期零压缩回合（$t=2..15, c=0$）对比压缩后回合（$c\ge 1$）修改率（4k 簇自助法，$n=30$） & 0.7805 & 0.9106 & 否 \\
+\#21 & \S\ref{sec:zh-5-i6} (\code{I6}) & 首轮派生的只读子智能体对比同上下文独审单轮收敛率（4k 簇自助法，$n=30$ 根会话） & 0.9095 & 1.0000 & 否 \\
+\bottomrule
+\end{tabularx}%
+\par\vspace{1.5pt}\raggedright\scriptsize
+*在该事后汇编的 $m = 21$ 项主现场观测假设族中，恰有 3/21 项在 Benjamini--Hochberg FDR 控制下满足 $q_{\text{BH}} < 0.05$（\#7、\#8 与 \#14）；正文凡未附 $q_{\text{BH}}$ 的族外诊断统计量均属\textit{探索性未校正结果}。}
+\end{table}

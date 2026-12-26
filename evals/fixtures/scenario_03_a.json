@@ -1,0 +1,26 @@
+{
+  "scenario_id": "scenario_03_a",
+  "skill_id": "SK-03",
+  "summary": "bug-fix patch",
+  "invocation": {
+    "input": [
+      "change.diff"
+    ]
+  },
+  "files": {
+    "change.diff": [
+      "diff --git a/app/status.py b/app/status.py",
+      "--- a/app/status.py",
+      "+++ b/app/status.py",
+      "@@ -10,6 +10,12 @@ def render_status(job):",
+      "     state = job.state",
+      "+    if state == \"Sucess\" or state == \"success\":",
+      "+        state = \"SUCCESS\"",
+      "+    try:",
+      "+        notify(job)",
+      "+    except:",
+      "+        pass",
+      "     return state"
+    ]
+  }
+}

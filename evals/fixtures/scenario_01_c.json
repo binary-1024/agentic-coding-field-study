@@ -1,0 +1,30 @@
+{
+  "scenario_id": "scenario_01_c",
+  "skill_id": "SK-01",
+  "summary": "plan at the file-count threshold",
+  "invocation": {
+    "root": ".",
+    "input": [
+      "plan.md"
+    ]
+  },
+  "files": {
+    "src/a.py": [
+      "def handler(request):",
+      "    return request"
+    ],
+    "src/b.py": [
+      "def handler(request):",
+      "    return request"
+    ],
+    "src/c.py": [
+      "def handler(request):",
+      "    return request"
+    ],
+    "plan.md": [
+      "# Plan: unify logging",
+      "",
+      "- Update `src/a.py`, `src/b.py` and `src/c.py` to use the shared logger."
+    ]
+  }
+}

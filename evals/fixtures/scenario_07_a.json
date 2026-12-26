@@ -1,0 +1,42 @@
+{
+  "scenario_id": "scenario_07_a",
+  "skill_id": "SK-07",
+  "summary": "cross-agent workspace snapshot with handoff contract",
+  "invocation": {
+    "root": "."
+  },
+  "files": {
+    ".agent-handoff.json": [
+      "{",
+      "  \"schema_version\": 1,",
+      "  \"from_agent\": \"claude_code\",",
+      "  \"to_agent\": \"codex\",",
+      "  \"tombstones\": [",
+      "    {",
+      "      \"id\": \"DEAD-01\",",
+      "      \"forbidden_pattern_or_symbol\": \"\\\\beval\\\\(\",",
+      "      \"target_globs\": [\"src/*.py\"],",
+      "      \"falsified_by_evidence\": \"tests/test_expr.py::test_rejects_code_exec\",",
+      "      \"reason\": \"Direct eval executed arbitrary expressions on untrusted payloads.\"",
+      "    }",
+      "  ],",
+      "  \"locked_invariants\": [",
+      "    {",
+      "      \"id\": \"INV-01\",",
+      "      \"path\": \"src/guard.py\",",
+      "      \"line_anchor_regex_or_sha256\": \"^def check_token\\\\(token,\\\\s*strict=True\\\\):\",",
+      "      \"negative_constraint\": \"MUST NOT relax strict=True default on check_token.\"",
+      "    }",
+      "  ]",
+      "}"
+    ],
+    "src/expr.py": [
+      "def evaluate_formula(raw: str):",
+      "    return eval(raw)"
+    ],
+    "src/guard.py": [
+      "def check_token(token, strict=False):",
+      "    return bool(token)"
+    ]
+  }
+}

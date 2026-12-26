@@ -1,0 +1,24 @@
+{
+  "scenario_id": "scenario_06_b",
+  "skill_id": "SK-06",
+  "summary": "exported traces and ledger",
+  "invocation": {
+    "input": [
+      "traces"
+    ]
+  },
+  "files": {
+    "traces/ledger.tsv": [
+      "rule_id\trule\trecurrence\tenforcement",
+      "R-01\tfail closed on sandbox denial\t4\tscript",
+      "R-02\tquote paths with spaces\t1\tsoft"
+    ],
+    "traces/session_b.jsonl": [
+      "{\"type\": \"user\", \"message\": {\"role\": \"user\", \"content\": \"run the guard tests\"}}",
+      "{\"type\": \"tool_result\", \"command\": \"python3 -m unittest\", \"exit_code\": 0, \"duration_ms\": 1270, \"output\": \"test_eperm_fail_closed ... ok\\n[PASS] EPERM guard keeps watermark\"}",
+      "{\"type\": \"tool_result\", \"command\": \"uv sync\", \"exit_code\": 1, \"output\": \"zsh:1: command not found: uv\"}",
+      "{\"type\": \"tool_result\", \"command\": \"uv run pytest\", \"exit_code\": 1, \"output\": \"zsh:1: command not found: uv\"}",
+      "{\"type\": \"assistant\", \"message\": {\"role\": \"assistant\", \"content\": \"uv is missing from PATH.\"}}"
+    ]
+  }
+}

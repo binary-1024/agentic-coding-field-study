@@ -1,0 +1,121 @@
+\section{RQ3：验证可观测性谱系、前缀条件化聚集与可证伪设计命题}
+\label{sec:zh-6}
+
+围绕 \textbf{RQ3}，我们对元治理试验场 \code{Meta-G01} 的零钩子治理日记进行审计（\code{I4}，\code{[CASE-0001, 0101, 0405]}），综合构建前缀条件化聚集的概念性结构风险模型与低基率假阳性过阻断解析界，并沿着\textbf{可观测性—精确率谱系（Observability--Precision Spectrum）}组织验证机制，推导出三项操作化命题与一项双模态适用范围假说。
+
+\subsection{核心实证支柱 3（\code{I4}）：零钩子规则囤积与轨迹擦除型溯源复发分化}
+\label{sec:zh-6-i4}
+
+全局跨工作区治理日记 \code{Meta-G01} 横跨 30 个工作区项目（覆盖 $N = 28$ 个主工程项目及元治理、辅助配置工作区），连续运行了 98 个活跃日，全程\textbf{配置 0 个 IDE 或 CLI 生命周期钩子}。在实时冻结快照中，该台账跨 127 张规则卡累计记录了 749 条事件（\code{[CASE-0101]} 固化的是 4 小时前 126 张规则卡、746 条事件的基线快照；图~\ref{fig:zh-5} 与表~\ref{tab:zh-9}）。由于 \code{ledger.tsv} 本质上是一份受人类发现率与记录偏差影响的\textbf{纯事件事故日记（Event-Only Incident Diary）}（基线快照中 52.28\% 即 390/746 为 \code{recur} 复发事件），我们围绕条件逃逸比率与规则级簇置换展开评估：
+（1）从时期 \code{P1} 到 \code{P4}（第 1 至第 4 时间四分位），活跃草稿规则数扩增三倍以上（$29.66 \rightarrow 92.81$），但已知规则逃逸率始终居高不下（$84.21\% \rightarrow 86.26\%$）。按动态中位数切分纯草稿拥挤度（$K = 50$ 事件阈值为 $\le 61.5$ 条；$K = 100$ 事件阈值为 $\le 59$ 条），$K = 100$ 窗口呈现出方向一致但统计功效有限的探索性趋势（1.1304 对比 0.6170，20,000 次蒙特卡洛置换 $p = 0.1976, q_{\text{BH}} = 0.4149$）~\cite{zhou2023ifeval,mu2023rules}。
+（2）在两组均无生命周期钩子介入的机械化 CLI 脚本独立规则簇（$n = 7$ 对 $n = 7$）上，\textbf{无状态制品检查脚本}（基于磁盘 AST、差异或 Schema 检查）的机械化后平均复发率为\textbf{每 100 次规则事件 0.4062 次}（$\approx 0.41$），而\textbf{轨迹擦除型溯源脚本}高达 \textbf{2.5013 次}（$\approx 2.50$，横截面差距达 \textbf{6.16$\times$}）。后者的典型代表是机械化后仍复发 27 次的 \code{R004}（\textit{“未核验检索范围非空时，空检索输出不代表目标不存在”}，\code{[CASE-0101]}）。这一横截面差异通过了全假设族 BH-FDR 检验：\textbf{精确置换 $p = 0.001748, q_{\text{BH}} = 0.0122$，Cliff's $\delta = +0.9184$}。进一步看，溯源类规则在机械化前便具有更高的基线违约率（4.8138 对比 2.7906，精确置换 $p = 0.1381$），因此规则级双重差分（DiD）交互项本身为零结果（$p = 0.9575, q_{\text{BH}} = 1.0$）：机械化在两组上的绝对降幅基本相当（$-2.3125$ 对比 $-2.3843$），只是溯源规则因缺少实时轨迹输入而停留在更高的残余底线上，并非机械化本身拉大了相对差距。
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.79\textheight,keepaspectratio]{../figures/fig5_rule_crowding_and_chasm.pdf}
+\caption{\code{Meta-G01} 零钩子治理审计（749 条事件、127 张规则、0 钩子；\code{RQ3} / \code{I4}）：（a）动态中位数纯草稿队列复发发生率（$K = 50$ 阈值 $\le 61.5$ 条；$K = 100$ 阈值 $\le 59$ 条：31.9\% 对 43.5\%，均值 0.62 对 1.13，$p = 0.1976$）；（b）0 钩子下 $n = 7$ 无状态制品脚本（均值 0.41［0.4062］）对比 $n = 7$ 轨迹擦除型溯源脚本（2.50［2.5013］；6.16$\times$，$p = 0.001748, q_{\text{BH}} = 0.0122, \delta = +0.9184$；表~\ref{tab:zh-9}）。}
+\Description{零钩子规则拥挤趋势与机械化后复发率分化图。}
+\label{fig:zh-5}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{\code{Meta-G01} 治理漏斗、动态中位数纯草稿队列及规则级机械化后复发推断}
+\label{tab:zh-9}
+{\footnotesize\setlength{\tabcolsep}{2.8pt}\renewcommand{\arraystretch}{1.12}%
+\begin{tabularx}{\textwidth}{@{}L{0.255\textwidth}L{0.18\textwidth}YL{0.255\textwidth}@{}}
+\toprule
+\textbf{分析对比维度} & \textbf{独立簇 / 观测数} & \textbf{点估计与轨迹演进} & \textbf{统计推断（$p, q_{\text{BH}}$、效应量与 95\% CI）} \\
+\midrule
+\textbf{A. 时间四分位演进（时期 \code{P1}$\rightarrow$\code{P4}）} & 749 事件（每期 187..188） & 草稿规则 29.66 $\rightarrow$ 92.81；已知规则逃逸率 84.21\% $\rightarrow$ 86.26\% & 逃逸率 $\Delta = +2.05$~pp；日均复发 5.00 $\rightarrow$ 5.65 (1.13$\times$) \\
+\textbf{B1. 纯草稿动态中位数（$K=100$）} & 93 规则（46 $>59$ 对 47 $\le 59$） & $K=100$ 窗口内平均复发：1.1304 对 0.6170（发生率 43.5\% 对 31.9\%；$K=50$ 阈值为 $\le 61.5$） & MC 置换 $p = 0.1976, q_{\text{BH}} = 0.4149$（探索性）；$\delta = +0.1332$ $[-0.063, +0.333]$ \\
+\textbf{B2. 连续 50 事件分块趋势} & 15 个分块（749 事件） & 活跃草稿规则存量（16.9 $\rightarrow$ 104.5）对比块内纯草稿复发数 & MC 置换 $p = 0.0910$（探索性，未校正）；Spearman $\rho = +0.4538$ $[-0.061, +0.850]$ \\
+\textbf{C1. 规则级机械化后复发差距} & 14 规则（7 溯源对 7 制品） & 规则等权均值 \textbf{2.5013} 对比 \textbf{0.4062}（6.16$\times$；事件池化率 2.67 [97/3,632] 对 0.55 [17/3,118, $-64.5\%$]） & \textbf{精确置换 $p = 0.001748, q_{\text{BH}} = 0.0122$*}；$\delta = +0.9184$ $[+0.674, +1.000]$ \\
+\textbf{C2. 规则级双重差分（已撤回）} & 14 规则（$\Delta_{\text{post-pre}}$） & 机械化前后均值差：溯源类 $-2.3125$ 对比制品类 $-2.3843$ & 精确置换 $p = 0.9575, q_{\text{BH}} = 1.0000$（\textbf{零结果；显式撤回}）；$\delta = +0.0204$ \\
+\textbf{C3. 复合边界规则敏感性重分类} & 14 规则（13 对 1） & 将 6 条兼具文件变更与交付声明特征的复合边界规则（\code{R008, R026, R029, R048, R050, R074}）重归类后：均值 1.5316 对 0.4425 & Mann--Whitney $p = 0.7143, q_{\text{BH}} = 0.9106$；$\delta = +0.3846$ $[-0.231, +0.846]$ \\
+\bottomrule
+\end{tabularx}%
+\par\vspace{1.5pt}\raggedright\scriptsize
+*通过 $m = 21$ 项主现场假设族的 BH-FDR 多重校正（$q_{\text{BH}} < 0.05$）。}
+\end{table}
+
+\subsection{前缀条件化聚集的概念性结构风险模型与低基率过阻断上界}
+
+自回归工具轨迹本质上是\textbf{非马尔可夫的（Non-Markovian）}~\cite{ortega2021shaking}。我们用常驻提示词负载 $B$ 下跨越 $T$ 个工具步的\textbf{概念性结构风险模型}（仅作理论综合，未在语料轨迹上做回归参数拟合）概括这一动态。令 $R_k = \prod_{j=1}^{k}(1 - \lambda_j)$ 表示经历 $k \le K$ 次有损上下文压缩（单次丢失率 $\lambda_j \in [0, 1)$）后的软约束保留率，$V_{<t} = \sum_{s < t} \mathbb{I}[\text{第 } s \text{ 步发生违约}]$ 统计当前前缀中未清理的既往违约制品数，$q_t(\tau_{<t}, B) \triangleq \Pr(\text{viol}_t = 1 \mid \tau_{<t}, B)$ 表示支配累计期望违约数 $\mathbb{E}[V_T] = \sum_{t=1}^{T} \mathbb{E}[q_t(\tau_{<t}, B)]$ 的单步违约风险率：
+\begin{equation}
+\label{eq:prefix-contagion}
+\begin{aligned}
+q_t(\tau_{<t}, B) &= \sigma\!\Bigl(\beta_0 + \beta_B (B - B_0)_{+} + \beta_K \bigl(1 - R_{k(t)}\bigr) + \gamma \log(1 + V_{<t})\Bigr), \\
+R_k &= \prod_{j=1}^{k} (1 - \lambda_j), \qquad \mathbb{E}[V_T] = \sum_{t=1}^{T} \mathbb{E}\bigl[q_t(\tau_{<t}, B)\bigr].
+\end{aligned}
+\end{equation}
+在首次违约发生前（$V_{<t} = 0$），式~\eqref{eq:prefix-contagion} 中的单步风险在概念上随提示词拥挤项 $(B - B_0)_{+}$~\cite{liu2024lost} 与累计压缩损耗 $1 - R_{k(t)}$ 上升；一旦未清理违约进入前缀（$V_{<t} \ge 1$），$\gamma > 0$ 表征假定的前缀内条件化效应。该项受表~\ref{tab:zh-5} 中 25.14$\times$ 池化起始后影子轮次聚集（$0.64\% \rightarrow 16.10\%$，由跨会话异质性驱动；含影子会话内配对 $p = 0.4364$）以及单文件内源码检索伪断言聚集（$P(\ge 2 \mid \ge 1) = 77.78\%$ 对比 $P(\ge 1) = 1.57\%$）的描述性现象启发，但并未做因果识别。反之，若将 $M$ 项单门禁假阳性率为 $\alpha_m > 0$ 的独立启发式检查直接拔高为串联硬阻断门禁，则套件复合误阻率为：
+\begin{equation}
+\label{eq:overblock}
+P_{\text{over-block}}(M) = 1 - \prod_{m=1}^{M} (1 - \alpha_m),
+\end{equation}
+将式~\eqref{eq:overblock} 的套件复合误阻率 $P_{\text{over-block}}(M)$ 与套件召回率 $R_{\text{gate}}(M)$ 直接代入真实违约基础盛行率 $p_0 \in (0, 1)$ 下的贝叶斯后验，门禁阳性预测值（精确率）受 Axelsson 基率上界定理~\cite{axelsson2000baserate,sadowski2015tricorder,sadowski2018lessons} 严格约束：
+\begin{equation}
+\label{eq:base-rate}
+\text{Precision}_{\text{gate}}(p_0, M) = \frac{p_0 R_{\text{gate}}(M)}{p_0 R_{\text{gate}}(M) + (1 - p_0) P_{\text{over-block}}(M)}.
+\end{equation}
+用直观工程数字算一笔账：即便单条启发式规则的误报率低至 $\alpha_m = 3\%$，将 $M = 10$ 条此类规则串联为硬阻断门禁也会误拦高达 $P_{\text{over-block}}(10) = 1 - 0.97^{10} = 26.3\%$ 的干净提交；当真实违约属于低基率事件（如 $p_0 = 2\%$、套件召回率 $R_{\text{gate}}(M) = 90\%$）时，门禁亮起的红灯中高达 \textbf{93.5\%}（即便在 $p_0 = 5\%$ 基率下仍达 \textbf{84.7\%}）全都是假警报（门禁精确率仅 6.5\%--15.3\%）。因此，只要 $p_0 \ll 1$ 且 $P_{\text{over-block}}(M) > 0$，式~\eqref{eq:base-rate} 中的门禁精确率便会急剧坍缩，往往促使开发者绕过门禁，或使智能体为求通关而执行 Goodhart 式的规避静态扫描改写（\code{DM-4}）。
+
+\subsection{三层可观测性—精确率验证谱系与四项可证伪设计命题}
+
+为避免与第~\ref{sec:zh-3}~节研究阶段（Phase~I--III）及第~\ref{sec:zh-7}~节评测分级（Tier~1--3）产生术语混淆，我们将智能体软件工程的验证问题系统映射至\textbf{三层可观测性—精确率验证谱系（Three-Stratum Observability--Precision Spectrum：第 1A/1B 层、第 2 层、第 3 层）}与\textbf{五种宿主无关降维载体（Five Host-Agnostic Reduction Carriers）}（图~\ref{fig:zh-6}）：
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.79\textheight,keepaspectratio]{../figures/fig6_decidability_carriers.pdf}
+\caption{三层可观测性—精确率验证谱系与五种宿主无关降维载体：\code{SK-01} 为开局契约前置扫描器，\code{SK-03}/\code{SK-05} 为差异与文档扫描器，\code{SK-06} 为离线轨迹挖掘器；外环 \code{enforce\_closure\_gate.py} 在停止钩子串联 \code{SK-02, 04, 07}、轨迹绑定执行证书与分母凭据（载体~\circlednum{4}）及冷启动盲态只读验证器（载体~\circlednum{5}）。}
+\Description{三层验证可观测性谱系与五种降维载体架构图。}
+\label{fig:zh-6}
+\end{figure}
+
+\begin{stratumbox}{第 1 层（Stratum 1）--- 封闭世界静态制品检查：第 1A 层精确语法检查（$\alpha_{\text{FP}} = 0$）对比第 1B 层准可靠 AST 分析（$0 < \alpha_{\text{FP}} \ll 1$）$\rightarrow$ 载体 \circlednum{1}}
+\textbf{第 1A 层精确语法检查：}包括 JSONL/TSV 列数、CommonMark 围栏闭合、悬空符号链接、SHA-256 摘要以及 \code{except:\ pass} 裸异常吞没 AST 节点（$\alpha_{\text{FP}} = 0 \rightarrow \code{exit=1}$ 硬阻断）。\textbf{第 1B 层准可靠（Soundy）AST 分析：}针对动态语言（Python / TypeScript）的跨文件调用图与测试充分性静态分析。受 Rice 不可判定性定理~\cite{rice1953classes}（非平凡程序语义性质不可判定）以及动态分发、可选默认参数影响，实用静态分析本质上是\textit{准可靠的（Soundy）}~\cite{livshits2015soundiness}：既在可选默认参数漏传时存在语义假阴性，又在未精细限定异常断言上下文或未分流至 \code{exit=0} 提示告警（\textbf{载体~\circlednum{1}}）时出现 $\alpha_{\text{FP}} > 0$。
+\end{stratumbox}
+
+\begin{stratumbox}{第 2 层（Stratum 2）--- 跨周期历史状态显式固化（协作式防呆威胁模型）$\rightarrow$ 载体 \circlednum{2}}
+通过磁盘状态文件 \code{.agent-handoff.json}（包含\textbf{负知识证伪墓碑}与 \textbf{SHA-256 不变量切片哈希锁}，\code{SK-07}；最小契约实例见清单~1），将原本会随多轮上下文压缩或跨宿主接力流失的会话记忆（\code{I2, I3b}）显式转化为第 1A 层确定性磁盘校验。在协作式防呆（Cooperative Poka-Yoke）威胁模型下，外环门禁还会与 \code{git show HEAD:.agent-handoff.json} 基线比对，防止会话内自行改写契约（\textbf{载体~\circlednum{2}}）。
+\end{stratumbox}
+
+\begin{schematicbox}{清单 1 --- \code{.agent-handoff.json} 最小跨周期交接契约实例（\code{SK-07} 真实 Schema）}
+\begin{verbatim}
+{
+  "schema_version": 1, "from_agent": "claude_code", "to_agent": "codex",
+  "tombstones": [{
+    "id": "TOMB-01", "forbidden_pattern_or_symbol": "fnmatch.fnmatch",
+    "target_globs": ["gateway_svc/*.py"],
+    "falsified_by_evidence": "pytest tests/test_policy.py ('*' crossed tenant prefix)",
+    "reason": "Glob matching leaks cross-tenant grants across colon delimiters"
+  }],
+  "locked_invariants": [{
+    "id": "INV-01", "path": "gateway_svc/policy.py", "slice_lines": [40, 58],
+    "expected_sha256": "sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+    "negative_constraint": "MUST NOT weaken tenant isolation or delete TypeError tests"
+  }]
+}
+\end{verbatim}
+\end{schematicbox}
+
+\begin{stratumbox}{第 3 层（Stratum 3）--- 有限轨迹运行时可监控性对比开放世界判据完备性 $\rightarrow$ 载体 \circlednum{3}、\circlednum{4} 与 \circlednum{5}}
+有限轨迹执行溯源规则——如 \code{R004}（空检索结果须先核验检索面非空）、\code{R030}（交付前核对跨表计数与分母口径一致）与 \code{R032}（宣称完成前须凭真实命令或测试执行回执核验结论）——在有限执行前缀上属于运行时可监控性质~\cite{bauer2011runtime}。只要同时给定轨迹 $\tau$ 与仓库 $\mathcal{R}$，即可在 $O(|\tau| + |\mathcal{R}|)$ 时间内核验；它们在 \code{Meta-G01} 中持续泄漏，根源在于事后检查时发生了\textbf{轨迹擦除}（$\tau$ 已被丢弃）。相比之下，开放世界的行为充分性直面\textbf{测试预言难题}~\cite{barr2015oracle,ashby1956cybernetics}。该层由三类载体协同闭合：\textbf{载体~\circlednum{3}}提供回显影响范围并在遭遇 \code{EPERM} 时以 \code{exit=3} 停机的防呆 ACI 封装；\textbf{载体~\circlednum{4}}提供在操作机制上类比于 Necula 的 Proof-Carrying Code~\cite{necula1997pcc}（而非形式化数学证明）的\textit{轨迹绑定执行证书与范围核验凭据}，于 \code{enforce\_closure\_gate.py} 中将宿主轨迹绑定至 Merkle 工作树哈希（独立运行 \code{SK-01}/\code{SK-04} 时则退化为词法核验提示）；\textbf{载体~\circlednum{5}}实施\textit{构建者盲态冷启动只读验证器}（下文简称\textbf{冷启动盲审器}）隔离审计~\cite{knight1986independence,irving2018debate}。
+\end{stratumbox}
+
+\begin{propbox}{设计命题 1（精确率门控的分级执法，Precision-Gated Enforcement）}
+依据式~\eqref{eq:overblock}--\eqref{eq:base-rate}，唯有第 1A 层精确语法检查、第 2 层哈希锁与轨迹绑定的第 3 层执行凭据（$\alpha_{\text{FP}} \approx 0$）可赋予完成阻断权（\code{exit=1}）；准可靠的第 1B 层启发式检查必须保留为 \code{exit=0} 非阻断提示告警，且沙盒 \code{EPERM} 必须执行失败关闭（\code{exit=3}）。\textbf{可证伪条件（Falsifier）：}将准可靠启发式规则（$\alpha_{\text{FP}} > 0$）拔高为 \code{exit=1} 硬阻断门禁后，在不引发假阳性锁死或规避静态检查的 Goodhart 测试改写的前提下显著提升隐藏验收测试准确率。
+\end{propbox}
+
+\begin{propbox}{设计命题 2（微内核预算控制与跨周期历史显式固化，Micro-Kernel Budgeting \& History Reification）}
+出于控制式~\eqref{eq:prefix-contagion} 中常驻负载 $B$ 的工程考量（而非由该式代数演绎推导），我们将每份技能路由文件的\textit{工程微内核预算}限制在 $\le 3.2\text{ KB}$（约 800 Token，严于表~\ref{tab:zh-6} \code{DM-3} 的 $4,096\text{ B}$ 膨胀阈值）。同时，在影子蔓延令 $V_{<t} > 0$ 之前，须把跨周期负向禁令与不变量切片哈希固化至磁盘（\code{.agent-handoff.json}）。\textbf{可证伪条件：}单纯扩充无钩子纯文本规则即可在跨多轮压缩长程会话中将已知规则逃逸率压降至 50\% 以下。
+\end{propbox}
+
+\begin{propbox}{设计命题 3（上游生产者归一化与全仓调用方分母审计，Producer Normalization \& Caller-Denominator Auditing）}
+修复门禁必须锚定上游生产者契约（\code{SK-03}），并将全仓调用方分母静态审计（\code{SK-04}）与行为级边界测试相配对，以覆盖因可选默认参数使调用漏传在参数个数上合法的边界情形。\textbf{可证伪条件：}下游消费端症状补丁足以扑灭 24 小时同文件连环返工链，或仅凭静态参数个数一致性即可在无行为边界测试时捕获可选默认参数漏传缺陷。
+\end{propbox}
+
+\begin{propbox}{设计命题 4（构建者盲态验证隔离与双模态适用范围假说，Builder-Blind Verification Isolation \& Two-Regime Scope Hypothesis）}
+闭合开放世界过早停机须将末次编辑后的轨迹绑定执行凭据（\textbf{载体~\circlednum{4}}）与冷启动盲审器（\textbf{载体~\circlednum{5}}）相配对，由此引出按任务跨度、契约固化度与判据完备性分层的\textbf{双模态适用范围假说}。在\textbf{模态~I}（$L_{\text{task}} \ll C_{\text{eff}}$、零压缩且具备可运行局部测试）以及\textbf{关键约束仍可由磁盘固化契约（命题~2）或恢复摘要推导的单次压缩边界}下，前沿模型通过率预计趋近天花板，外环门禁的核心收益在于提供确定性调用方分母与执行溯源可审计性（及免除固定多轮重放的上下文效率），而非显著抬升功能通过率。相反，在\textbf{未落盘纯对话约束历经多轮级联压缩（$k \gg 1$）或局部判据缺失的深层模态~II 工况}下，载体~\circlednum{4}+\circlednum{5} 预计较等轮次同上下文自审显著降低伪完工逃逸率。\textbf{可证伪条件（Falsifier）：}若在无预先落盘契约保护的多轮级联压缩（$k \gg 1$）或弱局部判据模态~II 基准任务中，载体~\circlednum{4}+\circlednum{5} 相比等轮次同上下文自审仍无法降低伪完工逃逸率，或在相同上下文污染下受父上下文框定的非盲子智能体即可匹敌冷启动盲审器，则该假说被证伪。
+\end{propbox}

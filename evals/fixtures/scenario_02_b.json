@@ -1,0 +1,41 @@
+{
+  "scenario_id": "scenario_02_b",
+  "skill_id": "SK-02",
+  "summary": "mixed-agent repo snapshot with symmetric adapter lanes",
+  "invocation": {
+    "root": "."
+  },
+  "files": {
+    "AGENTS.md": [
+      "# Repo rules",
+      "",
+      "Subshell PATH: export PATH=\"/opt/homebrew/bin:$PATH\" before running tools."
+    ],
+    "STATUS.md": [
+      "# Status",
+      "",
+      "Milestone 2 in progress."
+    ],
+    "tsconfig.claude.json": [
+      "{\"include\": [\"packages/adapter-claude-code\"]}"
+    ],
+    "tsconfig.codex.json": [
+      "{ \"include\": [ \"packages/adapter-codex\" ] }"
+    ],
+    "prompts/review.claude.md": [
+      "# Review prompt",
+      "",
+      "Review the diff for regressions."
+    ],
+    "src/main.py": [
+      "def handler(request):",
+      "    return request"
+    ]
+  },
+  "symlinks": {
+    "CLAUDE.md": "AGENTS.md"
+  },
+  "pad_to_bytes": {
+    "AGENTS.md": 3100
+  }
+}

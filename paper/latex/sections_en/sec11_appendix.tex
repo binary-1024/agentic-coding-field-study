@@ -1,0 +1,59 @@
+\section{Supplementary Statistical Tables}
+\label{sec:en-appendix}
+
+Table~\ref{tab:en-a1} reports the $2\times 2$ Cohort $\times$ Era sensitivity matrix referenced in Section~\ref{sec:en-5-mixed} across all $N = 28$ primary projects carrying $\ge 20$ non-merge non-cron commits (all $\binom{n_a+n_b}{n_a} \le 210$ splits enumerated exactly), explicitly labeling \code{mixed\_agent / single\_agent} sample counts and medians on every slash. Table~\ref{tab:en-a2} enumerates the post-hoc assembled family of $m = 21$ primary cluster-robust field hypothesis tests subject to Benjamini--Hochberg step-up FDR control ($q_{\text{BH}} < 0.05$, Section~\ref{sec:en-3}), distinguishing exact enumerations from 20,000-draw Monte Carlo permutations, 4,000-resample cluster bootstraps, and asymptotic CMH tests.
+
+\begin{table}[!htbp]
+\centering
+\caption{$2\times 2$ Cohort $\times$ Era Sensitivity Matrix Across $N = 28$ Primary Projects ($\ge 20$ Non-Merge Commits; \code{mixed\_agent / single\_agent}; $q_{\text{BH}}$ Across $4\times 4 = 16$ Exploratory Tests)}
+\label{tab:en-a1}
+{\scriptsize\setlength{\tabcolsep}{2.8pt}\renewcommand{\arraystretch}{1.10}%
+\begin{tabularx}{\textwidth}{@{}L{0.165\textwidth}YYYY@{}}
+\toprule
+\textbf{Metric} & \textbf{\makecell[l]{V1: Label $\times$ Full\\($n = 3\text{ mix} / 8\text{ sgl}$)}} & \textbf{\makecell[l]{V2: Label $\times$ Era\\($n = 3\text{ mix} / 7\text{ sgl}$)}} & \textbf{\makecell[l]{V3: Trace $\times$ Full\\($n = 4\text{ mix} / 6\text{ sgl}$)}} & \textbf{\makecell[l]{V4: Trace $\times$ Era\\($n = 4\text{ mix} / 5\text{ sgl}$)}} \\
+\midrule
+\textbf{\code{fix\_ratio}} & Med 0.134/0.139; $p=0.618$ ($q=0.761$); $\delta=-0.250$ $[-0.74, +0.42]$ & Med 0.051/0.175; $p=0.150$ ($q=0.533$); $\delta=-0.714$ $[-0.95, +0.08]$ & Med 0.140/0.104; $p=0.419$ ($q=0.610$); $\delta=+0.250$ $[-0.47, +0.77]$ & Med 0.101/0.107; $p=0.691$ ($q=0.789$); $\delta=-0.300$ $[-0.82, +0.48]$ \\
+\textbf{\code{rework\_ratio}} & Med 0.058/0.070; $p=0.479$ ($q=0.638$); $\delta=-0.083$ $[-0.63, +0.52]$ & Med 0.078/0.061; $p=0.167$ ($q=0.533$); $\delta=+0.381$ $[-0.37, +0.83]$ & Med 0.068/0.117; $p=0.305$ ($q=0.593$); $\delta=-0.167$ $[-0.72, +0.52]$ & Med 0.078/0.061; $p=0.413$ ($q=0.610$); $\delta=+0.300$ $[-0.43, +0.79]$ \\
+\textbf{\code{fix\_chain\_share}} & Med 0.600/0.550; $p=0.739$ ($q=0.789$); $\delta=+0.125$ $[-0.55, +0.70]$ & Med 0.500/0.600; $p=0.333$ ($q=0.593$); $\delta=-0.429$ $[-0.82, +0.25]$ & Med 0.712/0.500; $p=0.233$ ($q=0.533$); $\delta=+0.542$ $[-0.21, +0.89]$ & Med 0.544/0.500; $p=0.794$ ($q=0.794$); $\delta=+0.100$ $[-0.58, +0.70]$ \\
+\textbf{\code{test\_to\_prod\_churn}} & Med 1.244/0.469; $p=0.061$ ($q=0.339$); $\delta=+0.667$ $[-0.19, +0.95]$ & Med 0.683/0.551; $p=0.217$ ($q=0.533$); $\delta=+0.333$ $[-0.42, +0.81]$ & Med 1.126/0.338; $p=0.019$ ($q=0.304$); $\delta=+0.833$ $[+0.26, +0.97]$ & Med 0.845/0.386; $p=0.064$ ($q=0.339$); $\delta=+0.700$ $[+0.05, +0.93]$ \\
+\bottomrule
+\end{tabularx}%
+\par\vskip 1pt\raggedright\scriptsize
+All slash-separated counts ($n = \text{mixed} / \text{single}$) and medians ($\text{Med } \text{mixed} / \text{single}$) report \code{mixed\_agent} before the slash and \code{single\_agent} after the slash; $\delta$ denotes Cliff's dominance (\code{mixed\_agent} minus \code{single\_agent}), and $q$ denotes BH-FDR across this $4\times 4 = 16$ sensitivity grid (distinct from the $m = 21$ primary hypothesis family in Table~\ref{tab:en-a2}).}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Complete Family of $m = 21$ Primary Cluster-Robust Field Hypothesis Tests Under Benjamini--Hochberg FDR Control}
+\label{tab:en-a2}
+{\scriptsize\setlength{\tabcolsep}{3.0pt}\renewcommand{\arraystretch}{1.07}%
+\begin{tabularx}{\textwidth}{@{}rL{0.105\textwidth}YrrC{0.10\textwidth}@{}}
+\toprule
+\textbf{\#} & \textbf{Sec.\ / ID} & \textbf{Primary Hypothesis Contrast \& Independent Cluster Unit} & \textbf{Raw $p$} & \textbf{$q_{\text{BH}}$} & \textbf{FDR $< 0.05$} \\
+\midrule
+1 & \S4.1 (\code{I1}) & High- vs.\ low-session project dirty+shadow burden (20k MC perm., $N = 28$ projects) & 0.4635 & 0.7980 & No \\
+2 & \S4.1 (\code{I1}) & Trace-mutated / \code{approval=never} active vs.\ inactive burden (20k MC perm., $N = 28$) & 0.6606 & 0.9106 & No \\
+3 & \S4.1 (\code{I1}) & Spearman rank corr.: mutations + \code{approval=never} vs.\ burden (20k MC perm., $N = 28$) & 0.2414 & 0.4608 & No \\
+4 & \S4.1 (\code{I1}) & Spearman rank corr.: \code{approval=never} threads vs.\ burden (20k MC perm., $N = 28$) & 0.0219 & 0.1063 & No \\
+5 & \S5.3 (\code{I2}) & Outgoing $\le 24\text{h}$ cross-host handoff friction precursor (exact binary Fisher test) & 1.0000 & 1.0000 & No \\
+6 & \S5.3 (\code{I2}) & Outgoing $\le 24\text{h}$ cross-host handoff continuous friction events (20k MC perm.) & 0.7410 & 0.9106 & No \\
+7 & \S5.1 (\code{I3a}) & Within-session paired $<12$-char bare-nudge escalation (\code{T1..3} vs.\ \code{T21+}, 20k MC sign-flip, $n = 26$) & 0.00125 & \textbf{0.0122} & \textbf{Yes*} \\
+8 & \S5.1 (\code{I3a}) & Within-session paired median prompt-length contraction (\code{T1..3} vs.\ \code{T21+}, 20k MC sign-flip, $n = 26$) & 0.00025 & \textbf{0.00525} & \textbf{Yes*} \\
+9 & \S5.1 (\code{I3a}) & Within-session paired negative-prohibition attenuation (\code{T1..3} vs.\ \code{T21+}, 20k MC sign-flip, $n = 26$) & 0.1685 & 0.3933 & No \\
+10 & \S5.1 (\code{I3a}) & Within-session paired post-compaction 3-turn bare-nudge (exact Wilcoxon, $n = 18$ roots) & 0.0304 & 0.1063 & No \\
+11 & \S4.2 (\code{I3b}) & \code{Claude Code} vs.\ \code{Codex} negative-prohibition retention (20k session-cluster MC perm.) & 0.0648 & 0.1944 & No \\
+12 & \S4.2 (\code{I3b}) & \code{Claude Code} vs.\ \code{Codex} file-basename anchor retention (20k session-cluster MC perm.) & 0.5068 & 0.7980 & No \\
+13 & \S6.1 (\code{I4}) & Pure-draft $K = 100$ crowded ($>59$) vs.\ lean ($\le 59$) recurrence (20k MC perm., $n = 93$ rules) & 0.1976 & 0.4149 & No \\
+14 & \S6.1 (\code{I4}) & Rule-level post-mechanization recurrence gap: provenance vs.\ artifact (exact perm., $n = 7$ vs.\ $7$) & 0.001748 & \textbf{0.0122} & \textbf{Yes*} \\
+15 & \S6.1 (\code{I4}) & Rule-level DiD post-minus-pre interaction (exact perm., $n = 7$ vs.\ $7$ rules; null) & 0.9575 & 1.0000 & No \\
+16 & \S6.1 (\code{I4}) & Composite boundary-rule reclassification (\code{R008..R074}, 13 vs.\ 1, exact Mann--Whitney rank) & 0.7143 & 0.9106 & No \\
+17 & \S5.2 (\code{I6}) & Conditional unread-sibling file inspection decay ($L \ge 3$, R1--2 vs.\ R3+, 4k cluster boot., $n = 13$) & 0.5320 & 0.7980 & No \\
+18 & \S5.2 (\code{I6}) & Asymptotic host-stratified CMH bare doubt vs.\ imperative 0-tool verbal bluffing (3 hosts) & 0.0256 & 0.1063 & No \\
+19 & \S5.2 (\code{I6}) & Asymptotic host-stratified CMH bare doubt vs.\ imperative workspace edit yield (3 hosts) & 0.0934 & 0.2451 & No \\
+20 & \S5.2 (\code{I6}) & Early zero-compaction ($t=2..15, c=0$) vs.\ post-compaction ($c\ge 1$) edit yield (4k cluster boot., $n = 30$) & 0.7805 & 0.9106 & No \\
+21 & \S5.2 (\code{I6}) & Round-1 read-only child subagents vs.\ solo non-recurrence (4k cluster boot., $n = 30$ \code{Claude} roots) & 0.9095 & 1.0000 & No \\
+\bottomrule
+\end{tabularx}%
+\par\vskip 1pt\raggedright\scriptsize
+*Only starred (*) tests (3/21: \#7, \#8, and \#14) survive family-wise Benjamini--Hochberg FDR control at $q_{\text{BH}} < 0.05$ across this post-hoc assembled $m = 21$ family; any out-of-family auxiliary diagnostic reported with raw $p$ and no $q_{\text{BH}}$ in Sections~\ref{sec:en-4}--\ref{sec:en-6} is exploratory and uncorrected.}
+\end{table}

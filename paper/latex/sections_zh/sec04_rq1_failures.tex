@@ -1,0 +1,104 @@
+\section{RQ1：现场智能体工程失效模式、亚提交级生态与变更检测伪测试}
+\label{sec:zh-4}
+
+表~\ref{tab:zh-3} 汇总了四大智能体范式经去膨胀清洗后的运行时遥测全貌；结合 27 份实证失效卷宗，我们提炼出七类反复出现的智能体工程失效模式 \code{AF-1}..\code{AF-7}（表~\ref{tab:zh-4}），以此回应 \textbf{RQ1}。第~\ref{sec:zh-4}--\ref{sec:zh-6}~节中的 \code{I1}--\code{I6} 对应开源指标总表 \code{unified\_empirical\_summary.json} 的固定索引键，按研究问题分组展开：第~\ref{sec:zh-4}~节剖析智能体侧工作区沉积（\code{I1}）、压缩损耗（\code{I3b}）与同源伪测试（\code{I5}），第~\ref{sec:zh-5}~节考察人类步进监督（\code{I3a}）、交卷后反问（\code{I6}）与跨宿主接力（\code{I2}），第~\ref{sec:zh-6-i4}~节审计元治理规则演化（\code{I4}）。纵观四大范式，单文件语法生成早已不是主要瓶颈；真正的工程摩擦集中在环境执行边界、上下文压缩节点与验证停机出口处。由于各宿主的日志留存窗口不等（12--444 天），其失败率统计分母也各不相同：Cursor（3.36\%）与 Claude Code（3.26\%）以全量工具调用为分母，而 Codex（8.27\%）与 Antigravity（19.48\%，含正常的零匹配搜索与沙盒探测）仅统计已完结 Shell 命令的非零退出率，因此表~\ref{tab:zh-3} 的原始百分比不可作跨宿主质量排名。
+
+\begin{table}[!htbp]
+\centering
+\caption{各留存观测窗口下跨四大智能体范式的去膨胀运行时遥测总览。各宿主失败率分母与留存期不同，不可作跨宿主质量排名。}
+\label{tab:zh-3}
+{\footnotesize\setlength{\tabcolsep}{2.8pt}\renewcommand{\arraystretch}{1.12}%
+\begin{tabularx}{\textwidth}{@{}L{0.15\textwidth}YYYY@{}}
+\toprule
+\textbf{观测维度} & \textbf{Cursor (444d 对话)} & \textbf{Claude Code (257d)} & \textbf{Codex (227d)} & \textbf{Antigravity (12d)} \\
+\midrule
+\textbf{去重样本总体} & 1,420 个 Composer（280 活跃）；35,902 气泡 & 269 根会话 + 2,303 非根（1,188 \code{Task} + 1,115 \code{wf\_*} / 19 父会话） & 1,709 轨迹流（0 截断）；1,700 SQLite 线程（377 根、1,322 子、1 系统） & 460 非自身轨迹（126 根、275 子代理、44 Swarm、15 系统） \\
+\textbf{扇出与句柄偏度} & 0 原生子智能体 & 4.42:1 \code{Task}:根；89.6\% 零派生（max=488，前 10 占 95.0\%） & 84.62\% 零派生（max=393，前 3 根占 42.06\%［556/1,322］）；95.01\%（1,256）未关句柄（94.03\% \code{task\_complete}） & 2.53:1 子+Swarm:根；1.34\%（723）轮询对比 1.07\%（577）\code{read\_board} \\
+\textbf{解析工具调用数} & 20,237 次工具调用 & 126,077 次（含 94,615 次 \code{Bash}） & 487,222 次（含 220,369 次 Shell） & 54,104 次（含 11,369 次 Shell） \\
+\textbf{宿主报错 / 非零率} & 3.36\% 未完成（1.70\% 报错、1.12\% 取消、0.53\% 挂起） & 全量 3.26\%：根 2.70\%，\code{Task} 3.90\%（+44.4\%），\code{wf\_*} 3.66\% & 8.27\% Shell 非零退出（18,218 / 220,369） & 19.48\% \code{run\_command} 非零（2,215 / 11,369） \\
+\textbf{核心摩擦拆解} & 弹窗接受 98.86\%（计入取消 87.53\%）；块级 98.79\% & \code{Bash} 3.63\%；7,023 次 \code{py -c} 报错 5.08\%（20 引号）；19,784 次 heredoc 5.10\% & \code{exit\_127} (592)、\code{git\_128} (305)、\code{timeout} (254)、\code{quote} (207)、\code{eperm} (166)、\code{py -c} (23) & \code{eperm} (440)、\code{git\_128} (138)、\code{exit\_127} (45)、\code{timeout} (35)、\code{py -c} 引号 (17) \\
+\textbf{压缩与净 Token} & 手动轮转新会话 & 771 自动 + 6 手动（18 根，max=315） & 4,817 去重压缩（max=327）；71.04B 净 Token @ 96.20\% 缓存（SQLite 根表虚增 26.4$\times$ / 全流 21.6$\times$） & 33 次手动 \code{/compact}；94.04\% 缓存（中位 89.99\%，IQR 11.76~pp） \\
+\textbf{引导与限流信号} & 1,186 用户气泡（1.11\% 纠偏） & 3,536 轮次（0.43\% 纠偏，15.29\% 交卷声明后复核） & 4,061 根轮次（2.34\% 纠偏）；2,702 次 HTTP 429 & 722 人类输入（1.39\% 纠偏）；44 次 HTTP 429 \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{基于 27 份实证失效卷宗的智能体工程失效模式分类学（\code{AF-1}..\code{AF-7}）}
+\label{tab:zh-4}
+{\footnotesize\setlength{\tabcolsep}{2.8pt}\renewcommand{\arraystretch}{1.12}%
+\begin{tabularx}{\textwidth}{@{}C{0.055\textwidth}L{0.165\textwidth}YYL{0.14\textwidth}@{}}
+\toprule
+\textbf{编号} & \textbf{失效模式} & \textbf{生成机理} & \textbf{典型实证定量锚点（$N = 28$ / 全语料）} & \textbf{实证失效卷宗} \\
+\midrule
+\textbf{\code{AF-1}} & \textbf{只增不删膨胀与文档漂移} & 倾向于追加新文件或新章节，而非原地覆写陈旧状态 & 21/28（75.0\%）项目存在硬路径/断链漂移；\code{Mix-M04} 沉积 104 个 \code{D01..D99} 脚本与 558 个日期戳文件 & \code{[CASE-0306]} (1/27) \\
+\textbf{\code{AF-2}} & \textbf{指令衰减与压缩损耗} & 注意力稀释与受 Schema 偏置的摘要侵蚀软约束 & 已知规则逃逸率僵持在 84.21\%$\rightarrow$86.26\%（\code{Meta-G01}，0 钩子）；禁令保留率 75.41\% 对 52.94\%、合并文件锚点仅 7.24\%（$n=374$） & \code{[CASE-0101, 0103, 0203, 0404, 0405]} (5/27) \\
+\textbf{\code{AF-3}} & \textbf{消费端症状打补丁} & 在下游消费点加局部防御分支掩盖症状，未修复上游生产者 & \code{Mix-M03} 中 25.93\%（7/27；可判定占 28.00\%）LLM 编码为消费端症状补丁，对比 \code{Single-S04} 的 0/10（$\kappa_{\text{LLM-heur}} = 0.9565$）；24/27 陷入 24h 修复链 & \code{[CASE-0104, 0303]} (2/27) \\
+\textbf{\code{AF-4}} & \textbf{变更检测伪测试与早停} & 同源测试直接检索补丁源码文本，或无完备性判据时早停 & 3/16 含测项目检出 222 处源码检索伪断言（前 2 项目占 98.20\%；2 仓中 54.05\%［20/37］修复连带改测）；658 轮质询（39.21\% 修改文件） & \code{[CASE-0105, 0304, 0305, 0406, 0407]} (5/27) \\
+\textbf{\code{AF-5}} & \textbf{任务路由失准} & 在欠规格开局下盲目写盘，或在简单查询上过度铺陈繁琐仪式 & 73.08\%（19/26）长程会话开局零禁令；Cursor 227 次取消 + 108 次挂起；Codex 75 条子句柄异常中止 & \code{[CASE-0107, 0205, 0403]} (3/27) \\
+\textbf{\code{AF-6}} & \textbf{运行时与规模盲视} & 非登录态 \code{PATH} 丢失、内联引号崩塌、\code{EPERM} 死循环、$O(N^2)$ 扫描 & 592 次 Codex + 45 次 AGY \code{exit-127}；440 次 AGY + 166 次 Codex \code{EPERM}；7,023 次 Claude \code{python -c} 报错 5.08\% & \code{[CASE-0102, 0204, 0207]} (3/27) \\
+\textbf{\code{AF-7}} & \textbf{亚提交级沉积与接力漂移} & 未提交蔓延、前缀聚集式影子拷贝、无状态跨宿主接力 & 9/28 无 Git 与 11/28 零提交项目；79.63\% 未提交代码文件（前 2 工作区占 92.96\% LOC）；25.14$\times$ 池化影子聚集（由跨会话异质性驱动；含影子会话内配对 $p = 0.4364$）；17 次跨宿主切换 & \code{[CASE-0106, 0108, 0201, 0202, 0302, 0307, 0401, 0402]} (8/27) \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\subsection{生态基线 \code{I1}：亚提交级工作区沉积与池化前缀条件化聚集（\code{AF-1}、\code{AF-7}）}
+\label{sec:zh-4-i1}
+
+早期细粒度 IDE 遥测研究表明，Git 提交历史仅记录了真实编辑过程的一小部分~\cite{robbes2008spyware,negara2012dangerous,proksch2017enriching}。在高频写盘的智能体工作区中，我们将游离于 \code{git log} 之外的未提交源码与影子备份存量定义为\textbf{亚提交级工作区沉积（Sub-Commit Workspace Accumulation）}。在 $N = 28$ 个规范化主工程项目上（图~\ref{fig:zh-2} 与表~\ref{tab:zh-5}），我们将\textbf{智能体—计算机接口（Agent--Computer Interface, ACI）微编辑调用粒度}与\textbf{存活未提交制品体量}分开统计：全语料不含 Codex \code{FileChange} 子项的保守微编辑调用为 34,301 次，计入全部子项的全量微编辑项为 84,089 次；其中匹配至 $N = 28$ 主项目的调用共 44,213 次，相当于每笔智能体期提交的 40.67$\times$。版本控制覆盖率同样偏低：9/28（32.14\%）个主项目未初始化 \code{.git}，11/28（39.29\%）个项目在智能体启用期内为 0 笔提交。按三重工作区分母拆解，排除大体积第三方镜像后，$N = 28$ 主项目共有 329,230 个逻辑文件，其中 279,920 个未被版本控制跟踪（未提交或未跟踪合计 280,124 个）。这部分存量包含 \textbf{14,001 / 17,582（79.63\%）个存活未提交逻辑源码文件（27.06M LOC）}，以及分布在 16 个项目中的 1,550 个去重影子制品（334 个带版本号脚本与 1,216 个日期戳或备份文件）。在 19 个已初始化 Git 仓库中，11 个脏工作树共暴露 1,796 条 \code{git status} 脏条目（1,576 条未跟踪加 220 条已修改，其中 1,198 条即 66.70\% 位于 \code{Single-S03}）。整体未提交体量呈强右偏分布：\textbf{一个无 Git 工作区与一个自动化数据镜像检出仓（\code{Mix-M04} 与 \code{Single-S01}）合计占未提交 LOC 的 92.96\%（25.16M / 27.06M）以及影子制品的 92.84\%（1,439 / 1,550）}。此外，由于智能体倾向于只增不删地新建文件或追加章节，而非原地更新旧文档（\code{AF-1}），多达 75.00\%（21/28）的主项目遗留了硬编码失效路径或断链漂移（\code{[CASE-0306]}）。
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.79\textheight,keepaspectratio]{../figures/fig2_workspace_accumulation_and_orchestration.pdf}
+\caption{亚提交级工作区沉积与编排去膨胀（\code{RQ1} / \code{I1}）：（a）ACI 微编辑调用（保守 34,301 / 全量 84,089；主项目 44,213）对比存活未提交代码（79.63\%［14,001/17,582］，前两仓占 92.96\% LOC；脏 Git 条目 1,796）；（b）子代理扇出偏度（Codex 前 3 根占 42.06\%［556/1,322］）与 1.538T 原始 Token 去膨胀（相对 SQLite 根表 58.27B 为 26.4$\times$，相对全流净值 71.04B 为 21.6$\times$；表~\ref{tab:zh-5}）。}
+\Description{亚提交级工作区沉积与多智能体编排去膨胀统计图。}
+\label{fig:zh-2}
+\end{figure}
+
+影子备份文件（如 \code{*\_v2.py}）呈现出“跨会话高度聚集、会话内速率平稳”的分布特征（表~\ref{tab:zh-5}）。若将全部 442 个多轮根会话合并统计，此前未出现及首次出现影子文件的轮次占比仅为 $0.64\%$（覆盖 442 个会话，$37/5,779$）；而在已出现影子文件的会话后续轮次中，涉及影子文件的轮次占比跃升至 $16.10\%$（来自 37 个含影子会话，$521/3,237$），合并比率达 \textbf{25.14$\times$}（\textbf{4,000 次会话簇 Bootstrap} $p = 0.00025$，95\% CI $[+9.57, +23.67]$~pp）。在这批后续轮次中，\textbf{8.00\%（259/3,237，相对 0.64\% 为 12.50$\times$）为新建独立影子文件}，\textbf{8.09\%（262/3,237）为对既有影子文件的重复修改}。但若单独抽出这 \textbf{$n = 37$ 个含影子会话（占全体 8.37\%）在会话内部作前后配对比较}，首犯及之前轮次与后续轮次的影子触及率并无时间加速（中位数 $16.67\% \rightarrow 20.31\%$，均值 $28.65\% \rightarrow 23.18\%$，20,000 次配对符号翻转置换 $p = 0.4364$）。这说明合并口径下的 25.14$\times$（新建 12.50$\times$）比值主要由跨会话异质性驱动：逾九成常规会话全程保持洁净，影子蔓延集中发生于少数探索型长会话，而非会话内的时间加速效应。跨全部 36,713 个逻辑目录的空间分布同样高度过离散（$P(\ge 2 \mid \ge 1) = 52.80\%$ 对比 $P(\ge 1) = 0.44\%$，Fano 指数 $\text{Var}/\text{Mean} = 343.1$）；而在 $N = 28$ 个主项目上的跨项目负担对比经 BH-FDR 校正后均不显著（$q_{\text{BH}} \ge 0.1063$，表~\ref{tab:zh-5}）。
+
+\begin{table}[!htbp]
+\centering
+\caption{$N = 28$ 主工程队列下的亚提交级制品体量、池化起始后聚集与项目级探索性检验}
+\label{tab:zh-5}
+{\footnotesize\setlength{\tabcolsep}{2.8pt}\renewcommand{\arraystretch}{1.12}%
+\begin{tabularx}{\textwidth}{@{}L{0.23\textwidth}L{0.175\textwidth}YL{0.26\textwidth}@{}}
+\toprule
+\textbf{分析维度 / 统计检验} & \textbf{独立簇 / 观测数} & \textbf{点估计与分布特征摘要} & \textbf{统计推断（$p, q_{\text{BH}}$、效应量与 95\% CI）} \\
+\midrule
+\textbf{无 VCS 与零提交占比} & 28 个项目 & 9/28（32.14\%）无 \code{.git}；11/28（39.29\%）智能体期 0 提交 & 存活智能体期提交 1,087 笔（已剔除 1,043 笔定时任务） \\
+\textbf{存活未提交代码体量} & 28 项目 / 17,582 代码文件 & 14,001（79.63\%，27.06M LOC；前 2 占 92.96\% LOC）未提交（全树未跟踪 279,920）；1,796 条 Git 脏条目；1,550 影子制品（前 2 占 92.84\%；16 项目） & 与主项目 44,213 次 ACI 微编辑调用（全语料保守 34,301 / 全量 84,089）严格剥离 \\
+\textbf{池化起始后轮次聚集} & 442 根会话 / 9,016 轮 & 此前无命中及首犯轮 0.64\% (37/5,779) $\rightarrow$ 起始后 16.10\% (521/3,237：新建 8.00\% [259, 12.50$\times$] + 重复修改 8.09\% [262]) & 4,000 次会话簇 Bootstrap $p = 0.00025$（分辨率 $1/4,001$；探索性）；$\text{RR} = 25.14\times$ ($\text{OR} = 29.77$)；$\Delta = +15.45$~pp $[+9.57, +23.67]$ \\
+\textbf{含影子会话内配对重分析} & 37 个含影子会话（8.37\%） & 首犯及之前对比起始后：中位数 $16.67\% \rightarrow 20.31\%$（均值 $28.65\% \rightarrow 23.18\%$）；$P(\ge 2 \mid \ge 1) = 78.38\%$ & 20,000 次配对置换 $p = 0.4364$（无会话内加速；池化比值由跨会话集中驱动） \\
+\textbf{目录级空间过离散} & 36,713 目录（含零值） & $P(\ge 1) = 0.44\%$ (161/36,713) 对比 $P(\ge 2 \mid \ge 1) = 52.80\%$ (85/161)；$\text{Fano} = 343.1$\textsuperscript{a} & $\text{RR} = 120.39\times$ ($\text{OR} = 253.92$)；CI $[44.78\%, 60.70\%]$ \\
+\textbf{高低会话密度负担对比} & 28 项目（10 对 18） & 脏条目+影子均值 201.00 对 74.22（中位数 12.5 对 4.5） & MC 置换 $p = 0.4635, q_{\text{BH}} = 0.7980$（零结果）；$\delta = +0.4444$ $[+0.0111, +0.7833]$ \\
+\textbf{\code{approval=never} 与负担相关性} & 28 个项目 & 免审批线程数对比项目级脏条目+影子制品总负担 & MC 置换 $p = 0.0219, q_{\text{BH}} = 0.1063$（探索性）；$\rho = +0.4279$ $[+0.0919, +0.6902]$ \\
+\bottomrule
+\end{tabularx}%
+\par\vspace{1.5pt}\raggedright\scriptsize
+\textsuperscript{a}Fano 因子定义为目录影子制品计数的方差均值比（$\text{Var}/\text{Mean}$）；独立齐次泊松过程基准为 1.0，343.1 反映极强的空间过离散聚集。}
+\end{table}
+
+\subsection{受摘要 Schema 偏置支配的选择性压缩损耗（\code{AF-2} 与 \code{I3b}）及症状打补丁（\code{AF-3}）}
+\label{sec:zh-4-compaction}
+
+短会话评测之所以少见记忆失真，是因为自动上下文压缩损耗主要发生在涉及上百个文件锚点的超长工程会话中。在全语料 5,588 次去重自动压缩（Claude Code 771 次、Codex 4,817 次）中，自动摘要充当了受固定模板（Schema）偏置影响的有损信息瓶颈~\cite{tishby1999information,packer2023memgpt,jiang2023llmlingua}。我们基于压缩保留台账 \code{compaction\_retention\_ledger.jsonl}（LLM 编码，第~\ref{sec:zh-3}~节；$n = 374$ 对锚点，$\kappa_{\text{LLM-heur}} = 0.7732$，$\kappa_{\text{heur}} = 0.9735$；图~\ref{fig:zh-3}b，\code{[CASE-0404]}）核查了压缩前后的信息留存情况：Claude Code 的九段式摘要保留了 75.41\%（46/61）的严格负向禁令，却仅保留 15.38\%（2/13）的数值参数边界。在文件路径锚点上，Claude Code 六个受审会话的原始保留比例依次为 \textbf{7/187、0/25、4/4、3/3、1/1、1/1}。四个小型会话全部 100\% 保留（会话等权均值达 \textbf{67.29\%}），但一个承载 187/221 个锚点的巨型会话丢失了 180/187 个路径（仅保留 $3.74\%$），加上次大会话的 $0/25$，将池化总保留率拉低至 \textbf{7.24\%（16/221）}。Codex 的进度交接摘要保留了 52.94\%（27/51）的负向禁令与 58.33\%（14/24）的文件基名；经 20,000 次会话簇置换检验，两宿主间的保留率差异并不显著（负向禁令 $q_{\text{BH}} = 0.1944$，文件锚点 $q_{\text{BH}} = 0.7980$）。
+
+当上游契约记忆被压缩削弱后，智能体常转向在下游调用点打局部防御分支（即消费端症状打补丁，\code{AF-3}）。我们基于 \code{fix\_commit\_coding\_ledger.jsonl}（LLM 编码，第~\ref{sec:zh-3}~节，$\kappa_{\text{LLM-heur}} = 0.9565$，\code{[CASE-0303]}）审计了 \code{Mix-M03}（27 笔）与 \code{Single-S04}（10 笔）的全部 37 笔 \code{fix:} 提交。剔除正常 UI 修复（29.63\%）与上游结构性根因修复（37.04\%）后，\code{Mix-M03} 中有 \textbf{25.93\%（7/27，占可判定提交 28.00\%）属于消费端症状补丁}，如 \code{[commit M03-fix-19]} 的下游 \code{AliasChoices} 拼写容错与 \code{[commit M03-fix-02]} 的下游 \code{v} 前缀重试循环；\code{Single-S04} 中则为 0/10。与此同时，\code{Mix-M03} 中高达 88.89\%（24/27）的修复在 24 小时内对同一批文件发生了反复返工。
+
+\subsection{核心实证支柱 1（\code{AF-4} 与 \code{I5}）：基于源码字符串检索的同源变更检测伪测试}
+
+智能体并非在所有仓库中都会随手编写源码检索假单测：16 个含测项目中有 \textbf{13/16 个保持 0 检出}。然而，一旦同一上下文兼写实现与单测，且某个测试文件写出了第一条伪断言，该文件后续出现更多伪断言的条件概率便高出基线近五十倍（$P(\ge 2 \mid \ge 1) = 77.78\%$ 对比基线 $P(\ge 1) = 1.57\%$，$\text{RR} = 49.60\times$）~\cite{barr2015oracle,schuler2011checked,knight1986independence,winters2020segoogle,smith2015cure}。我们对全部 16 个含测项目（2,296 个测试文件、18,397 个测试函数；\code{[CASE-0406]}）进行去混淆 AST 扫描（豁免静态分析器测试、负向 \code{assertNotIn}、脚本 Shebang 与归档目录），共检出 \textbf{222 处正向匹配源码字面量的伪断言}，包含 147 处直接对生产源码调用 \code{read\_text()} 以及 75 处服务端渲染标记字符串检索。这 222 处伪断言全部集中在 \textbf{3/16 个含测项目}中（Gini $= 0.8846$）：\code{Mix-M04}（132 处）与 \code{Mix-M03}（86 处）合计占 \textbf{98.20\%（218/222）}，\code{Single-S04} 占 4 处。在两个保留了 Git \code{fix:} 历史的受影响仓库中，\textbf{54.05\%（20/37：\code{Mix-M03} 为 $18/27 = 66.67\%$，\code{Single-S04} 为 $2/10 = 20.00\%$）的修复提交}连带修改了含伪断言的测试文件并改动了源码检索断言。按改动性质拆分，\textbf{18.92\%（7/37：\code{Mix-M03} $6/27 = 22.22\%$，\code{Single-S04} $1/10 = 10.00\%$）直接改写或删除了既有源码字面量断言}，其余 \textbf{35.14\%（13/37）随补丁追加了新的源码字符串检查}（专栏~1）。由于缺少无伪测配对仓库的基准改测率，我们将该比例作为反映测试与实现紧耦合的关联性维护指标。
+
+\begin{tracebox}{专栏 1 --- 同源源码检索伪单测对比真实行为验收测试（\code{Mix-M03}，\code{[CASE-0304]}）}
+\textbf{现场真实片段（\code{tests/test\_[gateway\_ui].py}，单文件沉积 74 处正向渲染源码子串断言）：}
+\begin{verbatim}
+  page = client.get("/ui/dashboard").text
+  self.assertIn("setCurrent(card, '.stage', data.stage)", page)
+  self.assertIn("function selectTab(card, name)", page)
+\end{verbatim}
+\textbf{病理机理与治理对策：}上述断言仅核验了内联 JavaScript 补丁字面量文本是否原样存在于响应字符串中，从未执行任何真实 DOM 状态跃迁，导致后续任何函数重命名或实现重构都会引发假阳性断测。合格的行为验收测试应校验独立于源码拼写的渲染状态输出；\code{SK-04} 据此将纯源码检索测试集拦截为 \code{exit=1} 硬阻断错误，将混合快照套件降级为 \code{exit=0} 提示告警。
+\end{tracebox}
+
+最后，在底层运行时执行层面（\code{AF-5..7}，表~\ref{tab:zh-3}），Claude Code 的 \code{Task} 子智能体报错率较根会话高出 +44.4\%（3.90\% 对比 2.70\%），源于子智能体承担了更高比例的 \code{Bash} 命令执行。跨各 CLI 执行器，环境摩擦则主要集中于三处：非登录态子进程 \code{PATH} 丢失（Codex 发生 592 次 \code{exit=127}）、内联 \code{python -c} 引号转义崩溃（Claude 7,023 次调用报错 5.08\%），以及 macOS 沙盒 \code{EPERM} 权限拒绝（\code{[CASE-0102, 0204, 0207]}）。

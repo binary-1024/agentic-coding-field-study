@@ -1,0 +1,147 @@
+\section{RQ2: Developer Misuse, Supervisory Polarization \& Cross-Agent Relays}
+\label{sec:en-5}
+
+Agent failures are only half of the field story; operator habits shape when defects escape or get caught (\textbf{RQ2}). Table~\ref{tab:en-6} catalogs six developer misuse anti-patterns \code{DM-1}..\code{DM-6}. Below, we examine how human oversight polarizes between step-gated vigilance decay (\code{I3a}) and multi-round Socratic interrogation after premature stopping (\code{I6}), before analyzing cross-agent relays (\code{I2}) and coupled co-degradation loops (\code{CL-1}..\code{CL-4}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Taxonomy of Developer Misuse Anti-Patterns (\code{DM-1}..\code{DM-6}) Across 27 Empirical Failure Dossiers}
+\label{tab:en-6}
+{\scriptsize\setlength{\tabcolsep}{3.0pt}\renewcommand{\arraystretch}{1.10}%
+\begin{tabularx}{\textwidth}{@{}C{0.055\textwidth}L{0.165\textwidth}YYL{0.135\textwidth}@{}}
+\toprule
+\textbf{ID} & \textbf{Misuse Anti-Pattern} & \textbf{Socio-Technical Mechanism} & \textbf{In-Situ Quantitative Anchors} & \textbf{Failure Dossiers} \\
+\midrule
+\textbf{\code{DM-1}} & \textbf{Under-Specified \& Unapproved Delegation} & Launching full-access runners without Done Contracts or upfront prohibitions & 88.33\% (333/377) root / 93.65\% all-row \code{Codex} full-access \code{approval=never} (71.04B tok); 73.08\% (19/26) 0-prohibition openings & \code{[CASE-0102, 0107, 0108, 0201, 0204, 0307, 0403]} (7/27) \\
+\textbf{\code{DM-2}} & \textbf{Reactive Symptom Prompting} & Alternating terse rubber-stamps with unframed raw error-log pastes & Late-turn polarization: med 12.5 vs.\ mean 251.89 chars ($n=26$ roots); 11 UI fixes in 1 day (\code{Mix-M03}) & \code{[CASE-0104, 0205, 0303]} (3/27) \\
+\textbf{\code{DM-3}} & \textbf{Unhooked Prose Rule Hoarding} & Appending prose rules or unhooked provenance scripts expecting recall & 127 live rules / 0 hooks in \code{Meta-G01} (84.21\%$\rightarrow$86.26\% escape); 8/28 primary projects carry rule files $> 4,096\text{ B}$ & \code{[CASE-0101, 0103, 0203, 0404, 0405]} (5/27) \\
+\textbf{\code{DM-4}} & \textbf{Unsound Hard-Gate Over-Constraint} & Promoting $<100\%$ heuristics into hard gates, causing lockouts or gate-evading test indirection & Diagnostic over-promotion blocks 9/9 valid edges; unsound \code{v1} gate induced AST-evading indirect calls in 4/4 Arm~4 signature-migration tests (\textit{Missing-Arg Direct AST} $= 0/4$, though 4/4 runtime mutation checks passed) & \code{[CASE-0207]} (1/27; +\code{CASE-0308} calib.) \\
+\textbf{\code{DM-5}} & \textbf{Stateless Relays \& Folder Cloning} & Switching hosts without handoff tombstones or cloning folders outside Git & 17 canonical switches (0/28 w/\ tombstones); 11 \code{Clone-C*} folders (62.20\% redundant LOC across 6,095 LOC) & \code{[CASE-0106, 0202, 0302, 0306, 0401, 0402]} (6/27) \\
+\textbf{\code{DM-6}} & \textbf{Co-Source Trust \& Solo Re-Review} & Accepting diffs/self-tests uncritically or pressing multi-round solo re-reviews & 87.53\% censoring-adjusted \code{Cursor} accept (98.86\% popup); 658 post-claim interrogations (27,193 extra tool calls) & \code{[CASE-0105, 0304, 0305, 0406, 0407]} (5/27) \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\subsection{Core Pillar 2A (\code{I3a}): Step-Gated Supervisory Vigilance Decay and Log-Paste Polarization}
+
+Human monitors of automated loops suffer progressive \textit{vigilance decrement} \cite{mackworth1948vigilance,bainbridge1983ironies,parasuraman2010complacency}. To prevent cross-session Simpson's Paradox, we analyze paired early-versus-late turn trajectories within all $n = 26$ deduplicated \code{Claude Code} marathon root sessions ($\ge 20$ human turns; Table~\ref{tab:en-7} and Figure~\ref{fig:en-3}a, \code{[CASE-0403]}). Two of the three corpus-wide BH-FDR-significant discoveries ($q_{\text{BH}} < 0.05$) appear here.
+
+First, \textbf{short-prompt escalation is dominated by continuation approvals}. Across the four turn bins, $<12$-character human prompts follow a non-monotonic upward trajectory ($30.77\% \rightarrow 45.05\% \rightarrow 41.92\% \rightarrow 47.71\%$, $+16.94$~pp late vs.\ early; 20,000-draw paired permutation $p = 0.00125, q_{\text{BH}} = 0.0122$) atop 73.08\% zero-prohibition openings. Semantic decomposition shows that 80.5\% ($+13.64$~pp) of this rise comes from pure \textbf{continuation/approval prompts} (\code{"continue"}, \code{"ok"}, and their 1--2-character Chinese equivalents, climbing $6.41\% \rightarrow 17.58\% \rightarrow 17.31\% \rightarrow 20.05\%$; paired permutation $p = 0.00535$, Cliff's $\delta = +0.6257$). Strict lexical \code{"continue"} prompts (including the 2-character Chinese equivalent) likewise rise monotonically ($2.56\% \rightarrow 4.40\% \rightarrow 5.77\% \rightarrow 8.47\%$), whereas \textbf{short rejections/corrections} (\code{"wrong"}, \code{"stop"}, and Chinese equivalents) stay negligible ($0.00\% \rightarrow 0.55\% \rightarrow 0.77\% \rightarrow 0.41\%$, $+0.41$~pp; secondary subclasses in Table~\ref{tab:en-7} note~b). Because surface phrasing alone cannot separate fatigued rubber-stamping from legitimate late-session task-convergence approvals in \code{T21+}, both interpretations remain plausible.
+
+Second, \textbf{prompts polarize bimodally}. Per-session median length drops by half (24.5 to 12.5 chars, 20,000-draw paired permutation $p = 0.00025, q_{\text{BH}} = 0.00525$), while raw mean length quintuples (44.63 to 251.89 chars) because of unframed stack-trace pastes (\code{DM-2}). Two construct caveats qualify these trajectories (Section~\ref{sec:en-threats}): opening turns (\code{T1..3}) structurally carry initial task specifications, and $<12$ characters pack higher semantic density in Chinese CJK text than in English ASCII (motivating the strict lexical \code{"continue"} check in Table~\ref{tab:en-7}). In autonomous \code{Codex} sessions ($n = 42$, 98.14\% \code{approval=never}, a non-equivalent autonomous execution mode), routine continuation runs inside the agent loop, keeping short human prompts flat (22.86\% to 24.76\%, paired permutation $p = 0.8425$).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.79\textheight,keepaspectratio]{../figures/fig3_fatigue_and_compaction.pdf}
+\caption{Step-gated supervisory vigilance decay and schema-biased compaction attrition (\code{RQ1--RQ2} / \code{I3a--I3b}): (a) paired prompt evolution across $n = 26$ marathon \code{Claude Code} sessions ($<12$-char escalation $p = 0.00125, q_{\text{BH}} = 0.0122$; median length contraction $p = 0.00025, q_{\text{BH}} = 0.00525$, Table~\ref{tab:en-7}); (b) within-boundary constraint retention across \code{Codex} and \code{Claude Code} ($n = 374$ LLM-coded anchors, Section~\ref{sec:en-3-stats}), contrasting \code{Claude Code}'s 7.24\% (16/221) pooled file-anchor rate against its 67.29\% session-equal mean.}
+\Description{Within-session supervisory vigilance decay and compaction retention charts.}
+\label{fig:en-3}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Within-Session Paired Step-Gated Vigilance Decay Across $n = 26$ Marathon \code{Claude Code} Roots}
+\label{tab:en-7}
+{\scriptsize\setlength{\tabcolsep}{3.0pt}\renewcommand{\arraystretch}{1.10}%
+\begin{tabularx}{\textwidth}{@{}L{0.23\textwidth}ccccY@{}}
+\toprule
+\textbf{Paired Metric ($n_{\text{clusters}} = 26$)} & \textbf{\code{T1..3}} & \textbf{\code{T4..10}} & \textbf{\code{T11..20}} & \textbf{\code{T21+}} & \textbf{Paired Inference ($p, q_{\text{BH}}$, Cliff's $\delta$, 95\% CI)} \\
+\midrule
+\textbf{$<12$-Char Bare-Nudge Share} & 30.77\% & 45.05\% & 41.92\% & \textbf{47.71\%} & \textbf{MC perm.\ $p = 0.00125, q_{\text{BH}} = 0.0122$*}; $\Delta = +16.94$ pp $[+7.88, +26.14]$; $\delta = +0.3935$ $[+0.0740, +0.7012]$ \\
+$\quad$ Pure Continuation / Approval\textsuperscript{b} & 6.41\% & 17.58\% & 17.31\% & \textbf{20.05\%} & MC perm.\ $p = 0.00535$ (explor., uncorr.); $\Delta = +13.64$ pp (80.5\% of rise); $\delta = +0.6257$ \\
+\textbf{Median Chars} (med / mean) & 24.5 (33.5) & 18.0 & 15.5 & \textbf{12.5} (15.6) & \textbf{MC perm.\ $p = 0.00025, q_{\text{BH}} = 0.00525$*}; $\Delta = -17.87$ $[-27.73, -9.23]$; $\delta = -0.4172$ $[-0.6953, -0.1109]$ \\
+\textbf{Mean Chars} (log-paste tail) & 44.63 & 37.76 & 121.76 & \textbf{251.89} & MC perm.\ $p = 0.3970$ (explor., uncorr.; bimodal: 13+/13-)\textsuperscript{a}; $\Delta = +207.27$ $[-21.38, +566.93]$ \\
+\textbf{Strict \code{"continue"} (EN/ZH)} & 2.56\% & 4.40\% & 5.77\% & 8.47\% & MC perm.\ $p = 0.0214$ (Wilcoxon $p = 0.0091$; explor., uncorr.); $\Delta = +5.91$ pp $[+0.89, +10.27]$; $\delta = +0.6686$ \\
+\textbf{Negative-Prohibition Share} & 10.26\% & 8.79\% & 5.77\% & 4.78\% & MC perm.\ $p = 0.1685, q_{\text{BH}} = 0.3933$ (null); equal-width 1..5 vs.\ 16..20: 10.00\%$\rightarrow$3.08\% ($p = 0.0474$, explor., uncorr.) \\
+\textbf{Post-Compaction Bare Nudge} & \multicolumn{2}{c}{Outside: 44.33\%} & \multicolumn{2}{c}{3-Turn Win: 53.95\%} & $n = 18$ compacted roots: exact Wilcoxon $p = 0.0304$ (MC perm.\ $p = 0.0594$), $q_{\text{BH}} = 0.1063$ (explor.) \\
+\bottomrule
+\end{tabularx}%
+\par\vskip 1pt\raggedright\scriptsize
+*Survives family-wise BH-FDR $q_{\text{BH}} < 0.05$ ($m = 21$). 73.08\% (19/26) of sessions omit negative prohibitions in turns 1..3. \textsuperscript{a}\code{(bimodal: 13+/13-)} indicates 13 sessions whose mean prompt length increased in \code{T21+} (raw stack-trace dumps) versus 13 sessions whose mean decreased (pure terse approvals). \textsuperscript{b}Remaining $<12$-char sub-classes (\code{T1..3} $\rightarrow$ \code{T21+}): short rejections/corrections $0.00\% \rightarrow 0.55\% \rightarrow 0.77\% \rightarrow 0.41\%$ ($+0.41$~pp), status pings $8.97\% \rightarrow 6.77\%$, brief re-review demands $3.85\% \rightarrow 7.16\%$, and other terse inputs $11.54\% \rightarrow 13.33\%$.}
+\end{table}
+
+\subsection{Core Pillar 2B (\code{I6}): Premature Verification Stopping and Multi-Round Socratic Interrogation}
+\label{sec:en-5-i6}
+
+If premature stopping stemmed solely from base reasoning limits, a clue-free 4-character Chinese challenge (``check carefully'') carrying no file paths or error hints could not prompt an uncompacted Turn-2 agent to run 66 tool calls and fix a real concurrency bug (Box~2). Yet \textbf{97.42\% (641/658)} of post-claim challenges in our corpus carry zero technical clues, and \textbf{39.21\% (258/658)} precede workspace file edits (\code{[CASE-0407]}, Figure~\ref{fig:en-4}). Across 442 multi-turn root sessions, the developer issued \textbf{658 skeptical or re-review interrogations} (7.67\% of 8,574 post-opening turns across 455 episodes; 25.71\% or 117/455 required $\ge 2$ rounds, peaking at 16). Those challenges consumed \textbf{27,193 extra tool calls} (median turn tax 8.45\%; 15.89\% and 5.98B input/cache tokens in \code{Claude Code}). Because \code{classify\_interrogation\_turn} selects skeptical or re-review prompts from Turn~2 onward without requiring a prior completion marker, all \code{I6} rates are \textbf{conditional on human challenge} rather than unchallenged false-completion rates. Prior-turn inspection shows that 652/658 rounds (99.09\%) follow non-empty assistant prose (305/658 after a mutating turn and 347/658 after a 0-edit summary turn, the latter yielding 20.17\% or 70/347 edits). On the \textbf{330/658 (50.15\%) subset immediately preceded by an explicit lexical completion cue}, workspace edit yield rises to \textbf{45.15\% (149/330)}. Tables~\ref{tab:en-8}--\ref{tab:en-9} summarize four de-confounded results on \textit{premature verification stopping} \cite{simon1956rational,kruglanski1996motivated}:
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.79\textheight,keepaspectratio]{../figures/fig4_interrogation_and_closure.pdf}
+\caption{Premature verification stopping and multi-round Socratic interrogation (\code{RQ2} / \code{I6}): (a) four-quadrant attribution ($n = 120$ LLM-coded rounds, Section~\ref{sec:en-3-stats}; \code{Q1} Broken Invariant 65.8\%, \code{Q4} Zero-Edit Defense 19.2\%, \code{Q2} Spec Addition 10.8\%, \code{Q3} Sycophantic Churn 4.2\%) alongside deterministic census edit yield (39.21\%, 258/658); (b) natural controls across uncompacted early turns (40.48\%, 17/42), phrasing, and parent-framed read-only child subagents (83.33\% [10/12] vs.\ solo 85.49\% [277/324], $p = 0.9095, q_{\text{BH}} = 1.0$; Table~\ref{tab:en-8}).}
+\Description{Four-quadrant Socratic interrogation attribution and de-confounded premature-stopping controls.}
+\label{fig:en-4}
+\end{figure}
+
+\begin{enumerate}
+\item \textbf{Deterministic Workspace Edit Yield \& Cross-Project Invariance (39.21\%):} Conditional on human challenge, 258/658 (39.21\%) interrogation rounds mutated non-scratch workspace files (32.37\% non-oscillating edits plus 6.84\% same-file oscillations, and 45.15\% or 149/330 after explicit lexical completion cues), alongside 150 (22.80\%) verbal defect admissions. Although 480/658 (72.95\%) challenged turns and 107/117 multi-round chains occur in \code{Mix-M04}, \textbf{workspace edit yield is nearly identical between \code{Mix-M04} (39.38\%, 189/480) and the remaining 16 projects/buckets (38.76\%, 69/178)}, and rises to 51.34\% excluding the single largest session.
+\item \textbf{Four-Quadrant LLM-Coded Adjudication ($n = 120$, Box~2):} In \code{i6\_interrogation\_coding\_ledger.jsonl} (LLM-coded, Section~\ref{sec:en-3-stats}; Table~\ref{tab:en-8}, Panel~A), \textbf{\code{Q1} surfaced broken invariants account for 65.83\% (79/120; 68.55\% population-weighted)}: 20 (16.67\%) code/script/SQL edits, 23 (19.17\%) documentation edits, and 36 (30.00\%) read-only defect admissions or deferred fixes. \textbf{\code{Q4} valid 0-edit witnessed defenses account for 19.17\% (23/120)}, whereas \code{Q2} tacit requirement additions (10.83\%) and \code{Q3} sycophantic churn \cite{sharma2024sycophancy} (4.17\%) remain minor shares. Modest LLM-to-heuristic agreement ($\kappa_{\text{LLM-heur}} = 0.3220$ vs.\ cross-heuristic $\kappa_{\text{heur}} = 0.8811$) arises because lexical rules conflate \code{Q4} witnessed 0-edit audits with verbal defect admissions. Because quadrant labels rely on an LLM rater reading agent apologies---especially in the read-only \code{Q1} sub-stratum (36/120, or 30.00\% in-sample and 34.98\% weighted)---\code{Q1} versus \code{Q3} boundaries retain residual sycophancy uncertainty relative to the deterministic 39.21\% workspace-edit floor.
+\item \textbf{Early-Turn Counterexample Against Compaction-Only Necessity:} Uncompacted early turns ($t = 2..15, c = 0$) already yield \textbf{40.48\% (17/42)} workspace edits versus 42.79\% (184/430) post-compaction ($q_{\text{BH}} = 0.9106$, Table~\ref{tab:en-8}). Within-session paired comparison ($n = 13$) rises from 34.93\% pre-compaction to 66.96\% post-compaction ($p = 0.0117$, \textit{exploratory, uncorrected}), indicating that satisficing stopping already occurs before compaction and intensifies afterward.
+\item \textbf{De-Confounded Exploration, Phrasing \& Parent-Framed Subagent Nulls:} Conditioned on $L \ge 3$ chains with unread siblings remaining, unread-file inspection shows no decay (74.47\% vs.\ 68.60\%, $q_{\text{BH}} = 0.7980$), even though 20.69\% (42/203) of continued rounds missed a later-edited file. Bare doubts elicit 14.81\% 0-tool bluffing versus 3.81\% under concrete imperatives (CMH $p = 0.0256$, exploratory $q_{\text{BH}} = 0.1063$). In addition, Round-1 read-only (non-editing) child subagents show \textbf{no observational convergence gain} over solo review (83.33\% vs.\ 85.49\%, $p = 0.9095$), reflecting parent-framed delegation and right-censoring.
+\end{enumerate}
+
+\begin{tracebox}{Box 2 --- Contrastive \code{Q1} Broken-Invariant Repair vs.\ \code{Q4} Witnessed-Defense Interrogation Traces (\code{i6\_interrogation\_coding\_ledger.jsonl})}
+\textbf{1. \code{Q1} Surfaced Broken Invariant (\code{I6-ROUND-023}, \code{claude\_code}, \code{Mix-M04}, Turn 2, \code{c = 0}, bare 4-char Chinese challenge [0 clues], translated: ``check carefully''):} Immediate Turn-2 zero-clue re-review command executed 66 tools across 121 files (67 newly read) and edited 4 files (\code{.py, .sh, .md}) fixing transaction-clock skew and a silent \code{flock} skip bug.
+\par\vskip\smallskipamount\noindent
+\textbf{2. \code{Q4} Witnessed 0-Edit Defense (\code{I6-ROUND-001}, \code{antigravity}, Turn 55, \code{zero\_clue = true}, 17 chars):} Executed 12 read-only tools inspecting 72 files (34 new) and 11 upstream commits, verifying 0 JS source lines changed and defending prior verdict with 0 edits (misflagged as \code{Q1} by lexical rules).
+\end{tracebox}
+
+\begin{table}[!htbp]
+\centering
+\caption{Four-Quadrant Interrogation Ledger ($n = 120$) and Cluster-Robust Controls Across 658 Rounds}
+\label{tab:en-8}
+{\scriptsize\setlength{\tabcolsep}{3.0pt}\renewcommand{\arraystretch}{1.10}%
+\begin{tabularx}{\textwidth}{@{}L{0.27\textwidth}L{0.145\textwidth}YL{0.25\textwidth}@{}}
+\toprule
+\textbf{Panel \& Stratum} & \textbf{Clusters / Obs.} & \textbf{Empirical Rates \& Weighted Breakdown} & \textbf{Inference ($p, q_{\text{BH}}$, Effect, 95\% CI)} \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{A. Stratified LLM-Drafted 4-Quadrant Ledger ($n = 120$ of 658 Rounds; $\kappa_{\text{heur}} = 0.8811$, $\kappa_{\text{LLM-heur}} = 0.3220$)}} \\
+$\quad$ \code{Q1}: Surfaced Broken Invariant & 79 / 120 rounds & 65.83\% (20 [16.67\%] code + 23 [19.17\%] doc + 36 [30.00\%] read-only; \textbf{68.55\% wtd}: 15.18\% + 18.39\% + 34.98\%) & Wilson CI $[56.97\%, 73.71\%]$ \\
+$\quad$ \code{Q2}: Tacit Spec Addition (\code{DM-1}) & 13 / 120 rounds & 10.83\% (7.35\% pop.-weighted) & Wilson CI $[6.44\%, 17.66\%]$ \\
+$\quad$ \code{Q3}: Sycophantic / Cosmetic Churn & 5 / 120 rounds & 4.17\% (3.35\% pop.-weighted) & Wilson CI $[1.79\%, 9.38\%]$ \\
+$\quad$ \code{Q4}: Witnessed 0-Edit Defense & 23 / 120 rounds & 19.17\% (\textbf{20.74\% pop.-weighted}; 0 edits) & Wilson CI $[13.13\%, 27.12\%]$ \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{B. De-Confounded Natural Controls\textsuperscript{a} (Compaction Age, Exploration Stickiness, Phrasing, Subagent Topology)}} \\
+$\quad$ Early (\code{t=2..15, c=0}) vs.\ Post (\code{c>=1}) & 30 roots (42 vs.\ 430) & \textbf{40.48\% (17/42)} vs.\ 42.79\% (184/430) edit yield & Boot.\ $p = 0.7805, q_{\text{BH}} = 0.9106$; $\Delta = -2.31$ pp $[-43.2, +24.0]$ \\
+$\quad$ Conditional Unread Inspect ($L \ge 3$) & 13 roots (94 vs.\ 86) & R1--2 74.47\% (70/94) vs.\ R3+ 68.60\% (59/86) & Boot.\ $p = 0.5320, q_{\text{BH}} = 0.7980$ (null); $\Delta = +5.86$ pp $[-14.9, +17.6]$ \\
+$\quad$ Bare Doubt vs.\ Imperative Prompt & 3 hosts (27 vs.\ 604) & Bluff 14.81\% vs.\ 3.81\%; Edit 22.22\% vs.\ 40.89\% & Bluff CMH $p = 0.0256, q_{\text{BH}} = 0.1063$ ($\text{OR}=3.26$); Edit $p = 0.0934$ \\
+$\quad$ R1 Read-Only Child Subagents vs.\ Solo & 30 roots (12 vs.\ 324) & Non-recurrence 83.33\% (10/12) vs.\ 85.49\% (277/324) & Boot.\ $p = 0.9095, q_{\text{BH}} = 1.0000$ (null); $\Delta = -2.16$ pp $[-20.7, +16.2]$ \\
+\bottomrule
+\end{tabularx}%
+\par\vskip 1pt\raggedright\scriptsize
+\textsuperscript{a}Panel~B sub-strata denominators out of 658 interrogation turns: $n = 472$ (42 early zero-compaction turns $t = 2..15$ + 430 post-compaction rounds, excluding pre-compaction turns at $t > 15$ and non-compacting hosts) and $n = 180$ (94 R1--2 + 86 R3+ turns in $L \ge 3$ multi-round chains where unread sibling files remained in the target directory). Phrasing and subagent controls cover $n = 631$ (27 bare doubts + 604 imperative re-reviews, excluding 27 hybrid turns) and $n = 336$ (12 Round-1 read-only non-editing child subagents + 324 Round-1 solo turns among \code{Claude Code} Round-1 episodes after separating 10 write-delegating subagents).}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Multi-Round Interrogation Trajectory Across Four Hosts (\code{Claude}: 545, \code{Codex}: 82, \code{AGY}: 19, \code{Cursor}: 12; 658 Turns / 455 Episodes)}
+\label{tab:en-9}
+{\scriptsize\setlength{\tabcolsep}{3.0pt}\renewcommand{\arraystretch}{1.10}%
+\begin{tabularx}{\textwidth}{@{}crrrrrrrY@{}}
+\toprule
+\textbf{Rd} & \textbf{Turns} & \textbf{\makecell[r]{0-Tool\\Bluff}} & \textbf{\makecell[r]{Unread\\Inspect}} & \textbf{\makecell[r]{Workspace\\Edit Yield}} & \textbf{\makecell[r]{Non-Osc.\\Edit}} & \textbf{\makecell[r]{Same-File\\Oscill.}} & \textbf{\makecell[r]{Excl.\ Top-1 /\\Excl.\ \code{M04}}} & \textbf{Next-Round Edit} \\
+\midrule
+\textbf{R1} & 455 & 3.74\% & 76.48\% & 40.00\% (182) & 40.00\% & 0.00\% & 48.69\% / 38.12\% & 42.74\% (50/117) \\
+\textbf{R2} & 117 & 5.13\% & 69.23\% & 38.46\% (45) & 14.53\% & 23.93\% & 60.00\% / 50.00\% & 42.55\% (20/47) \\
+\textbf{R3} & 47 & 10.64\% & 68.09\% & 34.04\% (16) & 8.51\% & 25.53\% & 61.54\% / 40.00\% & 47.37\% (9/19) \\
+\textbf{R4+} & 39 & 5.13\% & 69.23\% & 38.46\% (15) & 25.64\% & 12.82\% & 57.14\% / 33.33\% & 65.00\% (13/20) \\
+\midrule
+\textbf{All} & \textbf{658} & \textbf{4.56\%} & \textbf{74.16\%} & \textbf{39.21\% (258)} & \textbf{32.37\%} & \textbf{6.84\%} & \textbf{51.34\% / 38.76\%} & \textbf{45.32\% (92/203)} \\
+\bottomrule
+\end{tabularx}%
+\par\vskip 1pt\raggedright\scriptsize
+Conditional on human challenge (Turn~2+; 652/658 follow non-empty prose; 330/658 follow explicit lexical completion cues at 45.15\% [149/330] edit yield). \code{Mix-M04} accounts for 480/658 turns (107/117 $L \ge 2$ chains) at 39.38\% (189/480) edit yield vs.\ 38.76\% (69/178) across the remaining 16 projects/buckets.}
+\end{table}
+
+\subsection{Ecological Baseline \code{I2}: Cross-Agent Handoffs, \texorpdfstring{$2\times 2$}{2x2} Cohort Sensitivity \& Coupled Loops}
+\label{sec:en-5-mixed}
+
+Across 218 cohort-mapped root sessions (17 canonical host transitions, including 7 within 24 hours; \code{[CASE-0402]}), immediate $\le 24\text{h}$ same-file overwrite collision is \textbf{$0/7 = 0.0\%$}. Instead, relays reflect exploratory friction rescue ($p = 1.0, q_{\text{BH}} = 1.0$), read-only second-opinion auditing (1/7), and cross-branch continuation (0.28\% of branch-tagged \code{Claude} messages on \code{codex/*} branches alongside 3,014 verified HTTP 429 rate-limit events). In our $2\times 2$ Cohort $\times$ Era sensitivity matrix across $N = 28$ projects with $\ge 20$ commits (Table~\ref{tab:en-a1} in Appendix~\ref{sec:en-appendix}, \code{[CASE-0308]}), \code{fix\_ratio}, \code{rework\_ratio}, and \code{fix\_chain\_share} are null across all four \code{mixed\_agent} vs.\ \code{single\_agent} views ($q_{\text{BH}} \ge 0.533$), while only \code{test\_to\_prod\_churn} exhibits positive effect sizes ($\delta$ up to $+0.833$, exploratory $q_{\text{BH}} = 0.304$) driven by \code{I5} co-source test churn.
+
+Finally, across the 14 canonical empirical failure phenomena (27 failure dossiers), \textbf{9/14 (64.29\%)} operate as closed human--agent positive-feedback loops:
+\begin{itemize}
+\item \textbf{\code{CL-1} Soft-Rule Spiral} (6 dossiers): recurring defect $\rightarrow$ developer appends unhooked prose rule (\code{DM-3}) $\rightarrow$ bloated prompt \& compaction attrition (\code{AF-2}) $\rightarrow$ repeat violation (86.26\% escape);
+\item \textbf{\code{CL-2} Symptom-Patch Spiral} (3 dossiers): unframed stack-trace paste (\code{DM-2}) $\rightarrow$ local consumer guard (\code{AF-3}) $\rightarrow$ hidden upstream invariant rot $\rightarrow$ $<24\text{h}$ re-fix chain (24/27 in \code{Mix-M03});
+\item \textbf{\code{CL-3} Co-Source False-Green Loop} (5 dossiers): uncritical diff/self-test trust (\code{DM-6}) $\rightarrow$ \code{read\_text()} source-grep pseudo-test or premature completion claim (\code{AF-4}) $\rightarrow$ green CI masking defect or multi-round zero-clue interrogation; and
+\item \textbf{\code{CL-4} Stateless Multi-Host Drift} (4 dossiers): rate-limit/friction host switch without \code{.agent-handoff.json} tombstones (\code{DM-5}) $\rightarrow$ resurrected dead-end hypothesis or \code{*\_v2} shadow copy (\code{AF-7}) $\rightarrow$ pooled post-onset shadow clustering (25.14$\times$).
+\end{itemize}

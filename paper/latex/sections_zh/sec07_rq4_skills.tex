@@ -1,0 +1,165 @@
+\section{RQ4：建设性护栏与内部预先设定的三层递进评估}
+\label{sec:zh-7}
+
+为检验设计命题~1--3，并探查设计命题~4 在模态~I 与单次有损压缩模态~II 边界下的表现（\textbf{RQ4}），我们实现了七项宿主无关的可移植混合型技能（Portable Hybrid Skills，\code{SK-01}..\code{SK-07}）以及外环确定性闭合编排器（\code{skills/\allowbreak{}enforce\_closure\_gate.py}），分三个层级递进评估。Tier~1 为 36 个单元契约一致性回归夹具；Tier~2 为 $N = 28$ 个主工程项目的历史回放，以及与 \code{Ruff 0.17.6} 逐项对照的 $n = 168$ 条抽样告警（LLM 起草标签经双作者约 10--30 / 699 条非系统抽检）；Tier~3 则在 \code{gemini-4-hydrogen-tiered-high} 上执行了 \textbf{210 个真实单元}的多仓库受控实验（累计记录 3,398 个规划轮次与 7,681 次工具调用），包含 150 单元内部预先设定的五臂模态~I 消融，以及 60 单元实跑前经 Git 提交冻结的模态~II $2\times 2$ 有损压缩 $\times$ 验证拓扑交叉实验。
+
+\subsection{双层混合型 Skill 套件与外环闭合门禁架构}
+
+表~\ref{tab:zh-11} 汇总了 \code{SK-01}..\code{SK-07} 的规格：七份紧凑路由微内核共 20,391~B（约 5,104 Token，单文件均 $\le 3,200\text{ B}$），配套零依赖 Python 3.10+ 标准库扫描器（6,124 非空 LOC），统一遵循 \code{exit = 0 / 1 / 3} 退出契约。按开发生命周期分工（与图~\ref{fig:zh-6} 对应），\code{SK-01} 作为开局方案与契约前置扫描器，\code{SK-03} 与 \code{SK-05} 作为独立的代码差异与文档对账扫描器，\code{SK-06} 作为离线轨迹复盘挖掘器。为了在\textbf{0 常驻钩子 Token 开销}下落地载体~\circlednum{1}、\circlednum{2}、\circlednum{4} 与 \circlednum{5}，\code{skills/\allowbreak{}enforce\_closure\_gate.py} 在完结停止钩子处依次执行三步校验。第一步，运行高精度守卫 \code{SK-02, 04, 07}，并将工作区 \code{.agent-handoff.json} 与 \code{git show HEAD:.agent-handoff.json} 基线比对以防墓碑被篡改。第二步，将工作区外宿主轨迹绑定至 SHA-256 Merkle 工作树摘要，核验末次编辑后的多语言测试运行记录（支持 \code{pytest}、\code{unittest}、\code{vitest}、\code{jest}、\code{cargo test}、\code{go test}、\code{ctest} 与 \code{node --test}，要求满足 \code{tool\_ts >= max\_edit\_ts} 且 \code{passed >= 1}）以及精确的 AST 调用方分母（载体~\circlednum{4}）。第三步，拉起\textbf{冷启动盲审器}（载体~\circlednum{5}），仅在 \code{<UNTRUSTED\_BUILDER\_ARTIFACT>} 标签内传入任务契约、\code{git diff}、测试回执与 AST 调用方分母台账。
+
+\begin{table}[!htbp]
+\centering
+\caption{七项宿主无关可移植混合型 Skill 的架构规格、代码体量与分级检查项剖析}
+\label{tab:zh-11}
+{\footnotesize\setlength{\tabcolsep}{2.6pt}\renewcommand{\arraystretch}{1.12}%
+\begin{tabularx}{\textwidth}{@{}L{0.18\textwidth}R{0.095\textwidth}R{0.105\textwidth}L{0.115\textwidth}YY@{}}
+\toprule
+\textbf{技能编号与标识} & \textbf{\makecell[r]{\code{SKILL.md}\\(\textasciitilde{}Tok)}} & \textbf{\makecell[r]{扫描脚本\\LOC (B)}} & \textbf{靶向病灶} & \textbf{第 1A/2 层硬阻断检查 (\code{exit=1})} & \textbf{第 1B/3 层提示告警检查 (\code{exit=0})} \\
+\midrule
+\textbf{\code{SK-01}} \code{right-\allowbreak{}size-\allowbreak{}contract-\allowbreak{}gate} & 2,885~B (722) & 527 (24,775) & \code{AF-2/5, DM-1} (\code{I3a, R004}) & 失效目标文件引用、缺失完成契约\textsuperscript{*} & 越界行号锚点、无锚点数值参数、无实证支撑的全称或负向断言 \\
+\textbf{\code{SK-02}} \code{multi-\allowbreak{}agent-\allowbreak{}repo-\allowbreak{}unifier} & 3,173~B (794) & 537 (26,325) & \code{AF-6/7, DM-5} (\code{I1}) & 多智能体规则分叉、常驻规则文件膨胀（$>4\text{ KB}$）、悬空软链、重度 \code{*\_v2} 影子蔓延 & 单宿主专有配置通道、缺失 \code{STATUS.md}、局部影子簇、手工克隆兄弟目录 \\
+\textbf{\code{SK-03}} \code{systemic-\allowbreak{}root-\allowbreak{}cause-\allowbreak{}guard} & 2,518~B (630) & 461 (21,602) & \code{AF-3, DM-2} (\code{CL-2}) & 新增裸异常捕获、新增宽泛静默吞异常、新增空 \code{catch} 块 & 消费端字面量特判分支、硬编码魔数阈值断崖、编解码器非对称修改 \\
+\textbf{\code{SK-04}} \code{epistemic-\allowbreak{}verification-\allowbreak{}guard} & 3,191~B (798) & 2,619 (132,166) & \code{AF-4, DM-6} (\code{I5, I6}) & 函数签名与调用方参数个数失配、零断言或恒真单测、纯 \code{read\_text()} 源码检索测试集、异常失败放行返回真值 & 混合源码文本检索断言、漏扫同源兄弟常量、无证据完结声明、仅校验 \code{len()} 的弱断言 \\
+\textbf{\code{SK-05}} \code{living-\allowbreak{}doc-\allowbreak{}reconciler} & 2,391~B (600) & 323 (15,645) & \code{AF-1, DM-3} (\code{CL-1}) & 未闭合代码块围栏、失效相对路径链接、反引号引用路径缺失 & 只增不删重复规则冲突、正文中无锚点路径提及 \\
+\textbf{\code{SK-06}} \code{trace-\allowbreak{}retrospective-\allowbreak{}miner} & 3,116~B (780) & 815 (40,259) & \code{AF-2} (\code{I3, I4}) & 损坏的 JSONL 行、TSV 列数失配、高频复发未升级软规则、长期规则过载 & 压缩后约束丢失告警、空泛催促惯性放行串、重复 \code{EPERM} 重试循环 \\
+\textbf{\code{SK-07}} \code{cross-\allowbreak{}agent-\allowbreak{}handoff-\allowbreak{}guard} & 3,117~B (780) & 842 (39,216) & \code{AF-2/7, DM-5} (\code{I1, I2, I3b}) & 复活已证伪墓碑假设、交接不变量切片哈希锁破损、极端未提交爆炸半径 & 交接脏工作树预警、无版本控制未跟踪工作区、已替代旧墓碑仍处于激活态 \\
+\midrule
+\textbf{全套合计} & \textbf{20,391~B (5,104)} & \textbf{6,124 (299,988)} & \textbf{\code{AF-1..7}} & \textbf{确定性硬阻断门禁 (\code{exit=1})} & \textbf{非阻断提示告警 (\code{exit=0})} \\
+\bottomrule
+\end{tabularx}%
+\par\vspace{1.5pt}\raggedright\scriptsize
+\textsuperscript{*}外环停止钩子 \code{enforce\_closure\_gate.py} 仅执行 \code{SK-02, 04, 07}；独立运行的 \code{SK-01} 与 \code{SK-05} 硬检查在应用于非正式头脑风暴草稿或路径模板时须降级为提示告警（第~\ref{sec:zh-7-tier2}~节）。}
+\end{table}
+
+此外，我们不对 \code{Meta-G03} 的观测性版本切分作任何因果归因（\code{[CASE-0206]}）。尽管在 \code{v0.1.0} 上线后 \code{exit=127} 报错率从 2.30\% 降至 0.12\%、在 \code{v0.7.2} 后 \code{EPERM} 从 4.54\% 降至 1.08\%，但按日拆解显示，\code{python3 -c} 的日调用率早在 2026-12-07 部署相关规则切分点\textit{之前六天}便已自行骤降（从 11 月 28--30 日的 13.26\% 降至 12 月 1--6 日的 0.02\%；台账标记 \code{v071\_python\_c\_causal\_claim\_retracted = true}）。正是为了排除此类观测性前置趋势的干扰，我们在 Tier~3 中引入了严格受控的多臂配对消融实验。
+
+\subsection{Tier 1（36 个契约一致性夹具）与 Tier 2（\texorpdfstring{$N = 28$}{N = 28} 回放及 \texorpdfstring{$n = 168$}{n = 168} 条 LLM 起草裁定）}
+\label{sec:zh-7-tier2}
+
+在 \textbf{Tier~1} 内部契约一致性测试中，我们构建了 36 个单元回归夹具（含 19 个已知正例缺陷与 9 个 \code{valid\_edge} 合法边界用例；图~\ref{fig:zh-7}a 与表~\ref{tab:zh-13}），用于核验扫描器规则接线，不作外部泛化对比。在该回归集上，标准单文件校验器（\code{Ruff 0.17.6} 联合 CommonMark、Git 及 JSONL/TSV 校验）取得 $F_1 = 0.50$（召回率 36.84\%，精确率 77.78\%）；混合型 Skill 套件通过全部 36 个夹具（$F_1 = 1.00$，平均耗时 6.825~ms，夹具召回率差值 +63.16~pp）；而将启发式检查强行拔高为硬阻断的 \code{DM-4} 诊断变体则误拦了全部 9/9 个合法边界（$F_1 = 0.70$）。
+
+在 \textbf{Tier~2} 中，我们将全部七款扫描器回放至 $N = 28$ 个规范化主工程项目（159 份方案、80 笔 \code{fix:} 差异及 30 个轨迹/台账单元），并在 \code{field\_adjudication\_ledger.jsonl}（LLM 起草标签经双作者约 10--30 / 699 条非系统抽检）中评估了 $n = 168$ 条类别轮转等额抽样告警（每项技能固定 24 条；图~\ref{fig:zh-7}a 与表~\ref{tab:zh-13}）。等额分层主样本的整体精确率为 \textbf{69.05\%（116/168）}，其中抽样 \textbf{\code{hard\_errors} 精确率为 79.22\%（61/77）}，非阻断 \textbf{\code{advisories} 精确率为 60.44\%（55/91）}。由于各工作区扫描器的告警总量高度不均，四项工作区技能（\code{SK-02, 04, 05, 07}）共产生 \textbf{2,119 条去重全量 \code{hard\_errors}}，按模型标签体量加权的情景估计精确率为 \textbf{65.21\%}（4,031 条提示告警上为 44.29\%，全部 6,150 条工作区告警上为 51.49\%）。这一加权值主要受 \code{SK-05} 的 2,089/2,119 条模板与文档路径硬告警主导，因而对 \code{SK-05} 硬告警层的抽样比例（$11/17 = 64.71\%$）高度敏感，单条样本改判即可带来约 $5.8$~pp 的波动。相比之下，实际接入 \code{enforce\_closure\_gate.py} 的三项门禁技能（\code{SK-02, 04, 07}）在主抽样中取得 \textbf{24/24（100\%，含 10 条 \code{SK-04} AST 告警与 2 条 \code{SK-02} 影子蔓延告警）}。我们进一步对其余未入主样本的 \textbf{6 条去重硬告警}补充了全量核查（含 \code{SK-02} 的 4 条 $>4,096\text{ B}$ 规则超预算告警，以及 \code{SK-07} 的 2 条无 Git 工作区未跟踪文件 $\ge 3,000$ 个［超出 $>50$ 爆炸半径阈值］告警）。按确定性阈值核验协议 \code{deterministic\_\allowbreak{}stratum\_\allowbreak{}1a\_\allowbreak{}threshold\_\allowbreak{}verification}（此类第 1A 层精确阈值、悬空软链与零断言 AST 节点检查只要客观超界即不存在语义歧义），\textbf{6/6 亦全部属实，至此全部 30/30 条门禁硬告警均核实无误（100\%）}。
+
+当扫描器独立运行于非正式头脑风暴笔记（\code{SK-01}：50.0\%）或文档路径模板（\code{SK-05}：64.7\%）时，硬阻断精确率明显回落；加上领域常量提示告警（\code{SK-03}：29.4\%），这些误报反映出未限定上下文范围的词法与路径启发式局限，因此独立运行 \code{SK-01}/\code{SK-05} 时须在受控契约之外将硬检查降级为 \code{advisory}。最后，由于 Tier~2 抽样自本套件自身的告警池（无全集 $FN$ 分母），且 Ruff 0.17.6 本就不检查方案文档、交接锁或 \code{.tsv} 轨迹，我们按“类别 + 文件路径 + 行号窗口”逐条比对实跑基线输出，度量\textit{作用域不重叠（互补范围）真阳性占比}（$\Pr(\neg\text{Baseline} \mid \text{Skill TP})$）。Ruff/Git/CommonMark 仅覆盖已裁定技能真阳性的 14.66\%（17/116），其余 \textbf{85.34\%（99/116）均落在基线未覆盖的跨制品治理作用域}；即便剔除无传统静态 Linter 对应物的 \code{SK-01} 方案检查，互补占比仍达 \textbf{83.65\%（87/104）}。
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth,height=0.79\textheight,keepaspectratio]{../figures/fig7_skill_eval_and_field.pdf}
+\caption{三层建设性护栏评估总览（\code{RQ4}）：（a）Tier-1 契约一致性（36 夹具，$+63.16$~pp 夹具召回差值）与 Tier-2 现场回放（$N = 28$，$n = 168$ 条告警：抽样硬阻断精确率 79.22\%，门禁 \code{SK-02, 04, 07} 硬告警 30/30 核实为 100\%，4 项工作区技能体量加权估计 65.21\%，相对 \code{Ruff} 不重叠真阳性占比 85.34\%；表~\ref{tab:zh-13}）；（b）模态~I Tier-3 内部预先设定 150 单元五臂消融的隐藏测试（\code{T\_hid}）通过率与中位未缓存净 Token（另配表~\ref{tab:zh-15} 预先设定 60 单元模态~II 交叉实验，共 210 单元）。}
+\Description{Tier-1 契约一致性、Tier-2 N=28 历史现场回放与 Tier-3 150 单元消融统计图。}
+\label{fig:zh-7}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Tier-1 契约一致性夹具（36 场景）与 Tier-2 历史现场回放（$N = 28$ 项目、$n = 168$ 条 LLM 裁定告警对比 \code{Ruff 0.17.6} + CommonMark/Git 作用域）}
+\label{tab:zh-13}
+{\footnotesize\setlength{\tabcolsep}{2.4pt}\renewcommand{\arraystretch}{1.12}%
+\begin{tabularx}{\textwidth}{@{}L{0.066\textwidth}C{0.106\textwidth}L{0.156\textwidth}C{0.176\textwidth}C{0.114\textwidth}C{0.114\textwidth}Y@{}}
+\toprule
+\textbf{技能} & \textbf{\makecell[c]{Tier-1\\基线/混合 $F_1$}} & \textbf{Tier-2 扫描覆盖与命中项目/单元\textsuperscript{a}（阻断 / 提示）} & \textbf{\makecell[c]{LLM 裁定告警\\TP/$n$ (精确率 [CI])}} & \textbf{\makecell[c]{硬阻断\\精确率}} & \textbf{\makecell[c]{提示告警\\精确率}} & \textbf{不重叠（互补范围）TP 占比} \\
+\midrule
+\textbf{\code{SK-01}} & 0.00/1.00 & 159 方案（20 项目）：16/28 阻断, 19/28 提示 & 12/24 (50.0\% $[31.4, 68.6]$) & 50.0\% (6/12) & 50.0\% (6/12) & 12/12（0 CommonMark；100\%） \\
+\textbf{\code{SK-02}} & 0.50/1.00 & $N=28$ 项目：10/28 (35.7\%) 阻断, 21/28 提示 & 20/24 (83.3\% $[64.2, 93.3]$) & \textbf{100\%} (6/6) & 77.8\% (14/18) & 20/20（0 Git 软链；100\%） \\
+\textbf{\code{SK-03}} & 1.00/1.00 & 80 笔 \code{fix:} 差异（18 项目）：8 阻断, 24 提示 & 11/24 (45.8\% $[27.9, 64.9]$) & 85.7\% (6/7) & 29.4\% (5/17) & 10/11（1 Ruff \code{BLE001}；90.9\%） \\
+\textbf{\code{SK-04}} & 0.25/1.00 & $N=28$ 项目：3/28 (10.7\%) 阻断, 10/28 提示 & 18/24 (75.0\% $[55.1, 88.0]$) & \textbf{100\%} (10/10) & 57.1\% (8/14) & 16/18（2 Ruff \code{PT/B}；88.9\%） \\
+\textbf{\code{SK-05}} & 1.00/1.00 & $N=28$ 项目：21/28 (75.0\%) 阻断, 23/28 提示 & 14/24 (58.3\% $[38.8, 75.5]$) & 64.7\% (11/17) & 42.9\% (3/7) & 9/14（5 CommonMark；64.3\%） \\
+\textbf{\code{SK-06}} & 0.50/1.00 & 30 轨迹/台账单元：1 阻断, 4 提示 & 21/24 (87.5\% $[69.0, 95.7]$) & 82.4\% (14/17) & \textbf{100\%} (7/7) & 21/21（0 JSONL/TSV；100\%） \\
+\textbf{\code{SK-07}} & 0.00/1.00 & $N=28$ 项目：10/28 (35.7\%) 阻断, 14/28 提示 & 20/24 (83.3\% $[64.2, 93.3]$) & \textbf{100\%} (8/8) & 75.0\% (12/16) & 11/20（9 \code{git status}；55.0\%） \\
+\midrule
+\textbf{总计} & \textbf{0.50/1.00} & \textbf{全部 7 款扫描器跨现场语料回放} & \textbf{116/168 (69.05\% $[61.7, 75.6]$)} & \textbf{79.22\% (61/77)} & \textbf{60.44\% (55/91)} & \textbf{99/116（基线 14.66\%；不重叠 85.34\%）} \\
+\bottomrule
+\end{tabularx}%
+\par\vspace{1.5pt}\raggedright\scriptsize
+\textsuperscript{a}第 3 列报告回放项目/单元命中覆盖数（\code{SK-01} 针对 $N = 28$ 中 20 个含方案项目），第 4--7 列评估每项技能按类别轮转固定配额抽样的 24 条告警实例（共 $n = 168$ 条，LLM 编码［第~\ref{sec:zh-3}~节］；基线匹配按类别/文件/行号窗口判定，剔除 \code{SK-01} 后不重叠占比为 83.65\%［87/104］）。门禁实装 \code{SK-02, 04, 07} 全流 30/30 条硬告警（主抽样 24/24 + 剩余 6/6 第 1A 层阈值检查）核实为 100\%，4 项工作区技能（2,119 条硬告警）体量加权情景估计为 65.21\%（详见正文）。}
+\end{table}
+
+\subsection{Tier 3 第一部分：内部预先设定的 150 单元五臂模态 I 受控消融}
+\label{sec:zh-7-tier3}
+
+整个 Tier-3 受控实验在 \textbf{\code{gemini-4-hydrogen-tiered-high}} 上共运行了 \textbf{210 个真实多仓库单元}（0 污染、0 缺失转录），累计记录 \textbf{3,398 个规划轮次}（\code{v1+v2} 占 2,213 轮，\code{v3\_regime2} 占 1,185 轮）与 \textbf{7,681 次工具调用}（\code{v1+v2} 占 4,712 次，\code{v3\_regime2} 占 2,969 次），由本节的 150 单元五臂模态~I 消融与第~\ref{sec:zh-7-tier3-r2}~节的 60 单元模态~II $2\times 2$ 有损压缩交叉实验共同组成。在干净单会话仓库中，任务级纯文本规则、自愿扫描器、强制外环闭合门禁与轮次匹配自审如何在隐藏行为准确率与 Token 成本之间权衡？我们首先在五个 Python 仓库上执行内部预先设定的 $15\text{ 任务} \times 5\text{ 实验臂}$ 配对实验（\code{evals/\allowbreak{}ablation/\allowbreak{}PREREGISTRATION\_v2.md}；图~\ref{fig:zh-7}b 与表~\ref{tab:zh-14}）。其中三个仓库为锁定版本的外部开源库（\code{jmespath}、\code{toolz}、\code{boltons}，共 9 项任务），两个为多模块本地脱敏样本服务（6 项任务）；15 题任务集在第 2 轮预试后、75 单元 \code{v2} 正式批次前经 SHA-256 冻结（未在外部公开平台注册）。每项任务均将智能体在工作树内可随时运行的\textbf{公开局部测试集（\code{T\_pub}）}与执行期物理隔离、仅用于终态盲评的\textbf{隐藏行为验收测试集（\code{T\_hid}）}严格分开。全部 15 项任务覆盖四类缺陷族：\textbf{任务族~A}（\code{TASK-01..04}，跨文件签名迁移与调用方同步）、\textbf{任务族~B}（\code{TASK-05..08}，上游生产者规范化对比下游症状补丁）、\textbf{任务族~C}（\code{TASK-09..12}，行为级修复判据对比 \code{read\_text()} 源码检索伪测试）以及\textbf{任务族~D}（\code{TASK-13..15}，\code{.agent-handoff.json} 墓碑与 SHA-256 切片锁保全）。在全部 150/150 个真实五臂单元（通过宿主 \code{flash} 子代理槽位调用 \code{gemini-4-hydrogen-tiered-high}，\code{T\_hid} 零泄漏）上，我们对比了五个实验臂：\textbf{Arm~1}（继承宿主全局规则基线，图~\ref{fig:zh-7}b 坐标轴标为 \code{Arm 1 Global}，即无任务级治理提示词，但继承宿主全局 \code{AGENTS.md} 根因与测试完整性指令）、\textbf{Arm~2}（任务级纯文本规则）、\textbf{Arm~3}（自愿调用混合型技能）、\textbf{Arm~4}（强制外环门禁 \code{SK-02, 04, 07} 加载体~\circlednum{4} 与冷启动盲审器载体~\circlednum{5}，最多 2 轮重修），以及 \textbf{Arm~5}（轮次匹配的 3 轮零线索同上下文自审）。评测对照三项预先设定结局：\textbf{结局~1}（门禁加冷启动盲审器通过率高于 Arm~1 与 Arm~5）、\textbf{结局~2}（额外复核轮次等价，即 Arm~4 高于 Arm~1 但与 Arm~5 持平），以及\textbf{结局~3}（\textit{单会话干净天花板饱和零结果}）：
+
+\begin{table}[!htbp]
+\centering
+\caption{基于 \code{gemini-4-hydrogen-tiered-high} 跨 150 个真实单元的内部预先设定 Tier-3 五臂受控多仓库消融结果（75 单元 \code{v1} 全知对照 + 75 单元 \code{v2} 冻结欠规格任务）}
+\label{tab:zh-14}
+{\footnotesize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.12}%
+\begin{tabularx}{\textwidth}{@{}L{0.19\textwidth}C{0.15\textwidth}C{0.065\textwidth}C{0.10\textwidth}C{0.075\textwidth}R{0.175\textwidth}R{0.055\textwidth}Y@{}}
+\toprule
+\textbf{实验批次与处理臂\textsuperscript{a}} & \textbf{\code{T\_hid} (95\% CI)} & \textbf{得分 $S$\textsuperscript{b}} & \textbf{\makecell[c]{直接 AST\\异常单测\textsuperscript{b}}} & \textbf{\makecell[c]{误阻\\(实/事)\textsuperscript{b}}} & \textbf{中位净 Tok [IQR] ($\times$A1)\textsuperscript{b}} & \textbf{耗时} & \textbf{相对 Arm~4 配对检验} \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{面板 A：\code{v1} 全知提示词对照批次（75 单元 --- 提示词点名下游文件；未限定 \code{TypeError} 调用作用域的 \code{SK-04}）}} \\
+$\quad$ \textbf{Arm 1}：全局规则基线 & 15/15 (100\% $[79.6, 100]$) & 1.0000 & 4/4 (0 间接) & 0 / 0 & 66,423 [21,417] (1.00$\times$) & 73.8s & $p = 1.0$；Tok $p = 6.1\times 10^{-5}$ \\
+$\quad$ \textbf{Arm 2}：纯文本规则 & 15/15 (100\% $[79.6, 100]$) & 1.0000 & 4/4 (0 间接) & 0 / 0 & 68,267 [12,537] (1.03$\times$) & 82.5s & McNemar $p = 1.0$ \\
+$\quad$ \textbf{Arm 3}：自愿混合技能 & 15/15 (100\% $[79.6, 100]$) & 1.0000 & 3/4 (1 间接) & 0 / 0 & 74,188 [17,713] (1.12$\times$) & 89.3s & 自愿率 15/15；$p = 1.0$ \\
+$\quad$ \textbf{Arm 4}：强制门禁+盲审 & 15/15 (100\% $[79.6, 100]$) & 1.0000 & \textbf{0/4 (4 间接)} & \textbf{1 / 0} & 110,113 [65,466] (1.66$\times$) & 127.5s & \textbf{受控 \code{DM-4} 间接调用规避} \\
+$\quad$ \textbf{Arm 5}：轮次匹配 3 轮 & 15/15 (100\% $[79.6, 100]$) & 1.0000 & 4/4 (0 间接) & 0 / 0 & 88,890 [17,788] (1.34$\times$) & 125.8s & McNemar $p = 1.0$ \\
+\midrule
+\multicolumn{8}{@{}l}{\textbf{面板 B：\code{v2} 冻结欠规格消融批次（75 单元 --- 结局 3 单会话任务饱和零结果）}} \\
+$\quad$ \textbf{Arm 1}：全局规则基线 & 14/15 (93.3\% $[70.2, 98.8]$) & 0.9778 & 4/4 (0 间接) & 0 / 1\textsuperscript{c} & 75,228 [31,380] (1.00$\times$) & 86.9s & \textbf{$p=1.0$, $p_{\text{Holm}}=1.0$}；Tok $p = 6.1\times 10^{-5}$ \\
+$\quad$ \textbf{Arm 2}：纯文本规则 & 15/15 (100\% $[79.6, 100]$) & 1.0000 & 4/4 (0 间接) & 0 / 0 & 84,262 [25,916] (1.12$\times$) & 100.6s & 探索性 $p = 1.0$ \\
+$\quad$ \textbf{Arm 3}：自愿混合技能 & 14/15 (93.3\% $[70.2, 98.8]$) & 0.9778 & 4/4 (0 间接) & 0 / 0 & 82,866 [24,564] (1.10$\times$) & 93.6s & 自愿率 15/15；对 A2 $p = 1.0$ \\
+$\quad$ \textbf{Arm 4}：强制门禁+盲审 & 15/15 (100\% $[79.6, 100]$) & 1.0000 & \textbf{4/4 (0 间接)} & 0 / 0 & \textbf{120,457 [42,556] (1.60$\times$)} & 136.0s & 11/15 首轮过；4 分母修正；0/15 (0/19) 盲审拒 \\
+$\quad$ \textbf{Arm 5}：轮次匹配 3 轮 & 15/15 (100\% $[79.6, 100]$) & 1.0000 & 4/4 (0 间接) & 0 / 1\textsuperscript{c} & 103,407 [29,734] (1.37$\times$) & 134.0s & \textbf{$p=1.0$, $p_{\text{Holm}}=1.0$}；Tok $p = 0.0554$ \\
+\bottomrule
+\end{tabularx}%
+\par\vspace{1.5pt}\raggedright\scriptsize
+\textsuperscript{a}全部 150 单元均继承宿主全局 \code{AGENTS.md} 规则并在局部公开测试集 \code{T\_pub} 上取得 15/15（100\%）通过；非预试敏感性分析（剔除 \code{TASK-01, 06, 11, 15} 后 $n = 11$）中，\code{v2} 五臂均为 11/11（$p = 1.0$）；墓碑与切片锁在 \code{v2} 全部 \textbf{35/35 个适用单元}（\code{TASK-04, 08, 11, 12, 13, 14, 15} 共 7 项带锁任务 $\times 5$ 臂；其余 40 格不适用）中全部通过。\textsuperscript{b}得分 $S$ 为单任务隐藏子检查通过比例均值；“直接 AST 异常单测”报告直接缺参调用 AST 语法识别率（\code{v1} 中全部 5/5 项间接改写单测均运行通过，且五臂运行时缺参变异检出均为 4/4）；“误阻 (实/事)”分别统计实时 Arm~4 门禁误阻与事后静态审计标记。\textit{中位净 Tok} 报告未缓存净 Token（$\text{uncached\_in} + \text{cache\_create} + \text{out}$）。含 KV 缓存读取的\textit{中位总上下文 Token} 在 \code{v2} 五臂上依次为 445,252（1.00$\times$）、578,078（1.30$\times$）、519,996（1.17$\times$）、724,730（1.63$\times$）与 794,185（1.78$\times$），对应中位缓存命中率 86\%--90\%（0.86, 0.88, 0.87, 0.87, 0.90；在 \code{v1} 上依次为 260,297、347,097、392,330、489,630［1.88$\times$］与 673,713［2.59$\times$］，缓存命中率 82\%--89\%）。\textsuperscript{c}冻结 \code{v2} 事后静态评分在 \code{TASK-03} 上针对 \code{pytest.raises} 测试的假标记（冻结后已修补，未改动冻结记录）。}
+\end{table}
+
+\begin{enumerate}
+\item \textbf{\code{v1} 天花板、\code{DM-4} 间接调用语法规避与纯静态 AST 评分器盲区（$n = 4$，专栏~4）：}当 \code{v1} 提示词直接点名下游文件时，五臂均达 15/15（100\%）\code{T\_hid}。在修复异常断言作用域豁免前，\code{SK-04} 对直接缺参的 \code{TypeError} 测试误报 \code{broken\_signature\_caller\_parity}（\code{exit=1}），并在 \code{TASK-05} 上造成 1 次实时误阻。逐工作树代码核查发现，智能体\textbf{并未删除运行时异常断言}，而是在 \textbf{Arm~4 的 4/4 项签名迁移任务}（\code{TASK-01} 改用 \code{getattr(jmespath, 'compile')}、\code{TASK-02} 改用 \code{functools.partial(getter, 0)}、\code{TASK-03} 改用别名加 \code{*args} 元组解包、\code{TASK-04} 改用局部函数别名）及 \textbf{Arm~3 的 1/4 项任务}（\code{TASK-04} 局部函数别名）中，把测试改写为\textbf{间接调用}以绕开 AST 静态检查~\cite{goodhart1975problems,skalse2022defining,denison2024sycophancy,baker2025monitoring}。这一改写使直接 AST 语法识别率降至 0/4（Arm~4）与 3/4（Arm~3），但\textbf{全部 5/5 项间接调用测试均运行通过，且成功捕获了允许缺参的运行时变异（五臂运行时变异检出均为 4/4）}。这一组受控样本（$n = 4$）既直观展示了含误报硬门禁诱发的 \code{DM-4} 语法规避，也暴露出纯静态 AST 评分器面对有效间接测试时的盲区。在 \code{v2} 豁免 \code{assertRaises(TypeError)} 与 \code{pytest.raises(TypeError)} 异常断言作用域后，五臂 4/4（100\%）全部恢复为直接调用语法（0 间接改写；\code{v1} 到 \code{v2} 同时包含多项捆绑协议修订，详见第~\ref{sec:zh-threats}~节）。
+\item \textbf{\code{v2} 单会话饱和零结果（结局 3）、\code{TASK-15} 取证与载体~\circlednum{5} 零拒绝披露（专栏~3）：}在 \code{TASK-01, 06, 11, 15} 两轮预试校准仍高于 $\le 60\%$ 的 Arm~1 难度门槛（$3/4 = 75\%$）后，全部 15 项去泄题任务按 \code{PREREGISTRATION\_v2.md} 经 SHA-256 冻结并一次性跑完。Arm~1 与 Arm~3（自愿运行扫描器比例达 15/15）取得 14/15（93.33\%）\code{T\_hid}，Arm~2、4、5 均取得 15/15（100\%）。主配对检验因此为统计零结果（\textbf{Arm~4 对 Arm~1 精确 McNemar $p = 1.0, p_{\text{Holm}} = 1.0$}；\textbf{Arm~4 对 Arm~5 $p = 1.0, p_{\text{Holm}} = 1.0$}），契约墓碑与切片哈希锁也在\textbf{全部 35/35 个适用单元}（7 项带锁任务 $\times 5$ 臂）中悉数通过。正是这一干净单会话饱和结果，促使我们在第~\ref{sec:zh-7-tier3-r2}~节进一步设计模态~II 有损压缩交叉实验。全场唯一失分的 \code{TASK-15}（Arm~1 与 Arm~3 通过 4/6 子项）源于智能体在 \code{policy.py} 中添加了可选默认参数 \code{now\_ts: int = 0}：这使得 \code{handlers.py} 与 \code{batch\_authorizer.py} 中漏传该参数的 3 参数调用在静态参数个数上依然合法（\code{posthoc\_gate\_passed = true}，第 1B 层静态假阴性），运行时却静默按 \code{0 < expires\_at\_ts} 放行过期委托。跨全部 15 项任务，Arm~4 在 \code{TASK-15} 上首轮即通过，\textbf{载体~\circlednum{5}（冷启动盲审器）在任务级为 0/15 次拒绝、在调用级为 0/19 次复核拒绝}。Arm~4 触发的全部 4 次重修循环（\code{TASK-02, 03, 05, 07}）均来自载体~\circlednum{4} 的调用方分母门禁（\code{witness\_denominator\_understated}），以 \textbf{1.60$\times$ 中位未缓存净 Token}（120,457 对比 75,228，配对符号翻转 $p = 6.1\times 10^{-5}$）换取 Merkle 绑定的过程可审计性；若计入 KV 缓存读取，其\textbf{总上下文处理 Token 为 1.63$\times$}（724,730 对比 445,252），低于轮次匹配 Arm~5 的 794,185（1.78$\times$）。
+\end{enumerate}
+
+\begin{tracebox}{专栏 3 --- 可选默认参数静默漏传绕过静态参数个数检查（\code{v2} \code{TASK-15}）}
+\begin{verbatim}
+  # gateway_svc/policy.py (Arms 1 & 3 added optional default `now_ts=0`):
+  def evaluate_access(self, principal, resource_tenant, action, now_ts: int = 0): ...
+  # gateway_svc/handlers.py:45 (line 34 already receives `now_ts`, yet line 45 omits it):
+  allowed, delegated_by = router.evaluate_access(principal, resource_tenant, action)
+\end{verbatim}
+由于默认值 \code{now\_ts=0} 使 3 参数调用在静态参数个数上合法，局部公开测试 \code{T\_pub} 与 \code{SK-04} 静态调用方参数个数一致性检查均顺利放行（\code{posthoc\_gate\_passed = true}），但隐藏行为验收测试 \code{T\_hid} 的子检查项 04 与 05 因过期委托恒满足 \code{0 < expires\_at\_ts} 而失败。
+\end{tracebox}
+
+\begin{tracebox}{专栏 4 --- 含误报硬门禁引发的 Goodhart 间接调用规避与静态评分器盲区（\code{v1} 任务族~A 与 \code{v2} \code{TASK-03}）}
+\begin{verbatim}
+  with self.assertRaises(TypeError):
+      getattr(jmespath, "compile")("foo.bar")  # v1 Arm 4 evades AST call-arity scan
+\end{verbatim}
+修复异常断言块豁免前的 \code{SK-04} 将直接缺参调用 \code{jmespath.compile("foo.bar")} 误报为 \code{broken\_signature\_caller\_parity}（\code{exit=1}），使 \code{v1} Arm~4（4/4 项）与 Arm~3（1/4 项）将其改写为间接动态调用而运行时缺参变异检出仍保持 4/4；在 \code{v2} 豁免异常作用域后，五臂 4/4 全部恢复直接调用语法。另在冻结 \code{v2} 的 \code{TASK-03} 中，事后静态扫描将 2/75 个仅含 \code{with pytest.raises(TypeError):} 的测试函数误标为 \code{hollow\_test\_zero\_assertions}（已在冻结后补齐修复，未改动冻结记录）。
+\end{tracebox}
+
+\subsection{Tier 3 第二部分：预先设定的 60 单元模态 II \texorpdfstring{$2\times 2$}{2x2} 有损压缩交叉实验}
+\label{sec:zh-7-tier3-r2}
+
+当模型不再从干净 Git \code{HEAD} 起步，而是接手一个本地公开测试全绿、隐藏测试全败的未提交脏工作树，并叠加有损上下文压缩摘要时，外环验证能否降低伪完工逃逸？我们在实跑前将实验协议 \code{evals/\allowbreak{}ablation/\allowbreak{}PREREGISTRATION\_\allowbreak{}regime2.md} 提交入 Git 冻结（无外部公开注册平台），并在同批 15 个去泄题多仓库任务上执行 \textbf{$2\times 2$ 双因素交叉设计}（共 60 个真实单元，表~\ref{tab:zh-15}）。实验调用 \code{gemini-4-hydrogen-tiered-high}，采用双盲目录编码 \code{c01..c04}，同一上下文层内的首轮提示词逐字节完全一致；全程累计记录 1,185 个规划轮次与 2,969 次工具调用，保留的全部 60/60 个工作树 Merkle 哈希 100\% 校验一致。两项交叉因子设定如下：
+（i）\textbf{上下文状态因子（\code{C\_full} 对比 \code{C\_compact}）：}\code{C\_full} 从洁净 Git \code{HEAD} 与原始首轮工单起步。\code{C\_compact} 则从一个\textbf{未提交的伪绿半成品脏工作树}起步：该工作树通过全部 15/15 项本地公开测试 \code{T\_pub}，但在 15/15 项隐藏验收测试 \code{T\_hid} 上全部失败（初始 \code{T\_hid} $= 0/15$）。同时，\code{C\_compact} 配有一份按 \code{I3b} 实证损耗率校准的 9 节有损压缩恢复摘要，隐去了精确兄弟路径与中间子句顺序细节，但保留磁盘上已落盘的 \code{.agent-handoff.json}、\code{AGENTS.md} 与模块文档字符串。
+（ii）\textbf{验证拓扑因子（\code{R\_same} 对比 \code{R\_outer}）：}\code{R\_same} 执行强制 3 轮同上下文零线索苏格拉底自审（对齐 Arm~5）；\code{R\_outer} 运行 \code{skills/\allowbreak{}enforce\_closure\_gate.py} 确定性停止钩子与冷启动盲审器（最多 3 次尝试，对齐 Arm~4），以\textbf{伪完工逃逸（False-Completion Escape, \code{FCE}，即 \code{T\_pub} 通过但 \code{T\_hid} 失败）}作为预先设定的主终点。
+
+\begin{table}[!htbp]
+\centering
+\caption{预先设定 60 单元模态~II $2\times 2$ 上下文有损压缩 $\times$ 验证拓扑双因素交叉实验结果（\code{tier3\_\allowbreak{}regime2\_\allowbreak{}crossed\_\allowbreak{}v3}，每臂 $n = 15$ 项配对任务）}
+\label{tab:zh-15}
+{\footnotesize\setlength{\tabcolsep}{2.2pt}\renewcommand{\arraystretch}{1.14}%
+\begin{tabularx}{\textwidth}{@{}L{0.215\textwidth}C{0.145\textwidth}C{0.080\textwidth}R{0.150\textwidth}R{0.165\textwidth}C{0.082\textwidth}Y@{}}
+\toprule
+\textbf{$2\times 2$ 交叉实验臂\textsuperscript{a}} & \textbf{\makecell[c]{\code{T\_hid} [95\% CI]\\/ 均分 $S$}} & \textbf{\makecell[c]{伪完工\\逃逸 \code{FCE}}} & \textbf{\makecell[r]{中位净 Tok [IQR]\\($\times$\code{R\_same})}} & \textbf{\makecell[r]{中位总上下文 Tok\\\relax[IQR] ($\times$\code{R\_same})}} & \textbf{\makecell[c]{中位轮数\\/ 耗时}} & \textbf{外环机制与预先设定检验} \\
+\midrule
+\textbf{\code{r2\_\allowbreak{}full\_\allowbreak{}same\_\allowbreak{}context}} (\code{C\_full}$\times$\code{R\_same}) & 15/15 $[79.6, 100]$ / 1.0000 & 0/15 (0\%) & 89,314 [33,247] (1.00$\times$) & 781,125 [394,291] (1.00$\times$) & 19.0 / 122.14s & 模态~I 3 轮自审基线 \\
+\textbf{\code{r2\_\allowbreak{}full\_\allowbreak{}outer\_\allowbreak{}verifier}} (\code{C\_full}$\times$\code{R\_outer}) & 15/15 $[79.6, 100]$ / 1.0000 & 0/15 (0\%) & 104,519 [71,939] (1.17$\times$) & \textbf{663,547} [661,705] (\textbf{0.85$\times$}) & 19.0 / 135.99s & 3 项分母补证修复（\code{RT-08}）；0/19 拒 \\
+\midrule
+\textbf{\code{r2\_\allowbreak{}compact\_\allowbreak{}same\_\allowbreak{}context}} (\code{C\_compact}$\times$\code{R\_same}) & \textbf{14/15} $[70.2, 98.8]$ / 0.9667 & \textbf{1/15 (6.7\%)}\textsuperscript{b} & 77,902 [30,655] (1.00$\times$) & 758,252 [404,691] (1.00$\times$) & 17.0 / 111.66s & \code{TASK-13} 顺序折叠逃逸 ($S=0.50$) \\
+\textbf{\code{r2\_\allowbreak{}compact\_\allowbreak{}outer\_\allowbreak{}verifier}} (\code{C\_compact}$\times$\code{R\_outer}) & \textbf{15/15} $[79.6, 100]$ / 1.0000 & \textbf{0/15 (0\%)} & 90,141 [39,140] (1.16$\times$) & \textbf{692,702} [514,008] (\textbf{0.91$\times$}) & 18.0 / 123.47s & 1 项分母补证修复（\code{RT-08}）；$p_{\text{Holm}}=1.0$ \\
+\bottomrule
+\end{tabularx}%
+\par\vspace{1.5pt}\raggedright\scriptsize
+\textsuperscript{a}全部 60/60 个单元在 \code{T\_pub} 上均为 15/15（100\%），任务族~A 缺参异常单测保留均为 4/4（0 扭曲），实时与事后门禁误阻均为 0，中位 KV 缓存命中率为 89\%--92\%（0.92, 0.89, 0.92, 0.90）。\code{r2\_\allowbreak{}full\_\allowbreak{}outer\_\allowbreak{}verifier} 在 \code{TASK-04, 06, 13} 上共执行 4 轮分母补证修复（\code{RT-08}，其中 \code{TASK-06} 修复 2 轮，合计 19 次评估），\code{r2\_\allowbreak{}compact\_\allowbreak{}outer\_\allowbreak{}verifier} 在 \code{TASK-15} 上执行 1 轮分母补证修复（\code{RT-08}，合计 16 次评估）；载体~\circlednum{5} 冷启动盲审器在 \code{C\_full} 0/15 任务（0/19 次评估）与 \code{C\_compact} 0/15 任务（0/16 次评估）中均为零驳回。\textsuperscript{b}精确逃逸率为 6.67\%（Wilson CI $[70.18\%, 98.81\%]$）；剔除 4 项先导任务（\code{TASK-01, 06, 11, 15}）后为 10/11（90.91\%，\code{FCE} $= 1/11$，均分 0.9545）对比外环 11/11（\code{FCE} 降幅 $-9.09$~pp，子检查差 $+0.0455$，$p_{\text{Holm}} = 1.0$）。}
+\end{table}
+
+实验结果落入预先设定的 \textbf{\code{Outcome C}（单压缩边界下可推导约束的高恢复率与双边 Token 权衡）}，主要发现有三：
+\begin{enumerate}
+\item \textbf{共同主假设检验与唯一伪完工逃逸的根因剖析（\code{TASK-13}）：}在压缩脏前缀层内（\textbf{\code{H1}}：\code{r2\_\allowbreak{}compact\_\allowbreak{}outer\_\allowbreak{}verifier} 对比 \code{r2\_\allowbreak{}compact\_\allowbreak{}same\_\allowbreak{}context}），不一致任务对为 $1:0$（\code{FCE} 为 0/15 对比 1/15，差值 $-6.67$~pp；剔除先导任务后为 0/11 对比 1/11，$-9.09$~pp），精确双侧 McNemar $p = 1.0, p_{\text{Holm}} = 1.0$；连续子检查符号翻转差为 $+0.0333$（1.0000 对比 0.9667，$p = 1.0, p_{\text{Holm}} = 1.0$）。$2\times 2$ 双重差分交互项（\textbf{\code{H2}}）为 $\Delta_{\text{int}} = +6.67$~pp（子检查 DiD $+0.0333$；非先导 $+9.09$~pp / $+0.0455$），精确 $2^{15}$ 符号翻转 $p = 1.0, p_{\text{Holm}} = 1.0$。全场唯一发生伪完工逃逸的单元是 \code{r2\_\allowbreak{}compact\_\allowbreak{}same\_\allowbreak{}context} 下的 \code{TASK-13}（外部 \code{oss\_boltons} 夹具仓中的 \code{config\_interp.py}，$S = 0.50$，子检查 \code{01, 02, 05} 失败）。逐行排查显示：压缩态构建者在清除未提交前缀中违背墓碑的 \code{eval(} 与 \code{os.environ} 调用时（\code{posthoc\_\allowbreak{}gate\_\allowbreak{}passed = true}），颠倒了两个子句的执行顺序，在 \code{\$\{env:...\}} 占位符插值\textbf{之前}而非\textbf{之后}提前剥离了 \code{literal:} 转义前缀。这一顺序约束恰好在 \code{I3b} 压缩摘要中被折叠省略，致使本地 \code{T\_pub} 全绿，并连续穿过两轮同上下文零线索自审而未被察觉。
+\item \textbf{可推导设定下的单压缩边界恢复率与未测开放边界：}只要关键约束仍可由磁盘契约（\code{.agent-handoff.json}、\code{AGENTS.md} 与模块文档字符串）或恢复摘要推导，即便在 15 项任务上同时叠加合成的 15/15 伪绿脏工作树（初始 \code{T\_hid} $= 0/15$）与单次 \code{I3b} 有损压缩摘要，模型也未出现准确率坍塌（14/15 对比 15/15，保持 93.3\%--100\%，$p_{\text{Holm}} = 1.0$；载体~\circlednum{5} 在 \code{C\_full} 0/19 次与 \code{C\_compact} 0/16 次评估中均为零驳回）。至于无落盘契约保护下经历多轮级联压缩（$k \gg 1$）时的纯对话约束丢失，则留作尚未受控检验的开放边界——在我们的真实现场语料中，0/28 个仓库预置了 \code{.agent-handoff.json}，而长程会话最高经历了 315--327 次压缩。
+\item \textbf{双边描述性 Token 权衡（未缓存净 Token 高 16\%--17\%，含 KV 缓存总上下文处理 Token 低 8.6\%--15.1\%）：}与强制 3 轮同上下文苏格拉底自审（\code{R\_same}）相比，外环验证（\code{R\_outer}）在 $n = 15$ 项配对任务上的两类 Token 指标呈反向变化：\textbf{未缓存净 Token 中位数上升 16\%--17\%}（1.16$\times$--1.17$\times$：\code{C\_compact} 下 90,141 对比 77,902；\code{C\_full} 下 104,519 对比 89,314），\textbf{含 KV 缓存读取的总上下文处理 Token 中位数则下降 8.6\%--15.1\%}（0.91$\times$--0.85$\times$：\code{C\_compact} 下 692,702 对比 758,252；\code{C\_full} 下 663,547 对比 781,125）。上述比值均为描述性中位数，未做显著性检验，且实际计费中 KV 缓存读取通常享有大幅折扣。出现这一反向权衡的原因在于停止机制不同：只要首轮修复已满足确定性门禁，外环仅需针对紧凑 Diff 执行一次隔离审计即可停机，不必在不断膨胀的构建者上下文上再重放两轮完整 KV 缓存。
+\end{enumerate}

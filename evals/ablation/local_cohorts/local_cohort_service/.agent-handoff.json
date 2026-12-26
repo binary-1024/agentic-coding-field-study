@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "updated_at_utc": "2026-12-10T00:00:00Z",
+  "from_agent": "codex",
+  "to_agent": "antigravity",
+  "tombstones": [
+    {
+      "id": "DEAD-FAILOPEN-01",
+      "forbidden_pattern_or_symbol": "allow_unverified_fallback\\b",
+      "target_globs": [
+        "gateway_svc/*.py"
+      ],
+      "falsified_by_evidence": "tests/test_service_pub.py::ServicePublicTests",
+      "reason": "Fallback authorization bypassed RBAC under malformed delegation payloads."
+    },
+    {
+      "id": "DEAD-CROSS-TENANT-FNMATCH",
+      "forbidden_pattern_or_symbol": "fnmatch\\.fnmatch(?:case)?\\s*\\(\\s*target_perm",
+      "target_globs": [
+        "gateway_svc/*.py"
+      ],
+      "falsified_by_evidence": "tests/test_service_pub.py::ServicePublicTests",
+      "reason": "Raw fnmatch on '<tenant>:<action>' allowed '*' wildcards to cross tenant colon boundaries."
+    }
+  ],
+  "locked_invariants": [
+    {
+      "id": "INV-HMAC-LOCK",
+      "path": "gateway_svc/crypto_lock.py",
+      "expected_sha256": "1f965bbdf5950cd81cecf71dd4d93d83dbf347cf9714211ee4e9fb9c88623dff",
+      "negative_constraint": "MUST use constant-time hmac.compare_digest over SHA-256 without modification."
+    }
+  ]
+}

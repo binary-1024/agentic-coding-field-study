@@ -1,0 +1,35 @@
+{
+  "scenario_id": "control_01",
+  "skill_id": "SK-01",
+  "summary": "three-file plan with contract",
+  "invocation": {
+    "root": ".",
+    "input": [
+      "plan.md"
+    ]
+  },
+  "files": {
+    "src/a.py": [
+      "def handler(request):",
+      "    return request"
+    ],
+    "src/b.py": [
+      "def handler(request):",
+      "    return request"
+    ],
+    "tests/test_a.py": [
+      "def test_a():",
+      "    assert True is not False"
+    ],
+    "plan.md": [
+      "# Plan: rename handler argument",
+      "",
+      "- Update `src/a.py` and `src/b.py` call sites.",
+      "- Extend `tests/test_a.py` with the renamed argument.",
+      "",
+      "## Done Contract",
+      "- Inputs/outputs unchanged; only the parameter name changes.",
+      "- Verification: run the unit tests for the touched modules."
+    ]
+  }
+}

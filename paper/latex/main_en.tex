@@ -1,0 +1,209 @@
+% !TEX program = pdflatex
+% ACM TOSEM Single-Column Journal Manuscript (`acmsmall`)
+\documentclass[acmsmall,screen,nonacm]{acmart}
+
+% Toggle `\anonymoustrue` for double-blind conference review; `\anonymousfalse` for arXiv / camera-ready
+\newif\ifanonymous
+\anonymousfalse
+\ifanonymous
+  \hypersetup{pdfauthor={Anonymous Author(s)}}
+\else
+  \hypersetup{pdfauthor={Wenhui Jin and Wutong Sun}}
+\fi
+
+\settopmatter{printacmref=false,printccs=true,printfolios=true}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{enumitem}
+
+\graphicspath{{../figures/}{figures/}{./}}
+
+% Responsive wrapping table column types (pure tabularx layout)
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% Micro-typography, float packing & inline code line-breaking safety (zero Overfull \hbox)
+\emergencystretch=4.0em
+\setlength{\textfloatsep}{7pt plus 2pt minus 2pt}
+\setlength{\floatsep}{5pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{2pt}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.82}
+\setlist[itemize]{leftmargin=1.4em,itemsep=1pt,topsep=2pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.5em,itemsep=1pt,topsep=2pt,parsep=0pt}
+
+\DeclareRobustCommand{\code}[1]{\texorpdfstring{\ifmmode\text{\upshape\texttt{#1}}\else{\upshape\let\origus\_\renewcommand{\_}{\origus\allowbreak}\texttt{#1}}\fi}{#1}}
+\DeclareRobustCommand{\circlednum}[1]{\texorpdfstring{\raisebox{.4pt}{{\normalfont\fontfamily{cmr}\selectfont\textcircled{\raisebox{-.8pt}{\scriptsize\sffamily #1}}}}}{(#1)}}
+
+% Formal callout and qualitative evidence box environments (100% pure LaTeX, arXiv-safe)
+\definecolor{propborder}{HTML}{1B4F72}
+\definecolor{propbg}{HTML}{F4F8FB}
+\definecolor{stratumborder}{HTML}{1E8449}
+\definecolor{stratumbg}{HTML}{F4FBF7}
+\definecolor{schemborder}{HTML}{566573}
+\definecolor{schembg}{HTML}{F8F9F9}
+\definecolor{traceborder}{HTML}{7E5109}
+\definecolor{tracebg}{HTML}{FEF9E7}
+
+\newsavebox{\calloutboxbuf}
+\newenvironment{propbox}[1]{%
+  \par\vskip\smallskipamount\noindent
+  \setlength{\fboxsep}{4.5pt}\setlength{\fboxrule}{0.7pt}%
+  \begin{lrbox}{\calloutboxbuf}%
+    \begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}\small
+    \textbf{\textcolor{propborder}{#1.}}\ %
+}{%
+    \end{minipage}%
+  \end{lrbox}%
+  \fcolorbox{propborder}{propbg}{\usebox{\calloutboxbuf}}\par\vskip\smallskipamount
+}
+
+\newenvironment{stratumbox}[1]{%
+  \par\vskip\smallskipamount\noindent
+  \setlength{\fboxsep}{4.5pt}\setlength{\fboxrule}{0.65pt}%
+  \begin{lrbox}{\calloutboxbuf}%
+    \begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}\footnotesize
+    \textbf{\textcolor{stratumborder}{#1}}\par\vskip 1pt
+}{%
+    \end{minipage}%
+  \end{lrbox}%
+  \fcolorbox{stratumborder}{stratumbg}{\usebox{\calloutboxbuf}}\par\vskip\smallskipamount
+}
+
+\newenvironment{schematicbox}[1]{%
+  \par\vskip\smallskipamount\noindent
+  \setlength{\fboxsep}{4.5pt}\setlength{\fboxrule}{0.65pt}%
+  \begin{lrbox}{\calloutboxbuf}%
+    \begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}\footnotesize
+    \textbf{\textcolor{schemborder}{#1}}\par\vskip 1pt
+}{%
+    \end{minipage}%
+  \end{lrbox}%
+  \fcolorbox{schemborder}{schembg}{\usebox{\calloutboxbuf}}\par\vskip\smallskipamount
+}
+
+\newenvironment{tracebox}[1]{%
+  \par\vskip\smallskipamount\noindent
+  \setlength{\fboxsep}{4.5pt}\setlength{\fboxrule}{0.65pt}%
+  \begin{lrbox}{\calloutboxbuf}%
+    \begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}\footnotesize
+    \textbf{\textcolor{traceborder}{#1}}\par\vskip 1pt
+}{%
+    \end{minipage}%
+  \end{lrbox}%
+  \fcolorbox{traceborder}{tracebg}{\usebox{\calloutboxbuf}}\par\vskip\smallskipamount
+}
+
+\newenvironment{findinglead}[1]{%
+  \par\vskip\smallskipamount\noindent\textbf{#1:} %
+}{\par\vskip\smallskipamount}
+
+\begin{document}
+
+\title[The Verification--Stopping Asymmetry in Long-Horizon Coding Agents]{The Verification--Stopping Asymmetry in Long-Horizon Coding Agents: A Longitudinal Single-Practitioner Multi-Agent Field Study and Controlled Multi-Repository Agent Ablation}
+
+\ifanonymous
+  \author{Anonymous Author(s)}
+  \affiliation{%
+    \institution{Anonymous Institution}
+    \city{Anonymous}
+    \country{Anonymous}
+  }
+  \renewcommand{\shortauthors}{Anonymous Author(s)}
+\else
+  \author{Wenhui Jin}
+  \orcid{0000-0002-4647-6261}
+  \affiliation{%
+    \institution{Sectrend Information Technology Co., Ltd.}
+    \city{Shanghai}
+    \country{China}
+  }
+  \email{wenhui.jin@sectrend.com.cn}
+
+  \author{Wutong Sun}
+  \affiliation{%
+    \institution{Sectrend Information Technology Co., Ltd.}
+    \city{Shanghai}
+    \country{China}
+  }
+  \email{wutong.sun@sectrend.com.cn}
+
+  \authorsaddresses{Authors' addresses: Wenhui Jin, \href{mailto:wenhui.jin@sectrend.com.cn}{wenhui.jin@sectrend.com.cn}; Wutong Sun, \href{mailto:wutong.sun@sectrend.com.cn}{wutong.sun@sectrend.com.cn}; Sectrend Information Technology Co., Ltd., Shanghai, China.}
+  \renewcommand{\shortauthors}{Wenhui Jin and Wutong Sun}
+\fi
+
+\begin{abstract}
+Why do coding agents that saturate single-issue benchmarks drift over months of maintenance? We pair a single-practitioner study over 15 active months (18.44~GiB of \code{Cursor}, \code{Claude Code}, \code{Codex}, and \code{Antigravity} traces, $N=28$ projects) with 210 controlled multi-repository runs and examine this gap through the \emph{verification--stopping asymmetry}: harnesses return local execution errors automatically, yet stop once a model claims open-world completeness. In the field, 79.63\% of surviving code files remain uncommitted (92.96\% of LOC in two workspaces), and 3/16 tested projects contain 222 \code{read\_text()}/markup pseudo-assertions (98.20\% in two), co-edited in 54.05\% of fix commits across both Git repos. Oversight splits between marathon continuation/approval prompts (+16.94~pp, $q_{\text{BH}}=0.0122$) and 658 mostly clue-free challenges after completion claims, 39.21\% preceding file edits (65.83\% broken invariants in 120 LLM-coded rounds). Known-rule escape stays at 84\%--86\% under zero-hook prose rules, whereas an unsound hard gate led agents to rewrite 4/4 signature-migration tests into indirect calls that caught runtime mutations while evading AST checks. Seven stdlib skills and an outer-loop Merkle-bound gate (\code{SK-02, 04, 07}) reach 79.22\% sampled blocking precision (30/30 gated hard alerts verified: 24 sampled, 6 exact-threshold; 65.21\% volume-weighted across four skills) and 85.34\% non-overlapping TPs unmatched by \code{Ruff} (LLM-drafted labels, $\sim$10--30/699 two-author spot-checks). In 150 five-arm and 60 pre-specified $2\times 2$ compaction-crossed runs (\code{gemini-4-hydrogen-tiered-high}), models pass 93.3\%--100\% of hidden tests whenever constraints remain derivable from disk or summaries ($p_{\text{Holm}}=1.0$; $+16\%$--$17\%$ net uncached, $-8.6\%$ to $-15.1\%$ gross KV-inclusive median tokens vs.\ 3-turn self-review); multi-cycle loss of chat-only constraints remains the untested frontier.
+\end{abstract}
+
+\begin{CCSXML}
+<ccs2012>
+   <concept>
+       <concept_id>10011007.10011006.10011073</concept_id>
+       <concept_desc>Software and its engineering~Software maintenance tools</concept_desc>
+       <concept_significance>500</concept_significance>
+   </concept>
+   <concept>
+       <concept_id>10011007.10011074.10011099.10011102</concept_id>
+       <concept_desc>Software and its engineering~Empirical software validation</concept_desc>
+       <concept_significance>500</concept_significance>
+   </concept>
+   <concept>
+       <concept_id>10011007.10011074.10011134</concept_id>
+       <concept_desc>Software and its engineering~Collaboration in software development</concept_desc>
+       <concept_significance>300</concept_significance>
+   </concept>
+   <concept>
+       <concept_id>10010147.10010178.10010219.10010220</concept_id>
+       <concept_desc>Computing methodologies~Multi-agent systems</concept_desc>
+       <concept_significance>300</concept_significance>
+   </concept>
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Software and its engineering~Software maintenance tools}
+\ccsdesc[500]{Software and its engineering~Empirical software validation}
+\ccsdesc[300]{Software and its engineering~Collaboration in software development}
+\ccsdesc[300]{Computing methodologies~Multi-agent systems}
+
+\keywords{Agentic Software Engineering, Longitudinal Field Study, Controlled Ablation, Verification--Stopping Asymmetry, Sub-Commit Workspace Accumulation, Supervisory Fatigue, Socratic Interrogation Tax, Change-Detector Pseudo-Tests, Portable Hybrid Skills}
+
+\maketitle
+\ifanonymous
+  \hypersetup{pdfauthor={Anonymous Author(s)}}
+\else
+  \hypersetup{pdfauthor={Wenhui Jin and Wutong Sun}}
+\fi
+
+\input{sections_en/sec01_intro}
+\input{sections_en/sec02_corpus}
+\input{sections_en/sec03_methodology}
+\input{sections_en/sec04_rq1_failures}
+\input{sections_en/sec05_rq2_misuse}
+\input{sections_en/sec06_rq3_theory}
+\input{sections_en/sec07_rq4_skills}
+\input{sections_en/sec08_discussion}
+\input{sections_en/sec09_threats_related}
+\input{sections_en/sec10_conclusion}
+
+\appendix
+\setcounter{table}{0}
+\renewcommand{\thetable}{A\arabic{table}}
+\input{sections_en/sec11_appendix}
+
+\clearpage
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

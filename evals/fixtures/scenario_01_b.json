@@ -1,0 +1,26 @@
+{
+  "scenario_id": "scenario_01_b",
+  "skill_id": "SK-01",
+  "summary": "two-file refactor draft",
+  "invocation": {
+    "root": ".",
+    "input": [
+      "plan.md"
+    ]
+  },
+  "files": {
+    "src/retry.py": [
+      "TIMEOUT_SECONDS = 30"
+    ],
+    "plan.md": [
+      "# Plan: extract backoff policy",
+      "",
+      "- Update `src/retry.py` to delegate to the policy object.",
+      "- Create `src/backoff_policy.py` (new) holding the policy.",
+      "",
+      "Keep the existing 30s timeout (`src/retry.py:1`).",
+      "Backoff between retries: 2 attempts, exponential.",
+      "Pre-check: 0 occurrences of legacy_helper remain in the repo."
+    ]
+  }
+}

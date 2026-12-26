@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+title: "The Verification-Stopping Asymmetry in Long-Horizon Coding Agents: A Longitudinal Single-Practitioner Multi-Agent Field Study and Controlled Multi-Repository Agent Ablation"
+message: "If you use this dataset, portable skill suite, outer-loop closure gate, or evaluation harness, please cite our paper and replication package."
+type: software
+authors:
+  - family-names: Jin
+    given-names: Wenhui
+    orcid: "https://orcid.org/0000-0002-4647-6261"
+    affiliation: "Sectrend Information Technology Co., Ltd., Shanghai, China"
+  - family-names: Sun
+    given-names: Wutong
+    affiliation: "Sectrend Information Technology Co., Ltd., Shanghai, China"
+license:
+  - MIT
+  - CC-BY-4.0
+version: "1.0.0"
+date-released: "2026-12-23"
+url: "https://arxiv.org/abs/2612.31933"
+preferred-citation:
+  type: article
+  title: "The Verification-Stopping Asymmetry in Long-Horizon Coding Agents: A Longitudinal Single-Practitioner Multi-Agent Field Study and Controlled Multi-Repository Agent Ablation"
+  authors:
+    - family-names: Jin
+      given-names: Wenhui
+      orcid: "https://orcid.org/0000-0002-4647-6261"
+      affiliation: "Sectrend Information Technology Co., Ltd., Shanghai, China"
+    - family-names: Sun
+      given-names: Wutong
+      affiliation: "Sectrend Information Technology Co., Ltd., Shanghai, China"
+  journal: "arXiv preprint arXiv:2612.31933"
+  year: 2026
+  url: "https://arxiv.org/abs/2612.31933"
+keywords:
+  - agentic software engineering
+  - coding agents
+  - longitudinal field study
+  - controlled ablation
+  - verification-stopping asymmetry
+  - change-detector pseudo-tests
+  - context compaction
+  - portable hybrid skills
+abstract: >-
+  Replication package, de-inflated empirical ledgers, 32 redacted case dossiers,
+  four LLM-drafted coding ledgers with an n=180 blind two-author IRR calibration kit,
+  seven zero-dependency Python stdlib skills (SK-01..SK-07), an outer-loop Merkle-bound
+  closure orchestrator (enforce_closure_gate.py), and a 210-cell multi-repository
+  controlled evaluation suite accompanying the study "The Verification-Stopping Asymmetry
+  in Long-Horizon Coding Agents".

@@ -1,0 +1,1042 @@
+{
+  "schema_version": "1.2",
+  "generated_by": "pipeline/mine_claude_cursor.py",
+  "sampled_at_utc": "2026-12-09T05:41:49Z",
+  "temporal_span_deconfounding": {
+    "earliest_conversation_date": "2025-09-13",
+    "earliest_config_file_mtime": "2025-01-28",
+    "snapshot_end_date_utc": "2026-12-09",
+    "active_dialogue_span_utc": [
+      "2025-09-13",
+      "2026-12-09"
+    ],
+    "active_dialogue_days": 452,
+    "active_dialogue_months": 15,
+    "config_mtime_span_utc": [
+      "2025-01-28",
+      "2026-12-09"
+    ],
+    "config_mtime_calendar_months": 24,
+    "pre_dialogue_blank_days": 228,
+    "pre_dialogue_blank_months": 7.5,
+    "cursor_conversation_span_utc": [
+      "2025-09-13",
+      "2026-11-30"
+    ],
+    "claude_conversation_span_utc": [
+      "2026-08-03",
+      "2026-12-09"
+    ]
+  },
+  "method": {
+    "claude_code": "Full stream of every root and non-root (disjoint 3-way origin: root vs task_subagent vs workflow_dag) .jsonl transcript excluding Meta-G04 self-study traces; tool_use/tool_result and compact_boundary events joined and de-duplicated by UUID across resumed files; Turn-1 opening task prompts separated from post-Turn-1 correction and re-review ratios.",
+    "correction_lexicon": "De-confounded bilingual (zh/en) regex lexicon v2 excluding Chinese disjunctive '还是...？' neutral questions and domain nouns (categories: repeat_failure, verification_challenge, scope_violation, delegation_pushback, direct_rejection, pasted_error_dump). Advisory signal, not ground truth.",
+    "tool_error_taxonomy": "Calibrated ordered regex over is_error tool_result text separating shell quote collapse from inner Python SyntaxError/tracebacks, parameter 'timeout=' stack frames, and non-filesystem 'not found' assertions: user_rejected_tool, hook_blocked, exit_127_command_not_found, inline_quote_syntax_error, permission_eperm, edit_string_mismatch, stale_or_unread_file, timeout, file_not_found, python_traceback, nonzero_exit_other, other.",
+    "cursor": "SQLite stores opened read-only (mode=ro) with frozen UTC snapshot cutoffs enforced across all 5 Cursor sub-miners and clone trees; non-completed tool calls disaggregated into error_only, user cancelled, and orphaned loading; acceptance disaggregated across explicit popup decisions, effective incl-cancelled decisions, and codeBlockPartialInlineDiffFates; scored_commits reported both unweighted per-commit mean and line-weighted share disclosing unattributed lines.",
+    "folder_clones": "sha1 content snapshots of code-like files (<=2 MB, pre-cutoff) in every sibling Clone-C01..C11 folder; consecutive-version diff.",
+    "cross_host_accounting_notes": "Active parsed Agent dialogue spans 15 months (2025-09-13..2026-12-09), whereas 2025-01-28 is a static $HOME/.cursor config file mtime (7.5 blank pre-dialogue months within the 24-month calendar mtime window). For cross-host storage comparison, Codex's 5,915.71 MB session footprint comprises 3,746.28 MB of .jsonl.zst archives plus 2,169.43 MB across 63 uncompressed .jsonl rollout files (not SQLite index overhead)."
+  },
+  "claude_code": {
+    "source_status": "readable",
+    "excluded_study_self_meta_g04_files": 0,
+    "files_total_jsonl_json_md": 5104,
+    "files_by_ext": {
+      ".json": 2303,
+      ".jsonl": 2572,
+      ".md": 229
+    },
+    "total_mb": 3252.52,
+    "project_dirs": 11,
+    "root_session_files": 269,
+    "subagent_transcript_files": 2303,
+    "subagent_to_root_ratio": 8.5613,
+    "interactive_task_subagent_files": 1188,
+    "interactive_task_to_root_ratio": 4.4164,
+    "workflow_engine_transcript_files": 1115,
+    "non_root_transcript_breakdown": {
+      "non_root_transcript_files_total": 2303,
+      "interactive_task_subagent_files": 1188,
+      "interactive_task_to_root_ratio": 4.4164,
+      "task_subagent_fanout_per_root": {
+        "roots_total": 269,
+        "roots_spawning_zero": 241,
+        "roots_spawning_zero_pct": 89.6,
+        "median": 0,
+        "p75": 0,
+        "p90": 1,
+        "max": 488,
+        "top10_roots_subagents": 1129,
+        "top10_roots_share_pct": 95.0
+      },
+      "workflow_engine_files_total": 1115,
+      "workflow_controller_files": 113,
+      "workflow_step_node_files": 1002,
+      "workflow_parent_sessions": 19
+    },
+    "distinct_root_session_ids": 269,
+    "events_parsed": 765202,
+    "malformed_lines": 0,
+    "blocked_files": 0,
+    "time_span_utc": [
+      "2026-08-03",
+      "2026-12-09"
+    ],
+    "human_user_turns": 3536,
+    "human_turn1_opening_prompts": 63,
+    "human_user_turns_post_t1": 3473,
+    "human_correction_turns_post_t1": 15,
+    "human_correction_ratio_post_t1": 0.0043,
+    "re_review_demand_turns_post_t1": 531,
+    "re_review_demand_ratio_post_t1": 0.1529,
+    "human_turns_by_entrypoint": {
+      "claude-vscode": 2979,
+      "claude-desktop": 478,
+      "claude-desktop-3p": 79
+    },
+    "excluded_sdk_automation_prompts": 0,
+    "excluded_templated_batch_prompts": 205,
+    "tool_calls_total": 126077,
+    "tool_calls_by_name_top15": {
+      "Bash": 94615,
+      "Read": 14027,
+      "Edit": 8011,
+      "Write": 3627,
+      "Agent": 1180,
+      "StructuredOutput": 1055,
+      "SendMessage": 1034,
+      "ToolSearch": 428,
+      "WebFetch": 372,
+      "ListAgents": 243,
+      "TaskStop": 239,
+      "AskUserQuestion": 180,
+      "Monitor": 176,
+      "WebSearch": 176,
+      "Skill": 162
+    },
+    "tool_results_total": 126063,
+    "tool_errors_total": 4110,
+    "tool_error_rate": 0.0326,
+    "tool_errors_by_tool_top10": {
+      "Bash": 3438,
+      "WebFetch": 159,
+      "Read": 121,
+      "WebSearch": 119,
+      "StructuredOutput": 103,
+      "Edit": 98,
+      "TaskStop": 11,
+      "Workflow": 10,
+      "Write": 8,
+      "Agent": 7
+    },
+    "tool_error_rate_by_tool": {
+      "Bash": 0.0363,
+      "Read": 0.0086,
+      "Edit": 0.0122,
+      "Write": 0.0022,
+      "Agent": 0.0059,
+      "StructuredOutput": 0.0976,
+      "SendMessage": 0.0,
+      "ToolSearch": 0.0
+    },
+    "tool_errors_by_category": {
+      "nonzero_exit_other": 1367,
+      "python_traceback": 1009,
+      "other": 812,
+      "file_not_found": 573,
+      "timeout": 112,
+      "edit_string_mismatch": 79,
+      "inline_quote_syntax_error": 75,
+      "exit_127_command_not_found": 33,
+      "user_rejected_tool": 18,
+      "stale_or_unread_file": 14,
+      "permission_eperm": 14,
+      "hook_blocked": 4
+    },
+    "bash_inline_python_c": {
+      "calls": 7023,
+      "errors": 357,
+      "error_rate": 0.0508
+    },
+    "bash_heredoc": {
+      "calls": 19784,
+      "errors": 1009,
+      "error_rate": 0.051
+    },
+    "bash_invocation_error_decomposition": {
+      "inline_python_c": {
+        "calls": 7023,
+        "errors": 357,
+        "error_rate": 0.0508,
+        "quote_syntax_errors": 20,
+        "quote_syntax_error_rate": 0.0028,
+        "inner_runtime_or_exit_errors": 337,
+        "inner_runtime_error_rate": 0.048
+      },
+      "heredoc": {
+        "calls": 19784,
+        "errors": 1009,
+        "error_rate": 0.051,
+        "quote_syntax_errors": 14,
+        "quote_syntax_error_rate": 0.0007,
+        "inner_runtime_or_exit_errors": 995,
+        "inner_runtime_error_rate": 0.0503
+      }
+    },
+    "bash_overall_error_rate": 0.0363,
+    "tool_error_rate_by_origin_3way": {
+      "root": {
+        "calls": 60705,
+        "results": 60703,
+        "errors": 1638,
+        "error_rate": 0.027
+      },
+      "task_subagent": {
+        "calls": 33940,
+        "results": 33940,
+        "errors": 1323,
+        "error_rate": 0.039
+      },
+      "workflow_dag": {
+        "calls": 31432,
+        "results": 31417,
+        "errors": 1149,
+        "error_rate": 0.0366
+      }
+    },
+    "tool_error_rate_by_origin": {
+      "root": {
+        "results": 60703,
+        "errors": 1638,
+        "error_rate": 0.027
+      },
+      "task_subagent": {
+        "results": 33940,
+        "errors": 1323,
+        "error_rate": 0.039
+      },
+      "workflow_dag": {
+        "results": 31417,
+        "errors": 1149,
+        "error_rate": 0.0366
+      },
+      "subagent": {
+        "results": 33940,
+        "errors": 1323,
+        "error_rate": 0.039,
+        "alias_for": "task_subagent"
+      }
+    },
+    "legacy_combined_non_root_tool_error_rate": {
+      "results": 65357,
+      "errors": 2472,
+      "error_rate": 0.0378,
+      "vs_root_elevation_pct": 40.0
+    },
+    "tool_error_rate_stratified_by_tool_mix": {
+      "root": {
+        "total_results": 60703,
+        "total_errors": 1638,
+        "total_error_rate": 0.027,
+        "bash_only": {
+          "results": 41961,
+          "errors": 1296,
+          "error_rate": 0.0309,
+          "share_of_origin_results": 0.6913,
+          "rg_grep_exit1_errors": 195,
+          "rg_grep_bare_zero_match_exit1": 9,
+          "error_rate_excl_rg_grep_exit1": 0.0262
+        },
+        "non_bash_all": {
+          "results": 18742,
+          "errors": 342,
+          "error_rate": 0.0182,
+          "share_of_origin_results": 0.3087
+        },
+        "read_edit_grep": {
+          "results": 12603,
+          "errors": 183,
+          "error_rate": 0.0145,
+          "share_of_origin_results": 0.2076
+        },
+        "sibling_or_parallel_cancelled_errors": 6,
+        "total_error_rate_excl_rg_exit1_and_sibling_cancel": 0.0237
+      },
+      "task_subagent": {
+        "total_results": 33940,
+        "total_errors": 1323,
+        "total_error_rate": 0.039,
+        "bash_only": {
+          "results": 28179,
+          "errors": 1159,
+          "error_rate": 0.0411,
+          "share_of_origin_results": 0.8303,
+          "rg_grep_exit1_errors": 125,
+          "rg_grep_bare_zero_match_exit1": 20,
+          "error_rate_excl_rg_grep_exit1": 0.0367
+        },
+        "non_bash_all": {
+          "results": 5761,
+          "errors": 164,
+          "error_rate": 0.0285,
+          "share_of_origin_results": 0.1697
+        },
+        "read_edit_grep": {
+          "results": 4603,
+          "errors": 28,
+          "error_rate": 0.0061,
+          "share_of_origin_results": 0.1356
+        },
+        "sibling_or_parallel_cancelled_errors": 0,
+        "total_error_rate_excl_rg_exit1_and_sibling_cancel": 0.0353
+      },
+      "workflow_dag": {
+        "total_results": 31417,
+        "total_errors": 1149,
+        "total_error_rate": 0.0366,
+        "bash_only": {
+          "results": 24464,
+          "errors": 983,
+          "error_rate": 0.0402,
+          "share_of_origin_results": 0.7787,
+          "rg_grep_exit1_errors": 310,
+          "rg_grep_bare_zero_match_exit1": 3,
+          "error_rate_excl_rg_grep_exit1": 0.0275
+        },
+        "non_bash_all": {
+          "results": 6953,
+          "errors": 166,
+          "error_rate": 0.0239,
+          "share_of_origin_results": 0.2213
+        },
+        "read_edit_grep": {
+          "results": 4830,
+          "errors": 8,
+          "error_rate": 0.0017,
+          "share_of_origin_results": 0.1537
+        },
+        "sibling_or_parallel_cancelled_errors": 0,
+        "total_error_rate_excl_rg_exit1_and_sibling_cancel": 0.0267
+      }
+    },
+    "task_subagent_vs_root_error_elevation_pct": 44.4,
+    "workflow_dag_vs_root_error_elevation_pct": 35.6,
+    "subagent_vs_root_error_elevation_pct": 44.4,
+    "tool_calls_by_origin": {
+      "root": 60705,
+      "task_subagent": 33940,
+      "workflow_dag": 31432
+    },
+    "compaction": {
+      "compact_boundaries_root": 777,
+      "compact_boundaries_root_auto": 771,
+      "compact_boundaries_root_manual": 6,
+      "compact_boundaries_root_unknown_trigger": 0,
+      "slash_compact_commands_in_root_transcripts": 6,
+      "compact_boundaries_task_subagent": 0,
+      "compact_boundaries_workflow_dag": 0,
+      "compact_boundaries_subagent": 0,
+      "root_sessions_with_compaction": 18,
+      "root_sessions_with_compaction_ratio": 0.0669,
+      "max_compactions_single_session": 315,
+      "sessions_with_ge_5_compactions": 10
+    },
+    "api_errors": 637,
+    "user_interrupts": 60,
+    "stop_hook_summaries": 6037,
+    "human_corrections": {
+      "post_t1_human_turns": 3473,
+      "human_correction_turns_post_t1": 15,
+      "correction_ratio_post_t1": 0.0043,
+      "by_category_post_t1": {
+        "direct_rejection": 12,
+        "scope_violation": 2,
+        "repeat_failure": 1
+      },
+      "turn1_opening_turns_excluded": 63,
+      "turn1_opening_correction_hits_excluded": 0,
+      "post_compaction_window_turns_post_t1": 1053,
+      "post_compaction_correction_ratio_post_t1": 0.0038,
+      "baseline_correction_ratio_outside_window_post_t1": 0.0045,
+      "turns_with_correction_signal": 15,
+      "correction_ratio": 0.0042,
+      "by_category": {
+        "direct_rejection": 12,
+        "scope_violation": 2,
+        "repeat_failure": 1
+      },
+      "post_compaction_window_turns": 1053,
+      "post_compaction_correction_ratio": 0.0038,
+      "baseline_correction_ratio_outside_window": 0.0044,
+      "window_definition": "first 3 human turns after each compact_boundary in a root session"
+    },
+    "human_steering": {
+      "post_t1_human_turns": 3473,
+      "turn1_opening_turns_excluded": 63,
+      "re_review_demand_turns_post_t1": 531,
+      "re_review_demand_ratio_post_t1": 0.1529,
+      "turn1_re_review_opening_prompt_hits_excluded": 1,
+      "by_category_post_t1": {
+        "re_review_demand": 531,
+        "bare_continue": 318,
+        "progress_query": 302,
+        "delegation_request": 7,
+        "lesson_capture": 5
+      },
+      "ratio_by_category_post_t1": {
+        "re_review_demand": 0.1529,
+        "bare_continue": 0.0916,
+        "progress_query": 0.087,
+        "delegation_request": 0.002,
+        "lesson_capture": 0.0014
+      },
+      "post_compaction_ratio_by_category_post_t1": {
+        "re_review_demand": 0.1519,
+        "bare_continue": 0.1415,
+        "progress_query": 0.1016,
+        "delegation_request": 0.0028,
+        "lesson_capture": 0.0038
+      },
+      "baseline_ratio_outside_window_by_category_post_t1": {
+        "re_review_demand": 0.1533,
+        "bare_continue": 0.0698,
+        "progress_query": 0.0806,
+        "delegation_request": 0.0017,
+        "lesson_capture": 0.0004
+      },
+      "by_category": {
+        "re_review_demand": 532,
+        "bare_continue": 318,
+        "progress_query": 302,
+        "delegation_request": 7,
+        "lesson_capture": 5
+      },
+      "ratio_by_category": {
+        "re_review_demand": 0.1505,
+        "bare_continue": 0.0899,
+        "progress_query": 0.0854,
+        "delegation_request": 0.002,
+        "lesson_capture": 0.0014
+      },
+      "post_compaction_ratio_by_category": {
+        "re_review_demand": 0.1519,
+        "bare_continue": 0.1415,
+        "progress_query": 0.1016,
+        "delegation_request": 0.0028,
+        "lesson_capture": 0.0038
+      },
+      "baseline_ratio_outside_window_by_category": {
+        "re_review_demand": 0.1498,
+        "bare_continue": 0.0681,
+        "progress_query": 0.0785,
+        "delegation_request": 0.0016,
+        "lesson_capture": 0.0004
+      }
+    },
+    "history": {
+      "status": "readable",
+      "excluded_study_self_meta_g04_rows": 0,
+      "prompt_rows": 1714,
+      "distinct_sessions": 69,
+      "distinct_projects": 24,
+      "slash_commands_top10": {
+        "/resume": 21,
+        "/plugins": 18,
+        "/model": 10,
+        "/exit": 7,
+        "/usage": 6,
+        "/clear": 4,
+        "/plugin": 3,
+        "/skills": 3,
+        "/login": 3,
+        "/reload-plugins": 2
+      },
+      "non_slash_prompts": 1627,
+      "prompts_with_pasted_content": 24,
+      "correction_prompts": 21,
+      "correction_ratio": 0.0129,
+      "correction_by_category": {
+        "direct_rejection": 16,
+        "repeat_failure": 3,
+        "delegation_pushback": 2
+      },
+      "steering_by_category": {
+        "bare_continue": 132,
+        "re_review_demand": 29,
+        "progress_query": 17,
+        "delegation_request": 3
+      }
+    }
+  },
+  "meta_g01_ledger": {
+    "source_status": "readable",
+    "ledger_rows": 746,
+    "ledger_kb": 446.7,
+    "ledger_time_span": [
+      "2026-09-05",
+      "2026-12-09"
+    ],
+    "events_by_month": {
+      "2026-09": 239,
+      "2026-10": 109,
+      "2026-11": 340,
+      "2026-12": 58
+    },
+    "events_by_kind": {
+      "recur": 390,
+      "new": 126,
+      "fact": 95,
+      "near-miss": 84,
+      "verify": 21,
+      "review": 16,
+      "mechanize": 14
+    },
+    "events_by_trigger": {
+      "self-reversal": 276,
+      "post-hoc": 224,
+      "checkpoint": 90,
+      "user-correction": 79,
+      "review": 77
+    },
+    "distinct_projects": 30,
+    "rule_files": 126,
+    "rules_by_status": {
+      "draft": 111,
+      "mechanized": 14,
+      "verified": 1
+    },
+    "rules_by_severity": {
+      "mid": 85,
+      "high": 37,
+      "low": 4
+    },
+    "rules_by_gate": {
+      "conclusion": 53,
+      "sampling": 1,
+      "code-claim": 12,
+      "negative": 10,
+      "count": 24,
+      "change": 45,
+      "deliver": 31,
+      "record": 5
+    },
+    "events_by_gate": {
+      "conclusion": 251,
+      "sampling": 7,
+      "code-claim": 92,
+      "negative": 94,
+      "count": 149,
+      "change": 174,
+      "deliver": 207,
+      "record": 17
+    },
+    "events_unmapped_to_rule": 111,
+    "user_correction_events_by_gate": {
+      "conclusion": 36,
+      "deliver": 23,
+      "change": 16,
+      "unmapped": 10,
+      "count": 8,
+      "negative": 5,
+      "code-claim": 4
+    },
+    "recur_events": 390,
+    "recur_share_of_events": 0.5228,
+    "rules_with_recurrence": 73,
+    "rules_recur_ge_2": 51,
+    "rules_recur_ge_2_share_of_rules": 0.4048,
+    "mechanization_candidates_recur_ge_3_not_mechanized": 23,
+    "top_recurring_rules": {
+      "R004": 30,
+      "R032": 27,
+      "R003": 26,
+      "R030": 25,
+      "R001": 25,
+      "R076": 21,
+      "R021": 18,
+      "R022": 16,
+      "R006": 14,
+      "R026": 11
+    },
+    "high_severity_rules": 37,
+    "high_severity_promoted_verified_or_mechanized": 7,
+    "draft_vs_promoted": {
+      "draft": 111,
+      "verified": 1,
+      "mechanized": 14,
+      "retired": 0
+    },
+    "compliance_ceiling_evidence": {
+      "startup_notice_generated_but_unsent": true,
+      "pure_skill_decision_report_present": true,
+      "report_files": 24
+    }
+  },
+  "cursor": {
+    "snapshot_cutoffs_applied_utc": {
+      "dot_cursor": "2026-12-09T05:41:49Z",
+      "global_state": "2026-12-09T05:41:49Z",
+      "workspace_storage": "2026-12-09T05:41:49Z"
+    },
+    "dot_cursor": {
+      "status": "readable",
+      "excluded_study_self_meta_g04_transcripts": 0,
+      "plan_files": 7,
+      "agent_transcript_files": 151,
+      "agent_transcript_projects": 41,
+      "transcript_user_queries": 653,
+      "transcript_assistant_messages": 2294,
+      "transcript_correction_turns": 4,
+      "transcript_correction_ratio": 0.0061,
+      "transcript_correction_by_category": {
+        "direct_rejection": 3,
+        "repeat_failure": 1
+      },
+      "earliest_config_file_mtime": "2025-01-28",
+      "agent_transcript_span_utc": [
+        "2026-03-08",
+        "2026-06-02"
+      ]
+    },
+    "global_state": {
+      "status": "readable",
+      "kv_key_prefixes_top12": {
+        "bubbleId": 35975,
+        "agentKv": 31452,
+        "checkpointId": 2058,
+        "codeBlockPartialInlineDiffFates": 1590,
+        "composerData": 1424,
+        "codeBlockDiff": 954,
+        "messageRequestContext": 530,
+        "inlineDiff": 8,
+        "composerTranscriptHeightTail": 8,
+        "None": 5,
+        "ofsContent": 3,
+        "slashMenuItems/v7/local.glass.empty-window": 1
+      },
+      "bubbles": {
+        "user": 1186,
+        "assistant": 34716
+      },
+      "bubble_created_span_utc": [
+        "2025-11-04",
+        "2026-06-02"
+      ],
+      "tool_calls_total": 20237,
+      "tool_calls_by_name_top12": {
+        "read_file_v2": 5149,
+        "edit_file_v2": 3750,
+        "run_terminal_command_v2": 3658,
+        "todo_write": 1286,
+        "glob_file_search": 826,
+        "web_search": 808,
+        "run_terminal_cmd": 753,
+        "read_file": 741,
+        "ripgrep_raw_search": 687,
+        "web_fetch": 579,
+        "write": 555,
+        "search_replace": 415
+      },
+      "tool_status": {
+        "completed": 19557,
+        "error": 345,
+        "cancelled": 227,
+        "loading": 108
+      },
+      "tool_error_only_count": 345,
+      "tool_error_only_rate": 0.017,
+      "tool_cancelled_count": 227,
+      "tool_cancelled_rate": 0.0112,
+      "tool_orphaned_loading_count": 108,
+      "tool_loading_abandoned_rate": 0.0053,
+      "tool_non_completed_count": 680,
+      "tool_non_completed_total_rate": 0.0336,
+      "tool_non_completed_rate": 0.0336,
+      "tool_non_completed_rate_excl_loading": 0.0283,
+      "tool_non_completed_by_name_top8": {
+        "web_fetch": 185,
+        "run_terminal_command_v2": 117,
+        "edit_file_v2": 89,
+        "read_file_v2": 69,
+        "write": 40,
+        "search_replace": 30,
+        "web_search": 30,
+        "task_v2": 29
+      },
+      "tool_user_decisions": {
+        "accepted": 1734,
+        "rejected": 20
+      },
+      "explicit_popup_prompted_calls": 1754,
+      "explicit_popup_prompted_share": 0.0867,
+      "explicit_popup_accept_rate": 0.9886,
+      "explicit_popup_reject_rate": 0.0114,
+      "effective_decision_denominator_incl_cancelled": 1981,
+      "effective_decision_accept_rate_incl_cancelled": 0.8753,
+      "effective_decision_non_accept_rate_incl_cancelled": 0.1247,
+      "codeBlockPartialInlineDiffFates": {
+        "records_total": 1590,
+        "records_by_outcome": {
+          "all_accepted": 1565,
+          "all_rejected": 21,
+          "mixed_partial": 4,
+          "empty": 0
+        },
+        "records_with_any_rejection": 25,
+        "record_full_accept_rate": 0.9843,
+        "hunks_total": 3636,
+        "hunks_by_fate": {
+          "accepted": 3592,
+          "rejected": 44
+        },
+        "hunk_accept_rate": 0.9879,
+        "hunk_reject_rate": 0.0121,
+        "added_lines_by_fate": {
+          "accepted": 138995,
+          "rejected": 691
+        },
+        "removed_lines_by_fate": {
+          "accepted": 7314,
+          "rejected": 105
+        }
+      },
+      "user_bubbles_with_text": 1175,
+      "user_correction_turns": 13,
+      "user_correction_ratio": 0.0111,
+      "user_correction_by_category": {
+        "direct_rejection": 8,
+        "pasted_error_dump": 3,
+        "repeat_failure": 2
+      },
+      "user_steering_by_category": {
+        "bare_continue": 45,
+        "re_review_demand": 4
+      },
+      "composers": {
+        "total": 1420,
+        "non_empty": 280,
+        "by_unified_mode": {
+          "agent": 751,
+          "chat": 669
+        },
+        "median_bubbles_per_non_empty_composer": 27,
+        "max_bubbles_single_composer": 885,
+        "created_span_utc": [
+          "2025-09-13",
+          "2026-11-28"
+        ]
+      },
+      "composer_headers": {
+        "total": 158,
+        "subagent": 0,
+        "archived": 0,
+        "lines_added": 14076,
+        "lines_removed": 54
+      },
+      "earliest_conversation_date": "2025-09-13",
+      "latest_conversation_date": "2026-11-28"
+    },
+    "conversation_search": {
+      "status": "readable",
+      "conversations": 1427,
+      "by_source": {
+        "local": 1412,
+        "cloud-cache": 15
+      },
+      "archived": 0,
+      "updated_span_utc": [
+        "2025-09-13",
+        "2026-11-30"
+      ]
+    },
+    "ai_code_tracking": {
+      "status": "readable",
+      "scored_commits": 57,
+      "commits_with_v2_ai_percentage": 35,
+      "commits_without_v2_ai_percentage": 22,
+      "lines_added": 58752,
+      "lines_deleted": 6408,
+      "composer_lines_added": 13713,
+      "tab_lines_added": 5,
+      "ai_lines_added_total": 13718,
+      "human_lines_added": 3880,
+      "attributed_lines_added": 17598,
+      "unattributed_lines_added": 41154,
+      "blank_lines_added": 8621,
+      "unattributed_non_blank_lines_added": 32533,
+      "composer_share_of_added": 0.2334,
+      "tab_share_of_added": 0.0001,
+      "line_weighted_ai_share_of_added": 0.2335,
+      "line_weighted_ai_share_pct": 23.35,
+      "human_share_of_added": 0.066,
+      "attributed_share_of_added": 0.2995,
+      "unattributed_share_of_added": 0.7005,
+      "unattributed_share_pct": 70.05,
+      "line_weighted_ai_share_of_attributed": 0.7795,
+      "unweighted_commit_mean_v2_ai_percentage": 80.49,
+      "mean_v2_ai_percentage": 80.49
+    },
+    "workspace_storage": {
+      "status": "readable",
+      "excluded_study_self_meta_g04_workspaces": 0,
+      "workspace_dirs": 229,
+      "state_vscdb_files": 229,
+      "folder_kinds": {
+        "local_folder": 156,
+        "remote_other": 60,
+        "background_composer": 9,
+        "no_folder_or_multi_root": 4
+      },
+      "workspaces_with_composers": 196,
+      "composers_listed_in_workspaces": 1040,
+      "clone_c_workspaces": {
+        "Clone-C01": 1,
+        "Clone-C02": 1,
+        "Clone-C03": 1,
+        "Clone-C04": 1,
+        "Clone-C04_draft1": 1,
+        "Clone-C04_draft2": 1,
+        "Clone-C05": 1,
+        "Clone-C06": 1,
+        "Clone-C07": 1,
+        "Clone-C08": 1,
+        "Clone-C09": 1,
+        "Clone-C10": 1,
+        "Clone-C11": 1
+      }
+    },
+    "earliest_conversation_date": "2025-09-13",
+    "latest_conversation_date": "2026-11-30",
+    "earliest_config_file_mtime": "2025-01-28",
+    "temporal_span_audit": {
+      "earliest_conversation_date": "2025-09-13",
+      "earliest_config_file_mtime": "2025-01-28",
+      "snapshot_end_date_utc": "2026-12-09",
+      "active_dialogue_span_utc": [
+        "2025-09-13",
+        "2026-12-09"
+      ],
+      "active_dialogue_days": 452,
+      "active_dialogue_months": 15,
+      "config_mtime_span_utc": [
+        "2025-01-28",
+        "2026-12-09"
+      ],
+      "config_mtime_calendar_months": 24,
+      "pre_dialogue_blank_days": 228,
+      "pre_dialogue_blank_months": 7.5,
+      "cursor_conversation_span_utc": [
+        "2025-09-13",
+        "2026-11-30"
+      ],
+      "claude_conversation_span_utc": [
+        "2026-08-03",
+        "2026-12-09"
+      ]
+    }
+  },
+  "folder_clones": {
+    "status": "readable",
+    "clone_folders": 11,
+    "clone_archives": 1,
+    "folders_with_git": 4,
+    "folders_without_git": 7,
+    "per_version": [
+      {
+        "folder": "Clone-C01",
+        "code_files": 5,
+        "loc": 282,
+        "has_git": true,
+        "git_commits": 1
+      },
+      {
+        "folder": "Clone-C02",
+        "code_files": 16,
+        "loc": 1232,
+        "has_git": true,
+        "git_commits": 1
+      },
+      {
+        "folder": "Clone-C03",
+        "code_files": 16,
+        "loc": 1201,
+        "has_git": true,
+        "git_commits": 1
+      },
+      {
+        "folder": "Clone-C04",
+        "code_files": 8,
+        "loc": 482,
+        "has_git": false,
+        "git_commits": null
+      },
+      {
+        "folder": "Clone-C05",
+        "code_files": 4,
+        "loc": 245,
+        "has_git": true,
+        "git_commits": 1
+      },
+      {
+        "folder": "Clone-C06",
+        "code_files": 13,
+        "loc": 793,
+        "has_git": false,
+        "git_commits": null
+      },
+      {
+        "folder": "Clone-C07",
+        "code_files": 10,
+        "loc": 379,
+        "has_git": false,
+        "git_commits": null
+      },
+      {
+        "folder": "Clone-C08",
+        "code_files": 11,
+        "loc": 396,
+        "has_git": false,
+        "git_commits": null
+      },
+      {
+        "folder": "Clone-C09",
+        "code_files": 12,
+        "loc": 420,
+        "has_git": false,
+        "git_commits": null
+      },
+      {
+        "folder": "Clone-C10",
+        "code_files": 12,
+        "loc": 420,
+        "has_git": false,
+        "git_commits": null
+      },
+      {
+        "folder": "Clone-C11",
+        "code_files": 4,
+        "loc": 245,
+        "has_git": false,
+        "git_commits": null
+      }
+    ],
+    "consecutive_transitions": [
+      {
+        "from": "Clone-C01",
+        "to": "Clone-C02",
+        "added_files": 11,
+        "removed_files": 0,
+        "shared_paths": 5,
+        "identical_files": 5,
+        "modified_files": 0,
+        "path_jaccard": 0.3125,
+        "loc_carried_over_verbatim_share": 0.2289
+      },
+      {
+        "from": "Clone-C02",
+        "to": "Clone-C03",
+        "added_files": 0,
+        "removed_files": 0,
+        "shared_paths": 16,
+        "identical_files": 12,
+        "modified_files": 4,
+        "path_jaccard": 1.0,
+        "loc_carried_over_verbatim_share": 0.6411
+      },
+      {
+        "from": "Clone-C03",
+        "to": "Clone-C04",
+        "added_files": 0,
+        "removed_files": 8,
+        "shared_paths": 8,
+        "identical_files": 4,
+        "modified_files": 4,
+        "path_jaccard": 0.5,
+        "loc_carried_over_verbatim_share": 0.4834
+      },
+      {
+        "from": "Clone-C04",
+        "to": "Clone-C05",
+        "added_files": 0,
+        "removed_files": 4,
+        "shared_paths": 4,
+        "identical_files": 1,
+        "modified_files": 3,
+        "path_jaccard": 0.5,
+        "loc_carried_over_verbatim_share": 0.0245
+      },
+      {
+        "from": "Clone-C05",
+        "to": "Clone-C06",
+        "added_files": 9,
+        "removed_files": 0,
+        "shared_paths": 4,
+        "identical_files": 4,
+        "modified_files": 0,
+        "path_jaccard": 0.3077,
+        "loc_carried_over_verbatim_share": 0.309
+      },
+      {
+        "from": "Clone-C06",
+        "to": "Clone-C07",
+        "added_files": 0,
+        "removed_files": 3,
+        "shared_paths": 10,
+        "identical_files": 3,
+        "modified_files": 7,
+        "path_jaccard": 0.7692,
+        "loc_carried_over_verbatim_share": 0.1794
+      },
+      {
+        "from": "Clone-C07",
+        "to": "Clone-C08",
+        "added_files": 1,
+        "removed_files": 0,
+        "shared_paths": 10,
+        "identical_files": 5,
+        "modified_files": 5,
+        "path_jaccard": 0.9091,
+        "loc_carried_over_verbatim_share": 0.1616
+      },
+      {
+        "from": "Clone-C08",
+        "to": "Clone-C09",
+        "added_files": 1,
+        "removed_files": 0,
+        "shared_paths": 11,
+        "identical_files": 10,
+        "modified_files": 1,
+        "path_jaccard": 0.9167,
+        "loc_carried_over_verbatim_share": 0.8524
+      },
+      {
+        "from": "Clone-C09",
+        "to": "Clone-C10",
+        "added_files": 0,
+        "removed_files": 0,
+        "shared_paths": 12,
+        "identical_files": 12,
+        "modified_files": 0,
+        "path_jaccard": 1.0,
+        "loc_carried_over_verbatim_share": 1.0
+      },
+      {
+        "from": "Clone-C10",
+        "to": "Clone-C11",
+        "added_files": 0,
+        "removed_files": 8,
+        "shared_paths": 4,
+        "identical_files": 4,
+        "modified_files": 0,
+        "path_jaccard": 0.3333,
+        "loc_carried_over_verbatim_share": 1.0
+      }
+    ],
+    "total_code_files_all_clones": 111,
+    "total_loc_all_clones": 6095,
+    "unique_file_contents": 35,
+    "unique_loc": 2304,
+    "redundant_loc_share": 0.622,
+    "max_copies_of_single_file_content": 14,
+    "mean_consecutive_path_jaccard": 0.6548
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "scenario_id": "scenario_05_a",
+  "skill_id": "SK-05",
+  "summary": "repository docs snapshot",
+  "invocation": {
+    "root": "."
+  },
+  "files": {
+    "src/loader.py": [
+      "def handler(request):",
+      "    return request"
+    ],
+    "README.md": [
+      "# Project",
+      "",
+      "See the [guide](docs/missing-guide.md) for setup.",
+      "The loader lives in `src/legacy_loader.py`."
+    ],
+    "docs/design.md": [
+      "# Design",
+      "",
+      "```python",
+      "def load():",
+      "    pass"
+    ]
+  }
+}

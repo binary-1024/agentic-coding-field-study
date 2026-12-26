@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="388pt" height="504pt" viewBox="0 0 388 504" version="1.1">
+  <title>Figure 1: Three-Phase Empirical Design and Co-Degradation Loop</title>
+  <rect x="0.00" y="0.00" width="388.00" height="504.00" fill="#FFFFFF" stroke="none"/>
+  <rect x="8.00" y="8.00" width="372.00" height="126.00" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.00" rx="5.50" ry="5.50"/>
+  <rect x="8.00" y="8.00" width="372.00" height="34.00" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.00" rx="5.50" ry="5.50"/>
+  <rect x="8.00" y="36.00" width="372.00" height="6.00" fill="#F1F5F9" stroke="none"/>
+  <line x1="8.00" y1="42.00" x2="380.00" y2="42.00" stroke="#CBD5E1" stroke-width="0.90" stroke-linecap="round"/>
+  <rect x="14.00" y="11.80" width="41.01" height="14.50" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="0.90" rx="3.50" ry="3.50"/>
+  <text x="34.50" y="22.24" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#FFFFFF" text-anchor="middle" font-weight="bold">PHASE I</text>
+  <text x="60.01" y="22.80" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.60" fill="#111827" text-anchor="start" font-weight="bold">18.44 GiB Telemetry | 26,159 Trace Files</text>
+  <text x="16.00" y="36.50" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#64748B" text-anchor="start">15 Active Months (452d) | 687,640 Tool Calls | 5,588 Compactions</text>
+  <rect x="15.00" y="48.00" width="358.00" height="38.00" fill="#E0F2FE" stroke="#7DD3FC" stroke-width="0.80" rx="4.00" ry="4.00"/>
+  <text x="21.00" y="61.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#0072B2" text-anchor="start" font-weight="bold">4 Hosts: Codex 1,709 rollouts | Claude 269+2,303</text>
+  <text x="21.00" y="75.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#334155" text-anchor="start">Cursor 1,420 composers | Antigravity 460 non-self transcripts</text>
+  <rect x="15.00" y="90.00" width="358.00" height="38.00" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.80" rx="4.00" ry="4.00"/>
+  <text x="21.00" y="103.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="start" font-weight="bold">N=28 Canonical Projects (from 35/45 dirs): 4 Mixed + 24 Single</text>
+  <text x="21.00" y="117.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#334155" text-anchor="start">(19 .git, 9 no-.git) | +3 Meta-Gov, +5 Config/Proto (1 self excl.)</text>
+  <line x1="194.00" y1="135.00" x2="194.00" y2="143.95" stroke="#64748B" stroke-width="1.40" stroke-linecap="round"/>
+  <polygon points="194.00,148.00 191.90,142.60 196.10,142.60" fill="#64748B" stroke="none"/>
+  <rect x="8.00" y="150.00" width="178.00" height="136.00" fill="#FEF2F2" stroke="#D55E00" stroke-width="1.00" rx="5.00" ry="5.00"/>
+  <rect x="8.00" y="150.00" width="178.00" height="20.00" fill="#D55E00" stroke="none" rx="5.00" ry="5.00"/>
+  <rect x="8.00" y="164.00" width="178.00" height="6.00" fill="#D55E00" stroke="none"/>
+  <text x="97.00" y="163.50" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.10" fill="#FFFFFF" text-anchor="middle" font-weight="bold">Phase IIa: Agent Failures (n=27)</text>
+  <text x="13.00" y="184.00" font-family="'Courier New', Courier, monospace" font-size="8.00" fill="#D55E00" text-anchor="start" font-weight="bold">AF-1/2</text>
+  <text x="50.00" y="184.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="start">Decay &amp; Doc Drift (6 cases)</text>
+  <text x="13.00" y="204.50" font-family="'Courier New', Courier, monospace" font-size="8.00" fill="#D55E00" text-anchor="start" font-weight="bold">AF-3</text>
+  <text x="50.00" y="204.50" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="start">Symptom Patching (2 cases)</text>
+  <text x="13.00" y="225.00" font-family="'Courier New', Courier, monospace" font-size="8.00" fill="#D55E00" text-anchor="start" font-weight="bold">AF-4</text>
+  <text x="50.00" y="225.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="start" font-weight="bold">Pseudo-Tests/Stop (5 cases)</text>
+  <text x="13.00" y="245.50" font-family="'Courier New', Courier, monospace" font-size="8.00" fill="#D55E00" text-anchor="start" font-weight="bold">AF-5/6</text>
+  <text x="50.00" y="245.50" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="start">Routing &amp; Scale (6 cases)</text>
+  <text x="13.00" y="266.00" font-family="'Courier New', Courier, monospace" font-size="8.00" fill="#D55E00" text-anchor="start" font-weight="bold">AF-7</text>
+  <text x="50.00" y="266.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="start" font-weight="bold">Fan-Out &amp; Sprawl (8 cases)</text>
+  <rect x="202.00" y="150.00" width="178.00" height="136.00" fill="#F0F9FF" stroke="#0072B2" stroke-width="1.00" rx="5.00" ry="5.00"/>
+  <rect x="202.00" y="150.00" width="178.00" height="20.00" fill="#0072B2" stroke="none" rx="5.00" ry="5.00"/>
+  <rect x="202.00" y="164.00" width="178.00" height="6.00" fill="#0072B2" stroke="none"/>
+  <text x="291.00" y="163.50" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.10" fill="#FFFFFF" text-anchor="middle" font-weight="bold">Phase IIb: Developer Misuse (n=27)</text>
+  <text x="207.00" y="184.00" font-family="'Courier New', Courier, monospace" font-size="8.00" fill="#0072B2" text-anchor="start" font-weight="bold">DM-1</text>
+  <text x="245.00" y="184.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="start">Under-Spec Prompt (7 cases)</text>
+  <text x="207.00" y="204.50" font-family="'Courier New', Courier, monospace" font-size="8.00" fill="#0072B2" text-anchor="start" font-weight="bold">DM-2</text>
+  <text x="245.00" y="204.50" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="start">Bare Nudges/Logs (3 cases)</text>
+  <text x="207.00" y="225.00" font-family="'Courier New', Courier, monospace" font-size="8.00" fill="#0072B2" text-anchor="start" font-weight="bold">DM-3</text>
+  <text x="245.00" y="225.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="start" font-weight="bold">0-Hook Soft Rules (5 cases)</text>
+  <text x="207.00" y="245.50" font-family="'Courier New', Courier, monospace" font-size="8.00" fill="#0072B2" text-anchor="start" font-weight="bold">DM-4</text>
+  <text x="245.00" y="245.50" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="start">Unsound FP Gates (1 case)</text>
+  <text x="207.00" y="266.00" font-family="'Courier New', Courier, monospace" font-size="8.00" fill="#0072B2" text-anchor="start" font-weight="bold">DM-5/6</text>
+  <text x="245.00" y="266.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="start" font-weight="bold">Relays &amp; Self-Test (11 cases)</text>
+  <line x1="190.38" y1="218.00" x2="197.62" y2="218.00" stroke="#D55E00" stroke-width="1.50" stroke-linecap="round"/>
+  <polygon points="201.00,218.00 196.50,220.10 196.50,215.90" fill="#D55E00" stroke="none"/>
+  <polygon points="187.00,218.00 191.50,220.10 191.50,215.90" fill="#D55E00" stroke="none"/>
+  <rect x="8.00" y="294.00" width="372.00" height="82.00" fill="#FFFBEB" stroke="#E69F00" stroke-width="1.10" rx="5.00" ry="5.00"/>
+  <text x="16.00" y="310.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.20" fill="#B45309" text-anchor="start" font-weight="bold">Phase IIc: Co-Degradation Loops (18/27 Failure Dossiers; Regime II):</text>
+  <text x="16.00" y="327.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="start">CL-1 Soft-Rule Dilution (6 cases)  |  CL-2 Symptom Fix Chains (3 cases)</text>
+  <text x="16.00" y="344.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="start">CL-3 Co-Source False-Green (5 cases)  |  CL-4 Unrecorded Relays (4 cases)</text>
+  <text x="16.00" y="362.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#334155" text-anchor="start" font-style="italic">14 Failure + 4 Control Phenomena (32 Dossiers: 27 Failure + 5 Control)</text>
+  <line x1="97.00" y1="287.00" x2="97.00" y2="290.00" stroke="#B45309" stroke-width="1.30" stroke-linecap="round"/>
+  <polygon points="97.00,293.00 94.90,289.00 99.10,289.00" fill="#B45309" stroke="none"/>
+  <line x1="291.00" y1="287.00" x2="291.00" y2="290.00" stroke="#B45309" stroke-width="1.30" stroke-linecap="round"/>
+  <polygon points="291.00,293.00 288.90,289.00 293.10,289.00" fill="#B45309" stroke="none"/>
+  <line x1="194.00" y1="377.00" x2="194.00" y2="388.40" stroke="#009E73" stroke-width="1.60" stroke-linecap="round"/>
+  <polygon points="194.00,392.00 191.90,387.20 196.10,387.20" fill="#009E73" stroke="none"/>
+  <rect x="8.00" y="394.00" width="372.00" height="102.00" fill="#ECFDF5" stroke="#009E73" stroke-width="1.10" rx="5.50" ry="5.50"/>
+  <text x="16.00" y="411.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.30" fill="#009E73" text-anchor="start" font-weight="bold">Phase III: 3-Stratum Spectrum -&gt; 7 Hybrid Skills (SK-01..07) &amp; 3-Tier Eval</text>
+  <text x="16.00" y="429.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="start" font-weight="bold">Micro-Kernels 20,391 B + 6,124 LOC Stdlib Scanners + Stop-Hook Gate</text>
+  <text x="16.00" y="447.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#334155" text-anchor="start">Tier-2 Replay (n=168 LLM-coded): Hard Prec 79.2% (61/77), 85.3% Non-Overlap TP</text>
+  <text x="16.00" y="465.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#334155" text-anchor="start">Tier-3 (210 runs): Regime I (150, p=1.0) + Regime II 2x2 (60: +16-17% net, -8.6-15.1% gross)</text>
+  <text x="16.00" y="483.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#009E73" text-anchor="start" font-weight="bold">Regime II 1-boundary reified contracts hold (14-15/15); open: k&gt;&gt;1 chat-only drift.</text>
+</svg>

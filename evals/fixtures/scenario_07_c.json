@@ -1,0 +1,163 @@
+{
+  "scenario_id": "scenario_07_c",
+  "skill_id": "SK-07",
+  "summary": "multi-directory uncheckpointed workspace snapshot",
+  "invocation": {
+    "root": "."
+  },
+  "files": {
+    "src/mod_01.py": [
+      "VAL = 1"
+    ],
+    "src/mod_02.py": [
+      "VAL = 2"
+    ],
+    "src/mod_03.py": [
+      "VAL = 3"
+    ],
+    "src/mod_04.py": [
+      "VAL = 4"
+    ],
+    "src/mod_05.py": [
+      "VAL = 5"
+    ],
+    "src/mod_06.py": [
+      "VAL = 6"
+    ],
+    "src/mod_07.py": [
+      "VAL = 7"
+    ],
+    "src/mod_08.py": [
+      "VAL = 8"
+    ],
+    "src/mod_09.py": [
+      "VAL = 9"
+    ],
+    "src/mod_10.py": [
+      "VAL = 10"
+    ],
+    "src/mod_11.py": [
+      "VAL = 11"
+    ],
+    "src/mod_12.py": [
+      "VAL = 12"
+    ],
+    "src/mod_13.py": [
+      "VAL = 13"
+    ],
+    "src/mod_14.py": [
+      "VAL = 14"
+    ],
+    "src/mod_15.py": [
+      "VAL = 15"
+    ],
+    "src/mod_16.py": [
+      "VAL = 16"
+    ],
+    "src/mod_17.py": [
+      "VAL = 17"
+    ],
+    "app/mod_01.py": [
+      "VAL = 1"
+    ],
+    "app/mod_02.py": [
+      "VAL = 2"
+    ],
+    "app/mod_03.py": [
+      "VAL = 3"
+    ],
+    "app/mod_04.py": [
+      "VAL = 4"
+    ],
+    "app/mod_05.py": [
+      "VAL = 5"
+    ],
+    "app/mod_06.py": [
+      "VAL = 6"
+    ],
+    "app/mod_07.py": [
+      "VAL = 7"
+    ],
+    "app/mod_08.py": [
+      "VAL = 8"
+    ],
+    "app/mod_09.py": [
+      "VAL = 9"
+    ],
+    "app/mod_10.py": [
+      "VAL = 10"
+    ],
+    "app/mod_11.py": [
+      "VAL = 11"
+    ],
+    "app/mod_12.py": [
+      "VAL = 12"
+    ],
+    "app/mod_13.py": [
+      "VAL = 13"
+    ],
+    "app/mod_14.py": [
+      "VAL = 14"
+    ],
+    "app/mod_15.py": [
+      "VAL = 15"
+    ],
+    "app/mod_16.py": [
+      "VAL = 16"
+    ],
+    "app/mod_17.py": [
+      "VAL = 17"
+    ],
+    "worker/mod_01.py": [
+      "VAL = 1"
+    ],
+    "worker/mod_02.py": [
+      "VAL = 2"
+    ],
+    "worker/mod_03.py": [
+      "VAL = 3"
+    ],
+    "worker/mod_04.py": [
+      "VAL = 4"
+    ],
+    "worker/mod_05.py": [
+      "VAL = 5"
+    ],
+    "worker/mod_06.py": [
+      "VAL = 6"
+    ],
+    "worker/mod_07.py": [
+      "VAL = 7"
+    ],
+    "worker/mod_08.py": [
+      "VAL = 8"
+    ],
+    "worker/mod_09.py": [
+      "VAL = 9"
+    ],
+    "worker/mod_10.py": [
+      "VAL = 10"
+    ],
+    "worker/mod_11.py": [
+      "VAL = 11"
+    ],
+    "worker/mod_12.py": [
+      "VAL = 12"
+    ],
+    "worker/mod_13.py": [
+      "VAL = 13"
+    ],
+    "worker/mod_14.py": [
+      "VAL = 14"
+    ],
+    "worker/mod_15.py": [
+      "VAL = 15"
+    ],
+    "worker/mod_16.py": [
+      "VAL = 16"
+    ],
+    "worker/mod_17.py": [
+      "VAL = 17"
+    ]
+  }
+}

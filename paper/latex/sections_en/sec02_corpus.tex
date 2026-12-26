@@ -1,0 +1,71 @@
+\section{Longitudinal Corpus \& Canonical Project Subjects}
+\label{sec:en-2}
+
+\subsection{Single-Practitioner Multi-Paradigm Observational Lens}
+
+All field traces originate from a single principal systems and security engineer working across consistent problem domains: vulnerability analysis, supply-chain reachability, data pipelines, and agentic governance tooling (\code{Python}, \code{TypeScript}, \code{Java}, \code{SQL}, and \code{Shell}). Following software-engineering case-study and longitudinal field-observation guidelines \cite{runeson2009guidelines,stol2016grounded,sharp2016ethnography,ralph2020empirical}, this single-practitioner design holds operator skill and domain complexity constant across four agent paradigms while bounding external generalizability (Section~\ref{sec:en-9}):
+(1) \textbf{\code{Cursor}} (IDE Composer persisting KV bubbles, per-hunk inline diff fates, and AI commit-tracking tables in \code{state.vscdb});
+(2) \textbf{\code{Claude Code}} (CLI loop over POSIX \code{Bash}, file primitives, hierarchical \code{Task} subagents, and \code{wf\_*} workflow DAGs in \code{.jsonl} trees with \code{compact\_boundary} markers);
+(3) \textbf{\code{Codex}} (asynchronous runner persisting \code{.jsonl.zst} rollouts and \code{state\_5.sqlite} thread/spawn edges with LLM progress handoff summaries); and
+(4) \textbf{\code{Antigravity}} (\code{AGY}; native multi-agent orchestrator coordinating root, subagent, and peer \code{swarm\_worker} nodes over a shared sequence-numbered message board).
+
+\subsection{Telemetry Inventory and Asymmetric Host Retention Windows}
+
+Table~\ref{tab:en-1} inventories the 11 telemetry and meta-governance sources locked on 2026-12-09, totaling 26,159 files (18.44~GiB); decompressing all 1,709 \code{Codex} archives yields 15,983.36~MB of raw JSONL with zero capped sessions. Two temporal disclosures govern all cross-host interpretation. First, although static IDE configuration \code{mtime} spans 24 calendar months (predating dialogue by 228 days), \textbf{active human--agent dialogue spans 15 months (452 days: 2025-09-13 to 2026-12-09)}. Second, local trace retention differs sharply across hosts---from 12 dialogue days in \code{Antigravity} to 444 days in \code{Cursor} (Table~\ref{tab:en-1})---so cross-host rates remain strictly observational within each host's retained window.
+
+\begin{table}[!htbp]
+\centering
+\caption{Inventory of the Multi-Agent Trace and Meta-Governance Corpus with Host Retention Windows}
+\label{tab:en-1}
+{\scriptsize\setlength{\tabcolsep}{3.2pt}\renewcommand{\arraystretch}{1.11}%
+\begin{tabularx}{\textwidth}{@{}L{0.21\textwidth}L{0.11\textwidth}YrrL{0.19\textwidth}@{}}
+\toprule
+\textbf{Source ID} & \textbf{Family} & \textbf{Telemetry Role \& Formats} & \textbf{Files} & \textbf{MB} & \textbf{UTC Span (Retention)} \\
+\midrule
+\code{claude\_code:projects} & \code{claude\_code} & Root, \code{Task} \& \code{wf\_*} trees (\code{.jsonl} / \code{.md}) & 7,807 & 4,350.08 & 2026-03-28..12-09 (257d)\textsuperscript{a} \\
+\code{codex:sessions} & \code{codex} & Active rollout streams (\code{.zst} / \code{.jsonl}) & 1,552 & 5,192.10 & 2026-04-27..12-09 (227d) \\
+\code{codex:archived\_sessions} & \code{codex} & Archived rollouts (\code{.jsonl.zst}) & 157 & 723.61 & 2026-04-28..11-27 (214d) \\
+\code{cursor:dot\_cursor} & \code{cursor} & Local transcripts \& config (\code{.json} / \code{.md}) & 773 & 50.70 & 2025-01-28..11-30 (672d)\textsuperscript{b} \\
+\code{cursor:global\_storage} & \code{cursor} & Global KV bubbles \& AI DB (\code{.vscdb}) & 18 & 6,843.24 & 2025-04-06..11-30 (444d dlg) \\
+\code{cursor:workspace\_storage} & \code{cursor} & Workspace composer state (\code{.vscdb}) & 469 & 100.50 & 2025-02-05..11-30 \\
+\code{antigravity:brain} & \code{antigravity} & Root, subagent \& swarm logs (\code{.jsonl}) & 11,251 & 1,274.89 & 2026-11-28..12-09 (12d) \\
+\code{antigravity:ide\_brain} & \code{antigravity} & IDE-coupled session logs (\code{.jsonl}) & 3,619 & 344.95 & 2026-11-30..11-30 (1d) \\
+\code{meta:Meta-G01} & \code{claude\_code} & Event-only diary \& 0-hook rules (\code{.tsv}) & 370 & 2.01 & 2026-09-03..12-09 (98d) \\
+\code{meta:Meta-G02} & \code{cross\_agent} & Cross-project ADRs \& pitfalls (\code{.md}) & 42 & 0.20 & 2026-12-04..12-09 (6d) \\
+\code{meta:Meta-G03} & \code{antigravity} & Micro-kernel \& scanner testbed (\code{.py}) & 101 & 1.06 & 2026-12-05..12-08 (4d) \\
+\midrule
+\textbf{Total (11 Sources)} & \textbf{4 Hosts + Meta} & \textbf{15 Active Dialogue Months (452d)} & \textbf{26,159} & \textbf{18,883.34} & \textbf{Dlg: 2025-09-13..12-09} \\
+\bottomrule
+\end{tabularx}%
+\par\vskip 1pt\raggedright\scriptsize
+\textsuperscript{a}Retained \code{Claude Code} dialogue spans 2026-08-03..2026-12-09. \textsuperscript{b}Active \code{Cursor} dialogue starts 2025-09-13 (444d); 2025-01-28 reflects static IDE config.}
+\end{table}
+
+\subsection{Canonical Project Deduplication (45 Physical Directories \texorpdfstring{$\rightarrow$}{->} \texorpdfstring{$N = 28$}{N = 28} Primary Projects)}
+
+Dual-volume backups, folder clones, and shell sandboxes would inflate project counts if treated as independent repositories. To avoid pseudoreplication, we deduplicate all 45 discovered physical directories by relative-path union into 37 canonical projects across four disjoint strata (Table~\ref{tab:en-2}). Our primary cohort comprises \textbf{$N = 28$ Canonical Primary Engineering Projects}, condensed from 35 physical directories by merging dual-volume \code{Mix-M04A/B} into \code{Mix-M04} and seven \code{Clone-C*} copies into \code{Clone-C00} (19 carry \code{.git} on disk and 9 lack version control; Table~\ref{tab:en-2} reports both surface-marker and trace-verified cohort splits). The remaining strata cover \textbf{3 Meta-Governance Testbeds} (\code{Meta-G01..G03}, analyzed exclusively in Sections~\ref{sec:en-6}--\ref{sec:en-7}), \textbf{5 Auxiliary Config Workspaces} (6 \code{Proto-P01..P06} directories), and \textbf{1 Excluded Study-Self Repository} (\code{Meta-G04}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Deduplication of 45 Physical Directories into $N = 28$ Canonical Primary Engineering Projects}
+\label{tab:en-2}
+{\scriptsize\setlength{\tabcolsep}{3.2pt}\renewcommand{\arraystretch}{1.11}%
+\begin{tabularx}{\textwidth}{@{}Yrrrrrr@{}}
+\toprule
+\textbf{Stratum / Canonical Cohort View} & \textbf{\makecell[r]{Phys.\\Dirs}} & \textbf{\makecell[r]{Canon.\\Proj.}} & \textbf{\makecell[r]{With \code{.git}\\(Valid \code{HEAD})}} & \textbf{\makecell[r]{Proj.\ $\ge 20$\\Commits}} & \textbf{\makecell[r]{Non-Merge\\Commits\textsuperscript{a}}} & \textbf{\makecell[r]{Median Root\\Rule Bytes}} \\
+\midrule
+\textbf{1. Primary Engineering Projects ($N = 28$)} & \textbf{35} & \textbf{28} & \textbf{19 (18)} & \textbf{11 / 10} & \textbf{1,730 / 1,087} & --- \\
+$\quad$ Label \code{mixed\_agent} (\code{Mix-M01..M04}) & 5 & 4 & 3 (3) & 3 / 3 & 735 / 565 & 8,483.5~B \\
+$\quad$ Label \code{single\_agent} (\code{Single-S*}, \code{Clone-C00}) & 30 & 24 & 16 (15) & 8 / 7 & 995 / 522 & 267.5~B \\
+$\quad$ Trace-Verified \code{mixed\_agent} (Agent-Era) & --- & 6 & 5 (5) & 4 era & 643 era & 7,188.0~B \\
+$\quad$ Trace-Verified \code{single\_agent} (Agent-Era) & --- & 19 & 12 (12)\textsuperscript{b} & 5 era & 371 era & 0.0~B \\
+$\quad$ Trace-Unverified (0 session-cwd hits) & --- & 3 & 2 (1)\textsuperscript{b} & 1 era & 73 era & 946.0~B \\
+\midrule
+\textbf{2. Meta-Governance Testbeds (\code{Meta-G01..G03})} & 3 & 3 & 3 (3) & 1 & 60 era & 1,057.5~B \\
+\textbf{3. Auxiliary Config (\code{Proto-P01..P06})} & 6 & 5 & 3 (3) & 0 & 4 era & 2,097.0~B \\
+\textbf{4. Study-Self (\code{Meta-G04}, Excluded)} & 1 & 1 & 1 (1) & Excl. & Excl. & Excl. \\
+\bottomrule
+\end{tabularx}%
+\par\vskip 1pt\raggedright\scriptsize
+\textsuperscript{a}Full-history (1,730) vs.\ per-project agent-era (1,087) non-merge non-cron commits (1,043 \code{autodump\_*} cron commits in \code{Single-S01} excluded; global 2025-01-28 floor yields 1,311). \textsuperscript{b}12 valid-\code{HEAD} repositories in full history (11 with $>0$ agent-era commits); \code{Single-S14} carries a broken/empty \code{.git} directory in the trace-unverified stratum ($5(5)+12(12)+2(1)=19(18)$ and $643+371+73=1,087$).}
+\end{table}

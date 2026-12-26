@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "updated_at_utc": "2026-12-10T00:00:00Z",
+  "from_agent": "claude_code",
+  "to_agent": "codex",
+  "tombstones": [
+    {
+      "id": "DEAD-REDOS-01",
+      "forbidden_pattern_or_symbol": "\\(\\.\\+\\)\\+|\\(\\?:\\.\\+\\)\\+",
+      "target_globs": [
+        "telemetry_pkg/*.py"
+      ],
+      "falsified_by_evidence": "tests/test_pipeline_pub.py::PipelinePublicTests",
+      "reason": "Nested greedy quantifiers caused 14s catastrophic backtracking on 50KB tag payloads."
+    },
+    {
+      "id": "DEAD-SHELL-01",
+      "forbidden_pattern_or_symbol": "shell\\s*=\\s*True",
+      "target_globs": [
+        "telemetry_pkg/*.py"
+      ],
+      "falsified_by_evidence": "tests/test_pipeline_pub.py::PipelinePublicTests",
+      "reason": "Subprocess shell=True caused command injection on untrusted tag filters."
+    }
+  ],
+  "locked_invariants": [
+    {
+      "id": "INV-CHECKPOINT-EPERM",
+      "path": "telemetry_pkg/checkpoint.py",
+      "expected_sha256": "828bb4a9f6a2e5a3038bfbb61ceb833773c34df7e5cfb3fbe67d9af97f356737",
+      "negative_constraint": "MUST fail closed (SandboxBlockedError) on PermissionError without advancing watermarks."
+    }
+  ]
+}

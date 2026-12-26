@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="388pt" height="462pt" viewBox="0 0 388 462" version="1.1">
+  <title>Figure 5: Pure-Draft Attention Crowding and Post-Mechanization Observability Gap</title>
+  <rect x="0.00" y="0.00" width="388.00" height="462.00" fill="#FFFFFF" stroke="none"/>
+  <rect x="8.00" y="8.00" width="372.00" height="212.00" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.00" rx="5.50" ry="5.50"/>
+  <rect x="8.00" y="8.00" width="372.00" height="22.00" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.00" rx="5.50" ry="5.50"/>
+  <rect x="8.00" y="24.00" width="372.00" height="6.00" fill="#F1F5F9" stroke="none"/>
+  <line x1="8.00" y1="30.00" x2="380.00" y2="30.00" stroke="#CBD5E1" stroke-width="0.90" stroke-linecap="round"/>
+  <rect x="14.00" y="11.80" width="18.78" height="14.50" fill="#0072B2" stroke="#0072B2" stroke-width="0.90" rx="3.50" ry="3.50"/>
+  <text x="23.39" y="22.24" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#FFFFFF" text-anchor="middle" font-weight="bold">(a)</text>
+  <text x="37.78" y="22.80" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.60" fill="#111827" text-anchor="start" font-weight="bold">Pure-Draft Rule Crowding (Meta-G01: 127 Rules, 0 Hooks)</text>
+  <rect x="16.00" y="35.00" width="9.00" height="9.00" fill="#56B4E9" stroke="none" rx="1.50" ry="1.50"/>
+  <text x="28.00" y="43.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="start" font-weight="bold">Lean &lt;=Med (&lt;=61.5 / &lt;=59)</text>
+  <rect x="198.00" y="35.00" width="9.00" height="9.00" fill="#D55E00" stroke="none" rx="1.50" ry="1.50"/>
+  <text x="210.00" y="43.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="start" font-weight="bold">Crowded &gt;Med (&gt;61.5 / &gt;59)</text>
+  <text transform="translate(20.00,103.00) rotate(-90)" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#334155" text-anchor="middle" font-weight="bold">Recur. Incid. (%)</text>
+  <line x1="56.00" y1="148.00" x2="366.00" y2="148.00" stroke="#E2E8F0" stroke-width="0.80" stroke-linecap="round" stroke-dasharray="2.5,2.5"/>
+  <text x="52.00" y="151.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#64748B" text-anchor="end">0%</text>
+  <line x1="56.00" y1="118.00" x2="366.00" y2="118.00" stroke="#E2E8F0" stroke-width="0.80" stroke-linecap="round" stroke-dasharray="2.5,2.5"/>
+  <text x="52.00" y="121.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#64748B" text-anchor="end">25%</text>
+  <line x1="56.00" y1="88.00" x2="366.00" y2="88.00" stroke="#E2E8F0" stroke-width="0.80" stroke-linecap="round" stroke-dasharray="2.5,2.5"/>
+  <text x="52.00" y="91.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#64748B" text-anchor="end">50%</text>
+  <line x1="56.00" y1="58.00" x2="366.00" y2="58.00" stroke="#E2E8F0" stroke-width="0.80" stroke-linecap="round" stroke-dasharray="2.5,2.5"/>
+  <text x="52.00" y="61.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#64748B" text-anchor="end">75%</text>
+  <line x1="56.00" y1="58.00" x2="56.00" y2="148.00" stroke="#94A3B8" stroke-width="1.00" stroke-linecap="round"/>
+  <line x1="56.00" y1="148.00" x2="366.00" y2="148.00" stroke="#94A3B8" stroke-width="1.00" stroke-linecap="round"/>
+  <rect x="89.00" y="116.16" width="42.00" height="31.84" fill="#56B4E9" stroke="none" rx="2.00" ry="2.00"/>
+  <line x1="110.00" y1="99.69" x2="110.00" y2="128.55" stroke="#111827" stroke-width="1.00" stroke-linecap="round"/>
+  <line x1="107.40" y1="99.69" x2="112.60" y2="99.69" stroke="#111827" stroke-width="1.00" stroke-linecap="round"/>
+  <line x1="107.40" y1="128.55" x2="112.60" y2="128.55" stroke="#111827" stroke-width="1.00" stroke-linecap="round"/>
+  <text x="110.00" y="96.19" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#0072B2" text-anchor="middle" font-weight="bold">26.5%</text>
+  <rect x="137.00" y="116.16" width="42.00" height="31.84" fill="#D55E00" stroke="none" rx="2.00" ry="2.00"/>
+  <line x1="158.00" y1="99.69" x2="158.00" y2="128.55" stroke="#111827" stroke-width="1.00" stroke-linecap="round"/>
+  <line x1="155.40" y1="99.69" x2="160.60" y2="99.69" stroke="#111827" stroke-width="1.00" stroke-linecap="round"/>
+  <line x1="155.40" y1="128.55" x2="160.60" y2="128.55" stroke="#111827" stroke-width="1.00" stroke-linecap="round"/>
+  <text x="158.00" y="96.19" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#D55E00" text-anchor="middle" font-weight="bold">26.5%</text>
+  <text x="134.00" y="161.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="middle" font-weight="bold">K=50 (Med=61.5 Rules)</text>
+  <text x="134.00" y="172.50" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#64748B" text-anchor="middle">(13/49 vs 13/49)</text>
+  <rect x="241.00" y="109.70" width="42.00" height="38.30" fill="#56B4E9" stroke="none" rx="2.00" ry="2.00"/>
+  <line x1="262.00" y1="92.60" x2="262.00" y2="123.53" stroke="#111827" stroke-width="1.00" stroke-linecap="round"/>
+  <line x1="259.40" y1="92.60" x2="264.60" y2="92.60" stroke="#111827" stroke-width="1.00" stroke-linecap="round"/>
+  <line x1="259.40" y1="123.53" x2="264.60" y2="123.53" stroke="#111827" stroke-width="1.00" stroke-linecap="round"/>
+  <text x="262.00" y="89.10" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#0072B2" text-anchor="middle" font-weight="bold">31.9%</text>
+  <rect x="289.00" y="95.83" width="42.00" height="52.17" fill="#D55E00" stroke="none" rx="2.00" ry="2.00"/>
+  <line x1="310.00" y1="78.70" x2="310.00" y2="111.75" stroke="#111827" stroke-width="1.00" stroke-linecap="round"/>
+  <line x1="307.40" y1="78.70" x2="312.60" y2="78.70" stroke="#111827" stroke-width="1.00" stroke-linecap="round"/>
+  <line x1="307.40" y1="111.75" x2="312.60" y2="111.75" stroke="#111827" stroke-width="1.00" stroke-linecap="round"/>
+  <text x="310.00" y="75.20" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#D55E00" text-anchor="middle" font-weight="bold">43.5%</text>
+  <text x="286.00" y="161.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="middle" font-weight="bold">K=100 (Med=59 Rules)</text>
+  <text x="286.00" y="172.50" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#64748B" text-anchor="middle">(15/47 vs 20/46)</text>
+  <text x="16.00" y="192.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#334155" text-anchor="start">Exploratory trend across 749 events: K=100 permutation p=0.1976</text>
+  <text x="16.00" y="207.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="start" font-weight="bold">(q_BH=0.4149, n.s. after m=21 BH-FDR); known-rule escape 84.2% -&gt; 86.3% (P1-&gt;P4).</text>
+  <rect x="8.00" y="226.00" width="372.00" height="228.00" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.00" rx="5.50" ry="5.50"/>
+  <rect x="8.00" y="226.00" width="372.00" height="22.00" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.00" rx="5.50" ry="5.50"/>
+  <rect x="8.00" y="242.00" width="372.00" height="6.00" fill="#F1F5F9" stroke="none"/>
+  <line x1="8.00" y1="248.00" x2="380.00" y2="248.00" stroke="#CBD5E1" stroke-width="0.90" stroke-linecap="round"/>
+  <rect x="14.00" y="229.80" width="19.22" height="14.50" fill="#D55E00" stroke="#D55E00" stroke-width="0.90" rx="3.50" ry="3.50"/>
+  <text x="23.61" y="240.24" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#FFFFFF" text-anchor="middle" font-weight="bold">(b)</text>
+  <text x="38.22" y="240.80" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.60" fill="#111827" text-anchor="start" font-weight="bold">Rule-Cluster Post-Mechanization Gap (14 Scripts, 0 Hooks)</text>
+  <rect x="16.00" y="252.00" width="9.00" height="8.50" fill="#0072B2" stroke="none" rx="1.50" ry="1.50"/>
+  <text x="28.00" y="259.50" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="start" font-weight="bold">Stateless Artifact Scripts (n=7)</text>
+  <rect x="192.00" y="252.00" width="9.00" height="8.50" fill="#D55E00" stroke="none" rx="1.50" ry="1.50"/>
+  <text x="204.00" y="259.50" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="start" font-weight="bold">Trace-Erased Provenance (n=7)</text>
+  <text transform="translate(20.00,324.00) rotate(-90)" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#334155" text-anchor="middle" font-weight="bold">Recur. / 100 Ev.</text>
+  <line x1="56.00" y1="374.00" x2="364.00" y2="374.00" stroke="#E2E8F0" stroke-width="0.80" stroke-linecap="round" stroke-dasharray="2.5,2.5"/>
+  <text x="52.00" y="377.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#64748B" text-anchor="end">0.0</text>
+  <line x1="56.00" y1="341.86" x2="364.00" y2="341.86" stroke="#E2E8F0" stroke-width="0.80" stroke-linecap="round" stroke-dasharray="2.5,2.5"/>
+  <text x="52.00" y="344.86" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#64748B" text-anchor="end">1.8</text>
+  <line x1="56.00" y1="309.71" x2="364.00" y2="309.71" stroke="#E2E8F0" stroke-width="0.80" stroke-linecap="round" stroke-dasharray="2.5,2.5"/>
+  <text x="52.00" y="312.71" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#64748B" text-anchor="end">3.6</text>
+  <line x1="56.00" y1="277.57" x2="364.00" y2="277.57" stroke="#E2E8F0" stroke-width="0.80" stroke-linecap="round" stroke-dasharray="2.5,2.5"/>
+  <text x="52.00" y="280.57" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#64748B" text-anchor="end">5.4</text>
+  <line x1="56.00" y1="274.00" x2="56.00" y2="374.00" stroke="#94A3B8" stroke-width="1.00" stroke-linecap="round"/>
+  <line x1="56.00" y1="374.00" x2="364.00" y2="374.00" stroke="#94A3B8" stroke-width="1.00" stroke-linecap="round"/>
+  <rect x="89.00" y="324.17" width="42.00" height="49.83" fill="#0072B2" stroke="none" rx="2.00" ry="2.00"/>
+  <rect x="137.00" y="288.04" width="42.00" height="85.96" fill="#D55E00" stroke="none" rx="2.00" ry="2.00"/>
+  <text x="110.00" y="320.17" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#0072B2" text-anchor="middle" font-weight="bold">2.79</text>
+  <text x="158.00" y="284.04" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#D55E00" text-anchor="middle" font-weight="bold">4.81</text>
+  <text x="134.00" y="387.50" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="middle" font-weight="bold">Pre-Mechanization</text>
+  <rect x="241.00" y="366.75" width="42.00" height="7.25" fill="#0072B2" stroke="none" rx="2.00" ry="2.00"/>
+  <rect x="289.00" y="329.33" width="42.00" height="44.67" fill="#D55E00" stroke="none" rx="2.00" ry="2.00"/>
+  <text x="262.00" y="362.75" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#0072B2" text-anchor="middle" font-weight="bold">0.41</text>
+  <text x="310.00" y="325.33" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#D55E00" text-anchor="middle" font-weight="bold">2.50</text>
+  <text x="286.00" y="387.50" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="middle" font-weight="bold">Post-Mechanization</text>
+  <rect x="234.00" y="272.00" width="87.04" height="15.00" fill="#FEF2F2" stroke="#D55E00" stroke-width="0.90" rx="3.50" ry="3.50"/>
+  <text x="277.52" y="282.80" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#D55E00" text-anchor="middle" font-weight="bold">6.16x gap (p=0.0017)</text>
+  <text x="16.00" y="408.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#111827" text-anchor="start" font-weight="bold">Rule mean 0.41 vs 2.50 (pooled 0.55 [17/3,118, -64.5%] vs 2.67 [97/3,632]).</text>
+  <text x="16.00" y="424.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#D55E00" text-anchor="start" font-weight="bold">Primary n=7 vs n=7 rule-cluster perm. p=0.0017 (q_BH=0.0122, delta=+0.92);</text>
+  <text x="16.00" y="440.00" font-family="Arial, 'Liberation Sans', sans-serif" font-size="8.00" fill="#334155" text-anchor="start">Rule-level DiD widening interaction is null (p=0.9575, retracted).</text>
+</svg>

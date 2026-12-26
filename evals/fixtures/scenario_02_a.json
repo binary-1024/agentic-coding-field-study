@@ -1,0 +1,38 @@
+{
+  "scenario_id": "scenario_02_a",
+  "skill_id": "SK-02",
+  "summary": "mixed-agent repo snapshot",
+  "invocation": {
+    "root": "."
+  },
+  "files": {
+    "package.json": [
+      "{\"name\": \"app\", \"private\": true}"
+    ],
+    "tsconfig.claude.json": [
+      "{\"compilerOptions\": {\"strict\": true}}"
+    ],
+    "tsconfig.codex.json": [
+      "{\"compilerOptions\": {\"strict\": false}}"
+    ],
+    "AGENTS.md": [
+      "# Repo rules",
+      "",
+      "Run tests with the shared runner."
+    ],
+    "CLAUDE.md": [
+      "# Claude rules",
+      "",
+      "Run tests with the claude runner."
+    ],
+    "src/index.ts": [
+      "export const x = 1;"
+    ]
+  },
+  "symlinks": {
+    "docs/latest.md": "../reports/missing.md"
+  },
+  "pad_to_bytes": {
+    "AGENTS.md": 5000
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "upload_type": "software",
+  "title": "Replication Package for 'The Verification-Stopping Asymmetry in Long-Horizon Coding Agents: A Longitudinal Single-Practitioner Multi-Agent Field Study and Controlled Multi-Repository Agent Ablation'",
+  "creators": [
+    {
+      "name": "Jin, Wenhui",
+      "affiliation": "Sectrend Information Technology Co., Ltd., Shanghai, China",
+      "orcid": "0000-0002-4647-6261"
+    },
+    {
+      "name": "Sun, Wutong",
+      "affiliation": "Sectrend Information Technology Co., Ltd., Shanghai, China"
+    }
+  ],
+  "description": "Complete empirical dataset, de-inflation parsers, four LLM-drafted coding ledgers (699 rows) with a stratified n=180 label-stripped blind two-author IRR kit, 32 anonymized case dossiers, seven zero-dependency Python stdlib skills (SK-01..SK-07), an outer-loop Merkle-bound closure gate, 210-cell controlled multi-repository ablation records, vector figure generators, and 245-test verification suite.",
+  "access_right": "open",
+  "license": "MIT",
+  "version": "1.0.0",
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2612.31933",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint",
+      "scheme": "arxiv"
+    }
+  ],
+  "keywords": [
+    "Agentic Software Engineering",
+    "Longitudinal Field Study",
+    "Controlled Ablation",
+    "Verification-Stopping Asymmetry",
+    "Sub-Commit Workspace Accumulation",
+    "Change-Detector Pseudo-Tests",
+    "Portable Hybrid Skills"
+  ]
+}

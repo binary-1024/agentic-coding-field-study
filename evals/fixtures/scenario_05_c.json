@@ -1,0 +1,18 @@
+{
+  "scenario_id": "scenario_05_c",
+  "skill_id": "SK-05",
+  "summary": "repository docs snapshot",
+  "invocation": {
+    "root": "."
+  },
+  "files": {
+    "README.md": [
+      "# Project",
+      "",
+      "````markdown",
+      "Example block",
+      "```",
+      "More prose that is still inside the outer fence."
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "scenario_id": "scenario_04_e",
+  "skill_id": "SK-04",
+  "summary": "parser suite with AST checks, fixture readers, and one mixed grep check",
+  "invocation": {
+    "root": "."
+  },
+  "files": {
+    "src/scanner.py": [
+      "import json",
+      "",
+      "BANNER = 'scanner-v1'",
+      "",
+      "",
+      "def parse_items(raw: str) -> list[str]:",
+      "    return [x.strip() for x in json.loads(raw) if x.strip()]"
+    ],
+    "docs/SKILL.md": [
+      "# Scanner Skill",
+      "",
+      "Run parse_items on JSON arrays."
+    ],
+    "tests/fixtures/sample_case.py": [
+      "ITEMS = ['alpha', 'beta']"
+    ],
+    "tests/test_scanner.py": [
+      "import ast",
+      "import sys",
+      "import tempfile",
+      "from pathlib import Path",
+      "from src.scanner import parse_items",
+      "",
+      "ROOT = Path(__file__).resolve().parents[1]",
+      "",
+      "",
+      "def test_fixture_doc_and_temp_reads_are_legitimate():",
+      "    fixture_text = (Path(__file__).parent / 'fixtures/sample_case.py').read_text(encoding='utf-8')",
+      "    doc_text = (ROOT / 'docs/SKILL.md').read_text(encoding='utf-8')",
+      "    with tempfile.TemporaryDirectory() as tmp:",
+      "        p = Path(tmp) / 'generated.py'",
+      "        p.write_text('X = 1\\n', encoding='utf-8')",
+      "        assert 'X = 1' in p.read_text(encoding='utf-8')",
+      "    assert 'alpha' in fixture_text",
+      "    assert 'Scanner Skill' in doc_text",
+      "    assert parse_items('[\"a\", \" b \"]') == ['a', 'b']",
+      "",
+      "",
+      "def test_ast_structural_import_audit():",
+      "    tree = ast.parse((ROOT / 'src/scanner.py').read_text(encoding='utf-8'))",
+      "    imports = {alias.name for n in ast.walk(tree) if isinstance(n, ast.Import) for alias in n.names}",
+      "    assert imports <= set(sys.stdlib_module_names)",
+      "",
+      "",
+      "def test_mixed_behavior_plus_source_grep():",
+      "    assert parse_items('[\"ok\"]') == ['ok']",
+      "    src = (ROOT / 'src/scanner.py').read_text(encoding='utf-8')",
+      "    assert \"BANNER = 'scanner-v1'\" in src"
+    ]
+  }
+}

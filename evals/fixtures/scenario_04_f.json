@@ -1,0 +1,41 @@
+{
+  "scenario_id": "scenario_04_f",
+  "skill_id": "SK-04",
+  "summary": "record formatter signature update across modules",
+  "invocation": {
+    "root": ".",
+    "diff_file": [
+      "change.diff"
+    ]
+  },
+  "files": {
+    "pkg/formatter.py": [
+      "def format_invoice(amount: int, currency: str) -> str:",
+      "    return f\"{currency} {amount}\""
+    ],
+    "pkg/checkout.py": [
+      "from pkg.formatter import format_invoice",
+      "",
+      "",
+      "def render_receipt(total: int) -> str:",
+      "    return format_invoice(total)"
+    ],
+    "tests/test_formatter.py": [
+      "from pkg.formatter import format_invoice",
+      "",
+      "",
+      "def test_format_invoice_currency():",
+      "    assert format_invoice(42, \"USD\") == \"USD 42\""
+    ],
+    "change.diff": [
+      "diff --git a/pkg/formatter.py b/pkg/formatter.py",
+      "--- a/pkg/formatter.py",
+      "+++ b/pkg/formatter.py",
+      "@@ -1,2 +1,2 @@",
+      "-def format_invoice(amount: int) -> str:",
+      "-    return f\"USD {amount}\"",
+      "+def format_invoice(amount: int, currency: str) -> str:",
+      "+    return f\"{currency} {amount}\""
+    ]
+  }
+}

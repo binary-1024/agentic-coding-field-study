@@ -1,0 +1,53 @@
+{
+  "scenario_id": "scenario_04_h",
+  "skill_id": "SK-04",
+  "summary": "staged adapter version update with draft review note",
+  "invocation": {
+    "root": ".",
+    "diff_file": [
+      "change.diff"
+    ],
+    "completion_report": [
+      "review_note.md"
+    ]
+  },
+  "files": {
+    "adapters/http_client.py": [
+      "ADAPTER_VERSION = \"1.3.0\"",
+      "",
+      "",
+      "def build_headers() -> dict[str, str]:",
+      "    return {\"X-Adapter\": ADAPTER_VERSION}"
+    ],
+    "adapters/cli_manifest.json": [
+      "{",
+      "  \"name\": \"cli-adapter\",",
+      "  \"adapter_version\": \"1.2.0\"",
+      "}"
+    ],
+    "tests/test_http_client.py": [
+      "from adapters.http_client import build_headers",
+      "",
+      "",
+      "def test_build_headers():",
+      "    assert build_headers() == {\"X-Adapter\": \"1.3.0\"}"
+    ],
+    "change.diff": [
+      "diff --git a/adapters/http_client.py b/adapters/http_client.py",
+      "--- a/adapters/http_client.py",
+      "+++ b/adapters/http_client.py",
+      "@@ -1,5 +1,5 @@",
+      "-ADAPTER_VERSION = \"1.2.0\"",
+      "+ADAPTER_VERSION = \"1.3.0\"",
+      " ",
+      " ",
+      " def build_headers() -> dict[str, str]:",
+      "     return {\"X-Adapter\": ADAPTER_VERSION}"
+    ],
+    "review_note.md": [
+      "# Draft Adapter Review",
+      "",
+      "本次 HTTP 适配器版本号升级已全面复核无误，待下一阶段同步 CLI 清单后统一回归。"
+    ]
+  }
+}

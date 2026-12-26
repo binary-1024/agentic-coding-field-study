@@ -1,0 +1,23 @@
+{
+  "scenario_id": "scenario_06_a",
+  "skill_id": "SK-06",
+  "summary": "exported traces and ledger",
+  "invocation": {
+    "input": [
+      "traces"
+    ]
+  },
+  "files": {
+    "traces/ledger.tsv": [
+      "rule_id\trule\trecurrence\tenforcement",
+      "R-07\tprepend PATH before tools\t3\tsoft",
+      "R-08\tuse heredoc for inline python\t1\tsoft"
+    ],
+    "traces/session_a.jsonl": [
+      "{\"type\": \"user\", \"message\": {\"role\": \"user\", \"content\": \"run the linter\"}}",
+      "{\"type\": \"tool_result\", \"command\": \"rg TODO\", \"exit_code\": 127, \"output\": \"zsh:1: command not found: rg\"}",
+      "{\"type\": \"tool_result\", \"command\": \"rg FIXME\", \"exit_code\": 127, \"output\": \"zsh:1: command not found: rg\"}",
+      "{\"type\": \"assistant\", \"message\": {\"role\": \"assistant\", \"content\": \"trunc"
+    ]
+  }
+}
